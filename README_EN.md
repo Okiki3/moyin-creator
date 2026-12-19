@@ -2,10 +2,10 @@
   <img src="build/icon.png" width="120" alt="Moyin Creator Logo" />
 </p>
 
-<h1 align="center">Moyin Creator 魔因漫创</h1>
+<h1 align="center">Moyin Creator</h1>
 
 <p align="center">
-  <strong>🎬 AI-Powered Film & Anime Production Tool · Seedance 2.0 · Script-to-Film Batch Pipeline</strong>
+  <strong>🎬 AI-Powered Film & Anime Production Tool · Seedance 2.5 · MAGI-2 · Script-to-Film Batch Pipeline</strong>
 </p>
 
 <p align="center">
@@ -14,9 +14,7 @@
   <a href="https://github.com/MemeCalculate/moyin-creator/stargazers"><img src="https://img.shields.io/github/stars/MemeCalculate/moyin-creator" alt="Stars" /></a>
 </p>
 
-<p align="center">
-  <a href="README.md">🇨🇳 中文</a> | <strong>🇬🇧 English</strong>
-</p>
+
 
 <p align="center">
   <a href="#features">Features</a> •
@@ -32,13 +30,13 @@
 
 **Moyin Creator** is a production-grade tool for AI film & anime creators. Five interconnected modules cover the entire pipeline from script to final video:
 
-> **📝 Script → 🎭 Characters → 🌄 Scenes → 🎬 Director → ⭐ S-Class (Seedance 2.0)**
+> **📝 Script → 🎭 Characters → 🌄 Scenes → 🎬 Director → ⭐ S-Class (Seedance 2.5 / MAGI-2)**
 
 Each stage's output automatically flows into the next — no manual glue required. Supports multiple mainstream AI models, ideal for batch production of short dramas, anime series, trailers, and more.
 
 ## Features
 
-### ⭐ S-Class Module — Seedance 2.0 Multimodal Creation
+### ⭐ S-Class Module — Seedance 2.5, MAGI-2 and SkyReels-V4 Multimodal Creation
 - **Multi-shot merged narrative video generation**: group storyboard scenes into coherent narrative videos
 - @Image / @Video / @Audio multimodal references (character refs, scene images, first-frame auto-collection)
 - Smart prompt builder: automatic 3-layer fusion (action + cinematography + dialogue lip-sync)
@@ -57,7 +55,7 @@ Each stage's output automatically flows into the next — no manual glue require
 <img width="1384" height="835" alt="Script Parsing" src="https://github.com/user-attachments/assets/e42266c2-aaeb-4cc3-a734-65516774d495" />
 
 ### 🎭 Character Consistency System
-- **6-layer identity anchoring**: ensures consistent character appearance across different shots
+- **6-layer identity anchoring**: helps maintain consistent character appearance across different shots
 - Character Bible management
 - Character reference image binding
 
@@ -86,6 +84,10 @@ Each stage's output automatically flows into the next — no manual glue require
 - API key rotation with load balancing
 - Task queue management with automatic retry
 
+## Sponsor
+
+The upstream project is sponsored by [Memefast API](https://api.memefast.cc/), an AI model API aggregation service.
+
 ## Quick Start
 
 ### Requirements
@@ -97,7 +99,7 @@ Each stage's output automatically flows into the next — no manual glue require
 
 ```bash
 # Clone the repository
-git clone https://github.com/MemeCalculate/moyin-creator.git
+git clone https://github.com/Okiki3/moyin-creator.git
 cd moyin-creator
 
 # Install dependencies
