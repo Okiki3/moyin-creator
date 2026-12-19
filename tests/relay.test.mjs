@@ -6,3 +6,16 @@ test('relay request requests portrait 15-second 720p settings',()=>assert.deepEq
 test('normalize asynchronous results and errors',()=>{assert.equal(normalizeJob({id:'abc',status:'in_progress'}).status,'running');assert.equal(normalizeJob({data:{id:'abc',status:'completed',url:'https://example.com/video.mp4'}}).status,'completed');assert.equal(normalizeJob({status:'failed',error:{message:'failed'}}).error,'failed');});
 test('proxy matches only the exact Relay.fast origin',()=>{assert(isRelayUrl('https://relay.fast/v1/videos'));assert(!isRelayUrl('https://relay.fast.example.com/v1/videos'));});
 test('scene gating and dialogue preservation',()=>{const p=newProduction('Test');assert.equal(p.scenes.length,8);assert(canGenerate(p.scenes,0));assert(!canGenerate(p.scenes,1));p.scenes[0].state='approved';assert(canGenerate(p.scenes,1));p.scenes[1].dialogue='Mama: Happy birthday.';assert(buildScenePrompt(p,p.scenes[1]).includes('Mama: Happy birthday.'));});
+test('Relay prompt limit enforced before network request',()=>{
+  assert.equal(videoPayload({model:OMNI_MODEL,prompt:'a'.repeat(2500),seconds:15,size:'720x1280'}).prompt.length,2500);
+  assert.throws(()=>videoPayload({model:OMNI_MODEL,prompt:'a'.repeat(2501),seconds:15,size:'720x1280'}),/2,500/);
+});
+test('Long references do not displace core continuity and exact dialogue',()=>{
+  const p=newProduction('Test');const scene=p.scenes[4];
+  p.continuity='Character description '.repeat(35);
+  scene.prompt='A child leaves the bakery.';scene.dialogue='Teni: Thank you, ma.';scene.notes='Natural ambient audio.';
+  p.references=[{id:'1',name:'Large',kind:'image',description:'x'.repeat(3000)},{id:'2',name:'Small',kind:'image',description:'Teal apron.'}];
+  const result=buildScenePrompt(p,scene);
+  assert(result.length<=2500);assert(result.includes(scene.dialogue));assert(result.includes(p.continuity.trim()));assert(result.includes('Teal apron.'));assert(!result.includes('x'.repeat(10)));
+  scene.dialogue='D'.repeat(2500);assert.throws(()=>buildScenePrompt(p,scene),/2,500/);
+});

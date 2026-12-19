@@ -1,5 +1,6 @@
 export const RELAY_BASE_URL = 'https://relay.fast/v1';
 export const OMNI_MODEL = 'gemini-omni-1.2-flash';
+export const RELAY_PROMPT_LIMIT = 2500;
 export const RELAY_VIDEO_MODELS = [OMNI_MODEL, 'gemini-omni-fast', 'gemini-omni-edit', 'veo-3.1-lite', 'seedance-2.5', 'seedance-2.0-fast', 'happywan', 'grok-imagine-video-1.5', 'wan-2.6-i2v', 'wan-3.0', 'minimax-h3-768p'];
 export function isRelayUrl(value: string | URL) {
   try { return new URL(value).origin === 'https://relay.fast'; } catch { return false; }
@@ -21,6 +22,7 @@ export interface RelayVideoInput {
 }
 export function videoPayload(input: RelayVideoInput) {
   if (!input.prompt.trim()) throw new Error('Enter the scene prompt.');
+  if (input.prompt.length > RELAY_PROMPT_LIMIT) throw new Error('Relay.fast prompts must be at most 2,500 characters. No request was sent.');
   if (!Number.isInteger(input.seconds) || input.seconds < 1 || input.seconds > 30) throw new Error('Invalid requested duration.');
   if (!/^\d{3,4}x\d{3,4}$/.test(input.size)) throw new Error('Invalid requested dimensions.');
   return { model: input.model, prompt: input.prompt, seconds: String(input.seconds), size: input.size };

@@ -5,9 +5,9 @@ import { useProjectStore } from '@/stores/project-store';
 import { useAPIConfigStore } from '@/stores/api-config-store';
 import { useMediaPanelStore } from '@/stores/media-panel-store';
 import { parseApiKeys } from '@/lib/api-key-manager';
-import { isRelayUrl, OMNI_MODEL, checkRelayKey, submitRelayVideo, retrieveRelayVideo, getRelayVideoBlob, type RelayJob } from '@/lib/relay/client';
+import { isRelayUrl, OMNI_MODEL, RELAY_PROMPT_LIMIT, checkRelayKey, submitRelayVideo, retrieveRelayVideo, getRelayVideoBlob, type RelayJob } from '@/lib/relay/client';
 import { parseProductionArchive } from '@/lib/relay/archive';
-import { storeImportedProduction, newProduction, newScene, canGenerate, buildScenePrompt, readProduction, saveProduction, putAsset, getAsset, deleteAsset, type Production, type Scene, type Reference } from '@/lib/relay/production';
+import { storeImportedProduction, newProduction, newScene, canGenerate, prepareScenePrompt, buildScenePrompt, readProduction, saveProduction, putAsset, getAsset, deleteAsset, type Production, type Scene, type Reference } from '@/lib/relay/production';
 
 const inputStyle='w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/60';
 const card='rounded-xl border border-border bg-card p-4';
@@ -59,6 +59,7 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
   }
   function edit(id:string,patch:Partial<Scene>){update(p=>({...p,scenes:p.scenes.map(s=>s.id===id?{...s,...patch}:s)}));}
   const scene=production.scenes[selected];
+  const promptPreview=scene?prepareScenePrompt(production,scene):undefined;
   const count=production.scenes.filter(s=>s.state==='approved').length;
   const isPending=scene&&['queued','running','submitting','unknown'].includes(scene.state);
   useEffect(()=>{setConfirmTextOnly(false);setReviewConfirmed(false);setResume('');},[scene?.id]);
@@ -88,13 +89,15 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
   }
   async function run(){
     if(!scene||!canGenerate(current.current.scenes,selected)||!effectiveKey||!scene.prompt.trim()||!confirmTextOnly||running.current)return;
+    let prompt:string;
+    try{prompt=buildScenePrompt(current.current,scene);}catch(e){setMessage(e instanceof Error?e.message:'Invalid prompt. No request was sent.');return;}
     running.current=true;setBusy(true);setMessage('');
     const id=scene.id;
     // Persist the ambiguous "submitting" state before making any paid request.
     edit(id,{state:'submitting',error:undefined,jobId:undefined,assetId:undefined,remoteUrl:undefined,media:undefined});
     try{
       await saveProduction(scope,current.current);
-      const job=await submitRelayVideo(effectiveKey,{model:OMNI_MODEL,prompt:buildScenePrompt(current.current,scene),seconds:15,size:'720x1280'});
+      const job=await submitRelayVideo(effectiveKey,{model:OMNI_MODEL,prompt,seconds:15,size:'720x1280'});
       await incorporate(id,job);
       if(job.id&&['queued','running','unknown'].includes(job.status))timer.current=setTimeout(()=>void poll(id,job.id!),5000);
     }catch(e){edit(id,{state:'unknown',error:(e instanceof Error?e.message:'Submission failed.')+' Check the provider ledger before retrying. No automatic retry was sent.'});}
@@ -167,7 +170,7 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
       {!production.scenes.slice(0,selected).every(s=>s.state==='approved')&&<p className="text-sm text-muted-foreground">Approve all earlier scenes before generating this one.</p>}
       {scene.error&&<p className="text-sm text-destructive" role="alert">{scene.error}</p>}
       {isPending&&<div className="space-y-2"><p className="text-sm">Job ID: {scene.jobId||'Not received'}</p>{!scene.jobId&&<input className={inputStyle} value={resume} onChange={e=>setResume(e.target.value)} placeholder="Recover a job ID from Relay.fast"/>}<Button variant="outline" disabled={busy||!effectiveKey||!(scene.jobId||resume)} onClick={refresh}><RefreshCw size={15}/> Refresh job status</Button>{scene.state==='unknown'&&<Button variant="outline" onClick={()=>{if(window.confirm('Only reset after checking the Relay.fast ledger and confirming the previous job did not charge you or finish.'))edit(scene.id,{state:'draft',error:undefined,jobId:undefined});}}>Reset after ledger check</Button>}</div>}
-      {['draft','failed'].includes(scene.state)&&<><label className="flex items-start gap-2 text-sm text-muted-foreground"><input type="checkbox" className="mt-1" checked={confirmTextOnly} onChange={e=>setConfirmTextOnly(e.target.checked)}/> I understand that Relay.fast documents text input. Uploaded character and voice files are retained locally, not sent as reference inputs. Generation may charge my account.</label><Button className="w-full" disabled={busy||!effectiveKey||!scene.prompt.trim()||!canGenerate(production.scenes,selected)||!confirmTextOnly} onClick={run}>{busy?<Loader2 className="animate-spin" size={16}/>:<Film size={16}/>} Generate scene · estimated $0.32</Button></>}
+      {['draft','failed'].includes(scene.state)&&<>{promptPreview&&<div className="space-y-1 text-xs"><p className={promptPreview.valid?'text-muted-foreground':'text-destructive'}>Outgoing prompt: {promptPreview.length} / {RELAY_PROMPT_LIMIT} characters.{!promptPreview.valid&&' Shorten the direction or continuity before generating; no dialogue is truncated.'}</p>{promptPreview.omitted>0&&<p className="text-muted-foreground">{promptPreview.omitted} supplementary reference description(s) omitted to fit the provider limit. Core continuity and exact dialogue are preserved.</p>}<details><summary className="cursor-pointer text-muted-foreground">Preview exact API prompt</summary><pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap break-words rounded border border-border p-2">{promptPreview.prompt}</pre></details></div>}<label className="flex items-start gap-2 text-sm text-muted-foreground"><input type="checkbox" className="mt-1" checked={confirmTextOnly} onChange={e=>setConfirmTextOnly(e.target.checked)}/> I understand that Relay.fast documents text input. Uploaded character and voice files are retained locally, not sent as reference inputs. Generation may charge my account.</label><Button className="w-full" disabled={busy||!effectiveKey||!scene.prompt.trim()||!promptPreview?.valid||!canGenerate(production.scenes,selected)||!confirmTextOnly} onClick={run}>{busy?<Loader2 className="animate-spin" size={16}/>:<Film size={16}/>} Generate scene · estimated $0.32</Button></>}
       </section>
       <section className={card+' space-y-3'}><h2 className="font-semibold">Review & delivery</h2>{preview?<video controls playsInline src={preview} className="bg-black rounded-lg w-full max-h-[520px]" onLoadedMetadata={e=>{const v=e.currentTarget;edit(scene.id,{media:{width:v.videoWidth,height:v.videoHeight,duration:v.duration}});}}/>:<div className="rounded-lg bg-muted/50 min-h-36 flex items-center justify-center text-sm text-muted-foreground"><Film size={20} className="mr-2"/> No clip attached</div>}{scene.media&&<div className="text-sm"><span>{scene.media.width} × {scene.media.height} · {scene.media.duration.toFixed(2)}s</span><div className={scene.media.width===720&&scene.media.height===1280&&Math.abs(scene.media.duration-15)<0.3?'text-green-500':'text-amber-500'}>{scene.media.width===720&&scene.media.height===1280&&Math.abs(scene.media.duration-15)<0.3?'Matches requested format':'Does not match requested format. Review before approving.'}</div></div>}<div className="flex flex-wrap gap-2"><label className="inline-flex items-center gap-2 border border-border rounded-md px-3 py-2 cursor-pointer text-sm"><Upload size={16}/> Attach completed clip<input type="file" accept="video/*" className="sr-only" disabled={isPending||scene.state==='approved'} onChange={e=>{const f=e.target.files?.[0];if(f)void attach(f);e.target.value='';}}/></label>{preview&&<Button variant="outline" onClick={()=>download(preview,scene.title+'.mp4')}><Download size={15}/> Download</Button>}</div>{scene.state==='review'&&<><label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={reviewConfirmed} onChange={e=>setReviewConfirmed(e.target.checked)}/> I watched the clip and checked dialogue, visual continuity, audio and duration.</label><div className="flex flex-wrap gap-2"><Button disabled={!preview||!reviewConfirmed||!scene.media||!production.scenes.slice(0,selected).every(s=>s.state==='approved')} onClick={approve}><Check size={15}/> Approve & continue</Button><Button variant="outline" onClick={()=>{if(window.confirm('Reject this clip? A new generation may charge your account.'))edit(scene.id,{state:'draft',remoteUrl:undefined,assetId:undefined,jobId:undefined,media:undefined});}}>Reject clip</Button></div></>}</section>
       {message&&<p role="status" className="text-sm text-muted-foreground">{message}</p>}
