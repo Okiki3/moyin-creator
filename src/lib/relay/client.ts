@@ -2,6 +2,25 @@ export const RELAY_BASE_URL = 'https://relay.fast/v1';
 export const OMNI_MODEL = 'gemini-omni-1.2-flash';
 export const RELAY_PROMPT_LIMIT = 2500;
 export const RELAY_VIDEO_MODELS = [OMNI_MODEL, 'gemini-omni-fast', 'gemini-omni-edit', 'veo-3.1-lite', 'seedance-2.5', 'seedance-2.0-fast', 'happywan', 'grok-imagine-video-1.5', 'wan-2.6-i2v', 'wan-3.0', 'minimax-h3-768p'];
+// Published starting prices as of 19 Dec 2026. These are estimates, not quotes.
+export const RELAY_PRODUCTION_MODELS = [
+  {id:OMNI_MODEL,label:'Gemini Omni 1.2 Flash',rate:0.32,unit:'video'},
+  {id:'gemini-omni-fast',label:'Gemini Omni Fast',rate:0.255,unit:'video'},
+  {id:'happywan',label:'Happywan',rate:0.013,unit:'second'},
+  {id:'grok-imagine-video-1.5',label:'Grok Imagine Video 1.5',rate:0.036,unit:'second'},
+  {id:'seedance-2.0-mini',label:'Seedance 2.0 Mini',rate:0.072,unit:'second'},
+  {id:'minimax-h3-768p',label:'MiniMax H3 768p',rate:0.1,unit:'second'},
+  {id:'veo-3.1-lite',label:'Veo 3.1 Lite',rate:0.12,unit:'second'},
+  {id:'wan-3.0',label:'Wan 3.0',rate:0.125,unit:'second'},
+  {id:'seedance-2.0-fast',label:'Seedance 2.0 Fast',rate:0.15,unit:'second'},
+  {id:'viduq3-turbo',label:'Vidu Q3 Turbo',rate:0.165,unit:'second'},
+  {id:'kling-3.0',label:'Kling 3.0',rate:0.175,unit:'second'},
+  {id:'seedance-2.5',label:'Seedance 2.5',rate:0.27,unit:'second'},
+  {id:'kling-4.5-preview',label:'Kling 4.5 Preview',rate:0.37,unit:'second'},
+] as const;
+export function relaySceneEstimate(model: typeof RELAY_PRODUCTION_MODELS[number], seconds=15) {
+  return '$'+(model.rate*(model.unit==='second'?seconds:1)).toFixed(3).replace(/0$/,'').replace(/\.0$/,'');
+}
 export function isRelayUrl(value: string | URL) {
   try { return new URL(value).origin === 'https://relay.fast'; } catch { return false; }
 }

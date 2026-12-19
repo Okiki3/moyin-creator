@@ -1,6 +1,6 @@
 import { RELAY_PROMPT_LIMIT } from './client.ts';
 export type SceneState = 'draft' | 'submitting' | 'queued' | 'running' | 'review' | 'approved' | 'failed' | 'unknown';
-export type Scene = {id:string; title:string; prompt:string; dialogue:string; notes:string; state:SceneState; jobId?:string; remoteUrl?:string; assetId?:string; error?:string; media?:{width:number;height:number;duration:number};};
+export type Scene = {id:string; title:string; prompt:string; dialogue:string; notes:string; state:SceneState; modelId?:string; jobId?:string; remoteUrl?:string; assetId?:string; error?:string; media?:{width:number;height:number;duration:number};};
 export type Reference = {id:string; name:string; kind:'image'|'audio'; description:string};
 export type Production = {version:1; title:string; continuity:string; scenes:Scene[]; references:Reference[]};
 export function newScene(n:number):Scene {

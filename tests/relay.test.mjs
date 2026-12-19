@@ -19,3 +19,11 @@ test('Long references do not displace core continuity and exact dialogue',()=>{
   assert(result.length<=2500);assert(result.includes(scene.dialogue));assert(result.includes(p.continuity.trim()));assert(result.includes('Teal apron.'));assert(!result.includes('x'.repeat(10)));
   scene.dialogue='D'.repeat(2500);assert.throws(()=>buildScenePrompt(p,scene),/2,500/);
 });
+test('alternative production models have model-specific price estimates and request IDs',async()=>{
+  const {RELAY_PRODUCTION_MODELS,relaySceneEstimate}=await import('../src/lib/relay/client.ts');
+  const fast=RELAY_PRODUCTION_MODELS.find(m=>m.id==='gemini-omni-fast');
+  const happy=RELAY_PRODUCTION_MODELS.find(m=>m.id==='happywan');
+  assert.equal(relaySceneEstimate(fast),'$0.255');
+  assert.equal(relaySceneEstimate(happy),'$0.195');
+  assert.equal(videoPayload({model:fast.id,prompt:'Scene',seconds:15,size:'720x1280'}).model,fast.id);
+});
