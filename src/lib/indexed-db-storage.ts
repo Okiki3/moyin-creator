@@ -59,6 +59,25 @@ const hasRichData = (jsonStr: string | null): boolean => {
   }
 };
 
+const browserDb = () => new Promise<IDBDatabase>((resolve, reject) => {
+  const req = indexedDB.open('moyin-browser-projects', 1);
+  req.onupgradeneeded = () => req.result.createObjectStore('project-files');
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+async function browserStorage<T>(mode: IDBTransactionMode, op: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  const db = await browserDb();
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      const tx = db.transaction('project-files', mode);
+      const req = op(tx.objectStore('project-files'));
+      tx.oncomplete = () => resolve(req.result);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally { db.close(); }
+}
+
 export const fileStorage: StateStorage = {
   getItem: async (name: string): Promise<string | null> => {
     console.log(`[Storage] getItem: ${name}, isElectron: ${isElectron()}`);
@@ -121,7 +140,16 @@ export const fileStorage: StateStorage = {
       }
     }
     // Fallback to localStorage (browser mode)
-    return localStorage.getItem(name);
+    try {
+      const saved = await browserStorage('readonly', store => store.get(name));
+      if (typeof saved === 'string') return saved;
+      const old = localStorage.getItem(name);
+      if (old !== null) {
+        await browserStorage('readwrite', store => store.put(old, name));
+        localStorage.removeItem(name);
+      }
+      return old;
+    } catch { return localStorage.getItem(name); }
   },
 
   setItem: async (name: string, value: string): Promise<void> => {
@@ -137,9 +165,11 @@ export const fileStorage: StateStorage = {
     }
     // Fallback to localStorage
     try {
-      localStorage.setItem(name, value);
+      await browserStorage('readwrite', store => store.put(value, name));
+      localStorage.removeItem(name);
     } catch (error) {
-      console.error('localStorage setItem error:', error);
+      console.error('Browser project storage write failed:', error);
+      localStorage.setItem(name, value);
     }
   },
 
@@ -152,6 +182,7 @@ export const fileStorage: StateStorage = {
         console.error('File storage removeItem error:', error);
       }
     }
+    try { await browserStorage('readwrite', store => store.delete(name)); } catch (error) { console.error('Browser project storage delete failed:', error); }
     localStorage.removeItem(name);
   },
 };

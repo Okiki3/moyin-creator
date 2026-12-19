@@ -38,10 +38,10 @@ import { getStyleById, getStylePrompt } from "@/lib/constants/visual-styles";
 
 // Character sheet elements that can be included
 const SHEET_ELEMENTS = [
-  { id: 'three-view', label: '三视图', prompt: 'front view, side view, back view, turnaround', default: true },
-  { id: 'expressions', label: '表情设定', prompt: 'expression sheet, multiple facial expressions, happy, sad, angry, surprised', default: true },
-  { id: 'proportions', label: '比例设定', prompt: 'height chart, body proportions, head-to-body ratio reference', default: false },
-  { id: 'poses', label: '动作设定', prompt: 'pose sheet, various action poses, standing, sitting, running', default: false },
+  { id: 'three-view', label: "Three views", prompt: 'front view, side view, back view, turnaround', default: true },
+  { id: 'expressions', label: "Expression design", prompt: 'expression sheet, multiple facial expressions, happy, sad, angry, surprised', default: true },
+  { id: 'proportions', label: "Proportions", prompt: 'height chart, body proportions, head-to-body ratio reference', default: false },
+  { id: 'poses', label: "Action design", prompt: 'pose sheet, various action poses, standing, sitting, running', default: false },
 ] as const;
 
 type SheetElementId = typeof SHEET_ELEMENTS[number]['id'];
@@ -88,7 +88,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
 
   const handleGenerateSheet = async () => {
     if (!description.trim()) {
-      toast.error("请输入角色描述");
+      toast.error("Enter a character description");
       return;
     }
 
@@ -132,7 +132,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
       // Show preview instead of saving directly
       setPreviewUrl(result.imageUrl);
       setGenerationStatus('completed');
-      toast.success("图片生成完成，请预览确认");
+      toast.success("Image generated. Preview to confirm.");
     } catch (error) {
       const err = error as Error;
       setGenerationStatus('error', err.message);
@@ -147,7 +147,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
     if (!previewUrl) return;
 
     // Show saving status
-    toast.loading("正在保存图片到本地...", { id: 'saving-preview' });
+    toast.loading("Saving image locally...", { id: 'saving-preview' });
 
     try {
       // Save image to local file storage
@@ -181,10 +181,10 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
 
       setPreviewUrl(null);
       setPreviewPrompt('');
-      toast.success("角色设定图已保存到本地！", { id: 'saving-preview' });
+      toast.success("Character reference saved locally!", { id: 'saving-preview' });
     } catch (error) {
       console.error('Failed to save preview:', error);
-      toast.error("保存失败", { id: 'saving-preview' });
+      toast.error("Save failed", { id: 'saving-preview' });
     }
   };
 
@@ -208,7 +208,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-sm">预览角色设定图</h3>
+          <h3 className="font-medium text-sm">Preview character reference</h3>
           <span className="text-xs text-amber-500 flex items-center gap-1">
             <AlertCircle className="h-3 w-3" />
             待确认
@@ -223,7 +223,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
             className="w-full h-auto"
           />
           <div className="absolute top-2 left-2 bg-amber-500 text-white text-xs px-2 py-1 rounded">
-            预览
+            Preview
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
             size="lg"
           >
             <Check className="h-4 w-4 mr-2" />
-            保存设定图
+            Save reference
           </Button>
           <Button 
             onClick={handleRegenerate}
@@ -243,7 +243,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
             size="lg"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
-            重新生成
+            Regenerate
           </Button>
         </div>
 
@@ -254,7 +254,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
           className="w-full text-muted-foreground"
           size="sm"
         >
-          放弃并返回
+          Discard and return
         </Button>
 
         {/* Prompt info */}
@@ -271,11 +271,11 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-medium text-sm">生成角色设定图</h3>
+        <h3 className="font-medium text-sm">Generate character reference</h3>
         {isGenerating && (
           <span className="text-xs text-muted-foreground flex items-center gap-1">
             <Loader2 className="h-3 w-3 animate-spin" />
-            生成中...
+            Generating...
           </span>
         )}
       </div>
@@ -292,7 +292,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
             <Check className="h-5 w-5 text-green-500 bg-white rounded-full p-0.5" />
           </div>
           <div className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">
-            已保存
+            Saved
           </div>
         </div>
       )}
@@ -359,7 +359,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
         ) : (
           <>
             <FileImage className="h-4 w-4 mr-2" />
-            {existingSheet ? '重新生成设定图' : '生成角色设定图'}
+            {existingSheet ? '重新生成设定图' : "Generate character reference"}
           </>
         )}
       </Button>
@@ -367,7 +367,7 @@ export function CharacterGenerator({ character }: CharacterGeneratorProps) {
       {/* Reference images preview */}
       {character.referenceImages && character.referenceImages.length > 0 && (
         <div className="space-y-2">
-          <Label className="text-xs">参考图片</Label>
+          <Label className="text-xs">Reference image</Label>
           <div className="flex gap-2 flex-wrap">
             {character.referenceImages.map((img, i) => (
               <img

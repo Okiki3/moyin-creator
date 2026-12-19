@@ -64,7 +64,7 @@ function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ''));
-    reader.onerror = () => reject(new Error('文件读取失败'));
+    reader.onerror = () => reject(new Error("File could not be read"));
     reader.readAsDataURL(file);
   });
 }
@@ -321,7 +321,7 @@ export function VideoStudio() {
           className="h-24 w-full rounded border border-dashed flex flex-col items-center justify-center gap-1 text-muted-foreground hover:text-foreground hover:border-primary/40"
         >
           <Upload className="h-4 w-4" />
-          <span className="text-xs">上传图片</span>
+          <span className="text-xs">Upload image</span>
         </button>
       )}
       {asset && (
@@ -333,7 +333,7 @@ export function VideoStudio() {
           onClick={onPick}
           disabled={videoGenerating}
         >
-          更换
+          Replace
         </Button>
       )}
     </div>
@@ -341,7 +341,7 @@ export function VideoStudio() {
 
   const handleGenerate = useCallback(async () => {
     if (!videoPrompt.trim()) {
-      toast.error('请输入描述文字');
+      toast.error("Enter a description");
       return;
     }
 
@@ -388,7 +388,7 @@ export function VideoStudio() {
         type: 'video',
       });
 
-      toast.success('视频生成成功！已保存到素材库');
+      toast.success("Video generated and saved to the media library");
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : '未知错误';
       toast.error(`生成失败: ${message}`);
@@ -420,7 +420,7 @@ export function VideoStudio() {
           <div className="p-4 space-y-5">
             {/* Model Selection */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">模型选择</Label>
+              <Label className="text-sm font-medium">Select model</Label>
               <ModelSelector
                 type="video"
                 value={selectedVideoModel}
@@ -434,7 +434,7 @@ export function VideoStudio() {
             {/* Aspect Ratio */}
             {aspectRatios.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium">宽高比</Label>
+                <Label className="text-sm font-medium">Aspect ratio</Label>
                 <div className="flex flex-wrap gap-1.5">
                   {aspectRatios.map((ratio) => (
                     <Button
@@ -454,7 +454,7 @@ export function VideoStudio() {
             {/* Duration */}
             {durations.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium">时长 (秒)</Label>
+                <Label className="text-sm font-medium">Duration (seconds)</Label>
                 <div className="flex flex-wrap gap-1.5">
                   {durations.map((d) => (
                     <Button
@@ -474,10 +474,10 @@ export function VideoStudio() {
             {/* Resolution */}
             {resolutions.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium">分辨率</Label>
+                <Label className="text-sm font-medium">Resolution</Label>
                 <Select value={videoResolution} onValueChange={setVideoResolution}>
                   <SelectTrigger className="h-9">
-                    <SelectValue placeholder="选择分辨率" />
+                    <SelectValue placeholder="Choose resolution" />
                   </SelectTrigger>
                   <SelectContent>
                     {resolutions.map((r) => (
@@ -491,10 +491,10 @@ export function VideoStudio() {
             {/* Veo Dynamic Uploads */}
             {veoCapability.isVeo && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium">上传素材（Veo）</Label>
+                <Label className="text-sm font-medium">Upload references (Veo)</Label>
                 {veoCapability.mode === 'none' ? (
                   <p className="text-xs text-muted-foreground rounded-md border px-2 py-2">
-                    当前模型仅文生视频，不需要上传图片。
+                    This model is text-to-video only and does not require image uploads.
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -554,12 +554,12 @@ export function VideoStudio() {
                               className="h-20 rounded border border-dashed flex flex-col items-center justify-center gap-1 text-muted-foreground hover:text-foreground hover:border-primary/40"
                             >
                               <Upload className="h-4 w-4" />
-                              <span className="text-[11px]">添加</span>
+                              <span className="text-[11px]">Add</span>
                             </button>
                           )}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          已上传 {referenceUploads.length}/{veoCapability.maxFiles} 张参考图
+                          Uploaded {referenceUploads.length}/{veoCapability.maxFiles}  reference images
                         </p>
                       </div>
                     )}
@@ -570,9 +570,9 @@ export function VideoStudio() {
 
             {/* Prompt */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">描述文字</Label>
+              <Label className="text-sm font-medium">Description</Label>
               <Textarea
-                placeholder="描述你想生成的视频..."
+                placeholder="Describe the video you want to generate..."
                 value={videoPrompt}
                 onChange={(e) => setVideoPrompt(e.target.value)}
                 className="min-h-[120px] resize-none"
@@ -615,9 +615,9 @@ export function VideoStudio() {
               disabled={videoGenerating || !videoPrompt.trim()}
             >
               {videoGenerating ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> 生成中...</>
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
               ) : (
-                <><Sparkles className="mr-2 h-4 w-4" /> 生成视频</>
+                <><Sparkles className="mr-2 h-4 w-4" /> Generate video</>
               )}
             </Button>
           </div>
@@ -629,7 +629,7 @@ export function VideoStudio() {
         {videoGenerating ? (
           <div className="flex flex-col items-center gap-4">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
-            <p className="text-sm text-muted-foreground">视频生成中，请稍候（可能需要 1-4 分钟）...</p>
+            <p className="text-sm text-muted-foreground">Generating video. This may take several minutes...</p>
           </div>
         ) : videoResult ? (
           <div className="max-w-full max-h-full relative group">
@@ -643,7 +643,7 @@ export function VideoStudio() {
             <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
               <Button size="sm" variant="secondary" asChild>
                 <a href={videoResult} download target="_blank" rel="noopener">
-                  <Download className="h-4 w-4 mr-1" /> 下载
+                  <Download className="h-4 w-4 mr-1" /> Download
                 </a>
               </Button>
             </div>
@@ -651,8 +651,8 @@ export function VideoStudio() {
         ) : (
           <div className="flex flex-col items-center gap-3 text-muted-foreground">
             <VideoIcon className="h-16 w-16 opacity-20" />
-            <p className="text-lg font-medium">视频工作室</p>
-            <p className="text-sm">选择模型，输入描述，生成你想要的视频</p>
+            <p className="text-lg font-medium">Video studio</p>
+            <p className="text-sm">Choose a model, enter a description, and generate a video.</p>
           </div>
         )}
       </div>

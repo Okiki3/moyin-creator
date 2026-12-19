@@ -1,3 +1,4 @@
+import { relayAwareFetch } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -242,7 +243,7 @@ export function SettingsPanel() {
   // Delete provider
   const handleDelete = (id: string) => {
     removeProvider(id);
-    toast.success("已删除供应商");
+    toast.success("Provider removed");
   };
 
   const handleEditImageHost = (provider: ImageHostProvider) => {
@@ -252,7 +253,7 @@ export function SettingsPanel() {
 
   const handleDeleteImageHost = (id: string) => {
     removeImageHostProvider(id);
-    toast.success("已删除图床");
+    toast.success("Image host removed");
   };
 
   const handleTestImageHost = async (provider: ImageHostProvider) => {
@@ -269,7 +270,7 @@ export function SettingsPanel() {
         toast.error(`测试失败: ${result.error || '未知错误'}`);
       }
     } catch (error) {
-      toast.error('连接测试失败，请检查网络');
+      toast.error("Connection test failed. Check the network.");
     } finally {
       setTestingImageHostId(null);
     }
@@ -279,7 +280,7 @@ export function SettingsPanel() {
   const testConnection = async (provider: IProvider) => {
     const keys = parseApiKeys(provider.apiKey);
     if (keys.length === 0) {
-      toast.error("请先配置 API Key");
+      toast.error("Configure an API key first");
       return;
     }
 
@@ -297,11 +298,11 @@ export function SettingsPanel() {
 
       if (provider.platform === "runninghub") {
         if (!normalizedBaseUrl) {
-          toast.error("请先配置 Base URL");
+          toast.error("Configure a base URL first");
           setTestingProvider(null);
           return;
         }
-        response = await fetch(`${normalizedBaseUrl}/query`, {
+        response = await relayAwareFetch(`${normalizedBaseUrl}/query`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -315,14 +316,14 @@ export function SettingsPanel() {
         // For RunningHub, 400/404 means auth is OK (task doesn't exist)
         if (response.status === 400 || response.status === 404) {
           setTestResults((prev) => ({ ...prev, [provider.id]: true }));
-          toast.success("连接测试成功");
+          toast.success("Connection test successful");
           setTestingProvider(null);
           return;
         }
       } else if (normalizedBaseUrl && provider.model?.length) {
         const endpoint = buildEndpoint(normalizedBaseUrl, "chat/completions");
         const model = provider.model[0];
-        response = await fetch(endpoint, {
+        response = await relayAwareFetch(endpoint, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -346,7 +347,7 @@ export function SettingsPanel() {
       setTestResults((prev) => ({ ...prev, [provider.id]: success }));
 
       if (success) {
-        toast.success("连接测试成功");
+        toast.success("Connection test successful");
       } else {
         const errorData = await response.text();
         console.error("API test error:", response.status, errorData);
@@ -355,7 +356,7 @@ export function SettingsPanel() {
     } catch (error) {
       console.error("Connection test error:", error);
       setTestResults((prev) => ({ ...prev, [provider.id]: false }));
-      toast.error("连接测试失败，请检查网络");
+      toast.error("Connection test failed. Check the network.");
     } finally {
       setTestingProvider(null);
     }
@@ -448,7 +449,7 @@ export function SettingsPanel() {
   // Unified storage handlers
   const handleSelectStoragePath = async () => {
     if (!window.storageManager) {
-      toast.error("请在桌面应用中使用此功能");
+      toast.error("This feature is available in the desktop app");
       return;
     }
     const dir = await window.storageManager.selectDirectory();
@@ -490,7 +491,7 @@ export function SettingsPanel() {
     if (!dir) return;
     const result = await window.storageManager.exportData(dir);
     if (result.success) {
-      toast.success("数据已导出");
+      toast.success("Data exported");
     } else {
       toast.error(`导出失败: ${result.error || "未知错误"}`);
     }
@@ -523,7 +524,7 @@ export function SettingsPanel() {
         console.warn('Failed to clear IndexedDB:', e);
       }
       
-      toast.success("数据已导入，正在刷新...");
+      toast.success("Data imported. Refreshing...");
       // 延迟刷新页面以确保缓存清理完成
       setTimeout(() => window.location.reload(), 500);
     } else {
@@ -533,7 +534,7 @@ export function SettingsPanel() {
 
   const handleLinkData = async () => {
     if (!window.storageManager) {
-      toast.error("请在桌面应用中使用此功能");
+      toast.error("This feature is available in the desktop app");
       return;
     }
     const dir = await window.storageManager.selectDirectory();
@@ -587,7 +588,7 @@ export function SettingsPanel() {
     try {
       const result = await window.storageManager.clearCache();
       if (result.success) {
-        toast.success("缓存已清理");
+        toast.success("Cache cleared");
         refreshCacheSize();
       } else {
         toast.error(`清理失败: ${result.error || "未知错误"}`);
@@ -599,7 +600,7 @@ export function SettingsPanel() {
 
   const handleCheckForUpdates = async () => {
     if (!window.appUpdater) {
-      toast.error("请在桌面应用中使用此功能");
+      toast.error("This feature is available in the desktop app");
       return;
     }
 
@@ -629,7 +630,7 @@ export function SettingsPanel() {
 
   const handleClearIgnoredVersion = () => {
     setUpdateSettings({ ignoredVersion: "" });
-    toast.success("已恢复更新提醒");
+    toast.success("Update notifications restored");
   };
 
   return (
@@ -639,17 +640,17 @@ export function SettingsPanel() {
         <div className="flex items-center gap-4">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-3">
             <Settings className="w-5 h-5 text-primary" />
-            设置
+            Settings
           </h2>
         </div>
         {activeTab === "api" && (
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted-foreground font-mono bg-muted border border-border px-2 py-1 rounded">
-              已配置: {configuredCount}/{providers.length}
+              Configured: {configuredCount}/{providers.length}
             </span>
             <Button onClick={() => setAddDialogOpen(true)} size="sm">
               <Plus className="h-4 w-4 mr-1" />
-              添加供应商
+              Add provider
             </Button>
           </div>
         )}
@@ -663,21 +664,21 @@ export function SettingsPanel() {
               className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-4 h-12"
             >
               <Key className="h-4 w-4 mr-2" />
-              API 管理
+              API management
             </TabsTrigger>
             <TabsTrigger 
               value="advanced" 
               className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-4 h-12"
             >
               <Layers className="h-4 w-4 mr-2" />
-              高级选项
+              Advanced options
             </TabsTrigger>
             <TabsTrigger 
               value="imagehost" 
               className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-4 h-12"
             >
               <Upload className="h-4 w-4 mr-2" />
-              图床配置
+              Image hosting
               {isImageHostConfigured() && (
                 <span className="ml-1 w-2 h-2 bg-green-500 rounded-full" />
               )}
@@ -687,7 +688,7 @@ export function SettingsPanel() {
               className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-4 h-12"
             >
               <HardDrive className="h-4 w-4 mr-2" />
-              存储
+              Storage
             </TabsTrigger>
           </TabsList>
         </div>
@@ -700,9 +701,9 @@ export function SettingsPanel() {
           <div className="flex items-start gap-3 p-4 bg-muted/50 border border-border rounded-lg">
             <Shield className="h-5 w-5 text-primary mt-0.5 shrink-0" />
             <div>
-              <h3 className="font-medium text-foreground text-sm">安全说明</h3>
+              <h3 className="font-medium text-foreground text-sm">Security information</h3>
               <p className="text-xs text-muted-foreground mt-1">
-                所有 API Key 仅存储在您的浏览器本地存储中，不会上传到任何服务器。支持多 Key 轮换，失败时自动切换。
+                Keys entered in legacy settings are stored in this browser and sent to the configured API provider. The Relay production workspace also supports a session-only key.
               </p>
             </div>
           </div>
@@ -719,17 +720,17 @@ export function SettingsPanel() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-medium text-foreground text-sm flex items-center gap-2">
-                魔因API
+                Moyin API
                 <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded">
-                  推荐
+                  Recommended
                 </span>
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                543+ AI 模型一站式接入，支持 GPT / Claude / Gemini / DeepSeek / Sora 等
+                Unified access to AI models including GPT, Claude, Gemini, DeepSeek and Sora
               </p>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-primary group-hover:underline">
-              获取 API Key
+              Get API key
               <ExternalLink className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -741,17 +742,17 @@ export function SettingsPanel() {
           <div className="space-y-4">
             <h3 className="font-bold text-foreground flex items-center gap-2">
               <Key className="h-4 w-4" />
-              API 供应商
+              API providers
             </h3>
 
             {providers.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 border border-dashed border-border rounded-xl">
                 <Info className="h-12 w-12 text-muted-foreground mb-4" />
                 <h3 className="text-lg font-medium text-foreground mb-2">
-                  尚未配置任何供应商
+                  No providers configured
                 </h3>
                 <p className="text-sm text-muted-foreground mb-2">
-                  推荐使用魔因API，支持 543+ 模型一站式接入
+                  Configure a provider to get started.
                 </p>
                 <a
                   href="https://memefast.top"
@@ -760,11 +761,11 @@ export function SettingsPanel() {
                   className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline mb-4"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  前往魔因API获取 Key
+                  Get a Moyin API key
                 </a>
                 <Button onClick={() => setAddDialogOpen(true)}>
                   <Plus className="h-4 w-4 mr-1" />
-                  添加供应商
+                  Add provider
                 </Button>
               </div>
             ) : (
@@ -811,12 +812,12 @@ export function SettingsPanel() {
                                   {provider.name}
                                   {provider.platform === 'memefast' && (
                                     <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded font-normal">
-                                      推荐
+                                      Recommended
                                     </span>
                                   )}
                                   {configured && (
                                     <span className="text-[10px] px-1.5 py-0.5 bg-primary/10 text-primary rounded font-normal">
-                                      已配置
+                                      Configured
                                     </span>
                                   )}
                                 </h4>
@@ -857,7 +858,7 @@ export function SettingsPanel() {
                                   variant="ghost"
                                   size="icon"
                                   className="h-8 w-8"
-                                  title="同步模型列表"
+                                  title="Sync model list"
                                   onClick={async () => {
                                     setSyncingProvider(provider.id);
                                     const result = await syncProviderModels(provider.id);
@@ -881,7 +882,7 @@ export function SettingsPanel() {
                                   variant="ghost"
                                   size="icon"
                                   className="h-8 w-8"
-                                  title="测试连接"
+                                  title="Test connection"
                                   onClick={() => testConnection(provider)}
                                   disabled={!configured || isTesting}
                                 >
@@ -900,7 +901,7 @@ export function SettingsPanel() {
                                   variant="ghost"
                                   size="icon"
                                   className="h-8 w-8"
-                                  title="编辑"
+                                  title="Edit"
                                   onClick={() => handleEdit(provider)}
                                 >
                                   <Pencil className="h-4 w-4" />
@@ -919,19 +920,19 @@ export function SettingsPanel() {
                                   <AlertDialogContent>
                                     <AlertDialogHeader>
                                       <AlertDialogTitle>
-                                        确认删除
+                                        Confirm deletion
                                       </AlertDialogTitle>
                                       <AlertDialogDescription>
                                         确定要删除 {provider.name} 吗？此操作无法撤销。
                                       </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
-                                      <AlertDialogCancel>取消</AlertDialogCancel>
+                                      <AlertDialogCancel>Cancel</AlertDialogCancel>
                                       <AlertDialogAction
                                         onClick={() => handleDelete(provider.id)}
                                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                       >
-                                        删除
+                                        Delete
                                       </AlertDialogAction>
                                     </AlertDialogFooter>
                                   </AlertDialogContent>
@@ -957,7 +958,7 @@ export function SettingsPanel() {
                               className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
                             >
                               <ExternalLink className="h-3 w-3" />
-                              前往魔因API获取 Key →
+                              Get a Moyin API key →
                             </a>
                           </div>
                         )}
@@ -1022,12 +1023,12 @@ export function SettingsPanel() {
           <div className="p-6 border border-border rounded-xl bg-card space-y-6">
             <h3 className="font-bold text-foreground flex items-center gap-2">
               <Settings className="h-4 w-4" />
-              全局设置
+              Global settings
             </h3>
 
             {/* Concurrency */}
             <div className="space-y-3">
-              <Label className="text-xs text-muted-foreground">并发生成数</Label>
+              <Label className="text-xs text-muted-foreground">Concurrent generations</Label>
               <div className="flex items-center gap-3">
                 <Input
                   type="number"
@@ -1040,7 +1041,7 @@ export function SettingsPanel() {
                   className="w-24"
                 />
                 <span className="text-xs text-muted-foreground">
-                  同时生成的任务数量（多 Key 时可设置更高，建议不超过 Key 数量）
+                  Number of simultaneous tasks. Keep this low to limit spending.
                 </span>
               </div>
             </div>
@@ -1048,8 +1049,8 @@ export function SettingsPanel() {
 
               {/* About */}
               <div className="text-center py-8 text-muted-foreground border-t border-border">
-                <p className="text-sm font-medium">魔因漫创 Moyin Creator</p>
-                <p className="text-xs mt-1">v{appVersion} · AI 驱动的动漫视频创作工具</p>
+                <p className="text-sm font-medium">Moyin Creator</p>
+                <p className="text-xs mt-1">v{appVersion} · AI filmmaking studio</p>
               </div>
             </div>
           </ScrollArea>
@@ -1064,10 +1065,10 @@ export function SettingsPanel() {
                 <div>
                   <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                     <Layers className="h-5 w-5" />
-                    高级生成选项
+                    Advanced generation settings
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    这些选项影响 AI 导演板块的视频生成行为
+                    These options affect video generation in the Director workspace.
                   </p>
                 </div>
                 <Button 
@@ -1075,11 +1076,11 @@ export function SettingsPanel() {
                   size="sm"
                   onClick={() => {
                     resetAdvancedOptions();
-                    toast.success("已恢复默认设置");
+                    toast.success("Default settings restored");
                   }}
                 >
                   <RotateCcw className="h-4 w-4 mr-1" />
-                  恢复默认
+                  Restore defaults
                 </Button>
               </div>
 
@@ -1093,9 +1094,9 @@ export function SettingsPanel() {
                         <Link2 className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-foreground">视觉连续性</h4>
+                        <h4 className="font-medium text-foreground">Visual continuity</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          自动将上一分镜的尾帧传递给下一分镜作为参考图，保持视觉风格和角色外观的一致性
+                          Use the previous shot’s last frame as a reference for the next shot to maintain visual and character continuity.
                         </p>
                         <p className="text-xs text-muted-foreground/70 mt-1">
                           推荐开启 · 适合连续叙事和长视频创作
@@ -1117,9 +1118,9 @@ export function SettingsPanel() {
                         <Play className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-foreground">断点续传</h4>
+                        <h4 className="font-medium text-foreground">Resume interrupted tasks</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          批量生成中断后可从上次位置继续，不需要重新开始
+                          Resume a batch after interruption without restarting.
                         </p>
                         <p className="text-xs text-muted-foreground/70 mt-1">
                           推荐开启 · 防止网络中断或 API 超时导致进度丢失
@@ -1141,9 +1142,9 @@ export function SettingsPanel() {
                         <ShieldAlert className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-foreground">内容审核容错</h4>
+                        <h4 className="font-medium text-foreground">Content moderation recovery</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          遇到敏感内容时自动跳过该分镜，继续生成其他分镜
+                          Skip a moderated shot and continue with remaining shots.
                         </p>
                         <p className="text-xs text-muted-foreground/70 mt-1">
                           推荐开启 · 避免单个分镜失败导致整个流程中断
@@ -1165,9 +1166,9 @@ export function SettingsPanel() {
                         <Zap className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-foreground">多模型自动切换</h4>
+                        <h4 className="font-medium text-foreground">Automatic model switching</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          首分镜使用文生视频 (t2v)，后续分镜使用图生视频 (i2v)
+                          Use text-to-video for the initial shot and image-to-video for subsequent shots.
                         </p>
                         <p className="text-xs text-muted-foreground/70 mt-1">
                           默认关闭 · 需要配置多个模型才能使用
@@ -1194,8 +1195,8 @@ export function SettingsPanel() {
 
               {/* About */}
               <div className="text-center py-8 text-muted-foreground border-t border-border">
-                <p className="text-sm font-medium">魔因漫创 Moyin Creator</p>
-                <p className="text-xs mt-1">v{appVersion} · AI 驱动的动漫视频创作工具</p>
+                <p className="text-sm font-medium">Moyin Creator</p>
+                <p className="text-xs mt-1">v{appVersion} · AI filmmaking studio</p>
               </div>
             </div>
           </ScrollArea>
@@ -1209,7 +1210,7 @@ export function SettingsPanel() {
               <div>
                 <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                   <Upload className="h-5 w-5" />
-                  图床配置
+                  Image hosting
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
                   图床用于存储视频生成过程中的临时图片（如尾帧提取、帧传递等）
@@ -1219,15 +1220,15 @@ export function SettingsPanel() {
               {/* Image Host Providers */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label className="text-sm font-medium">图床服务商</Label>
+                  <Label className="text-sm font-medium">Image hosting providers</Label>
                   <Button size="sm" variant="outline" onClick={() => setImageHostAddOpen(true)}>
                     <Plus className="h-4 w-4 mr-1" />
-                    添加
+                    Add
                   </Button>
                 </div>
 
                 {visibleImageHostProviders.length === 0 ? (
-                  <div className="text-sm text-muted-foreground">暂无图床配置</div>
+                  <div className="text-sm text-muted-foreground">No image hosts configured</div>
                 ) : (
                   <div className="space-y-3">
                     {visibleImageHostProviders.map((provider) => {
@@ -1242,11 +1243,11 @@ export function SettingsPanel() {
                                 <span className="font-medium text-foreground">{provider.name}</span>
                                 {configured ? (
                                   <span className="text-xs px-2 py-0.5 bg-green-500/10 text-green-500 rounded">
-                                    已配置
+                                    Configured
                                   </span>
                                 ) : (
                                   <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded">
-                                    未配置
+                                    Not configured
                                   </span>
                                 )}
                               </div>
@@ -1283,10 +1284,10 @@ export function SettingsPanel() {
                               )}
                             </Button>
                             <Button size="sm" variant="outline" onClick={() => handleEditImageHost(provider)}>
-                              编辑
+                              Edit
                             </Button>
                             <Button size="sm" variant="ghost" onClick={() => handleDeleteImageHost(provider.id)}>
-                              删除
+                              Delete
                             </Button>
                           </div>
                         </div>
@@ -1314,8 +1315,8 @@ export function SettingsPanel() {
 
               {/* About */}
               <div className="text-center py-8 text-muted-foreground border-t border-border">
-                <p className="text-sm font-medium">魔因漫创 Moyin Creator</p>
-                <p className="text-xs mt-1">v{appVersion} · AI 驱动的动漫视频创作工具</p>
+                <p className="text-sm font-medium">Moyin Creator</p>
+                <p className="text-xs mt-1">v{appVersion} · AI filmmaking studio</p>
               </div>
             </div>
           </ScrollArea>
@@ -1329,10 +1330,10 @@ export function SettingsPanel() {
               <div>
                 <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                   <HardDrive className="h-5 w-5" />
-                  存储设置
+                  Storage settings
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  设置资源共享策略、存储位置与缓存管理
+                  Manage resource sharing, storage location and cache.
                 </p>
               </div>
 
@@ -1341,7 +1342,7 @@ export function SettingsPanel() {
                   <Info className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <p className="text-sm text-muted-foreground">
-                      存储设置仅在桌面版中可用。
+                      Desktop filesystem settings are only available in the desktop app.
                     </p>
                   </div>
                 </div>
@@ -1351,13 +1352,13 @@ export function SettingsPanel() {
               <div className="p-6 border border-border rounded-xl bg-card space-y-4">
                 <h4 className="font-medium text-foreground flex items-center gap-2">
                   <Folder className="h-4 w-4" />
-                  资源共享
+                  Resource sharing
                 </h4>
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">角色库跨项目共享</p>
-                    <p className="text-xs text-muted-foreground">关闭后，仅当前项目可见</p>
+                    <p className="text-sm font-medium">Share character library across projects</p>
+                    <p className="text-xs text-muted-foreground">When off, only visible in the current project</p>
                   </div>
                   <Switch
                     checked={resourceSharing.shareCharacters}
@@ -1368,8 +1369,8 @@ export function SettingsPanel() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">场景库跨项目共享</p>
-                    <p className="text-xs text-muted-foreground">关闭后，仅当前项目可见</p>
+                    <p className="text-sm font-medium">Share scene library across projects</p>
+                    <p className="text-xs text-muted-foreground">When off, only visible in the current project</p>
                   </div>
                   <Switch
                     checked={resourceSharing.shareScenes}
@@ -1380,8 +1381,8 @@ export function SettingsPanel() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">素材库跨项目共享</p>
-                    <p className="text-xs text-muted-foreground">关闭后，仅当前项目可见</p>
+                    <p className="text-sm font-medium">Share media library across projects</p>
+                    <p className="text-xs text-muted-foreground">When off, only visible in the current project</p>
                   </div>
                   <Switch
                     checked={resourceSharing.shareMedia}
@@ -1395,29 +1396,29 @@ export function SettingsPanel() {
               <div className="p-6 border border-border rounded-xl bg-card space-y-5">
                 <h4 className="font-medium text-foreground flex items-center gap-2">
                   <HardDrive className="h-4 w-4" />
-                  存储位置
+                  Storage location
                 </h4>
 
                 <div className="space-y-3">
-                  <Label className="text-xs text-muted-foreground">数据存储位置（包含项目和素材）</Label>
+                  <Label className="text-xs text-muted-foreground">Storage location (projects and media)</Label>
                   <div className="flex items-center gap-2">
                     <Input
                       value={storagePaths.basePath || '默认位置'}
-                      placeholder="默认位置"
+                      placeholder="Default location"
                       readOnly
                       className="font-mono text-xs"
                     />
                     <Button size="sm" onClick={handleSelectStoragePath} disabled={!hasStorageManager}>
-                      选择
+                      Select
                     </Button>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="outline" size="sm" onClick={handleExportData} disabled={!hasStorageManager}>
                       <Download className="h-3.5 w-3.5 mr-1" />
-                      导出
+                      Export
                     </Button>
                     <Button variant="outline" size="sm" onClick={handleImportData} disabled={!hasStorageManager}>
-                      导入
+                      Import
                     </Button>
                   </div>
                 </div>
@@ -1431,7 +1432,7 @@ export function SettingsPanel() {
               <div className="p-6 border border-border rounded-xl bg-card space-y-4">
                 <h4 className="font-medium text-foreground flex items-center gap-2">
                   <RefreshCw className="h-4 w-4" />
-                  数据恢复
+                  Data recovery
                 </h4>
                 <p className="text-sm text-muted-foreground">
                   换设备或重装系统后，指向已有数据目录即可恢复所有配置和项目
@@ -1446,7 +1447,7 @@ export function SettingsPanel() {
                     className="w-full"
                   >
                     <Folder className="h-3.5 w-3.5 mr-1" />
-                    指向已有数据目录
+                    Select an existing data folder
                   </Button>
                   <p className="text-xs text-muted-foreground">
                     💡 选择包含 projects/ 和 media/ 子目录的数据目录，操作后重启应用。
@@ -1458,14 +1459,14 @@ export function SettingsPanel() {
               <div className="p-6 border border-border rounded-xl bg-card space-y-4">
                 <h4 className="font-medium text-foreground flex items-center gap-2">
                   <HardDrive className="h-4 w-4" />
-                  缓存管理
+                  Cache management
                 </h4>
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">缓存大小</p>
+                    <p className="text-sm font-medium">Cache size</p>
                     <p className="text-xs text-muted-foreground">
-                      {isCacheLoading ? "计算中..." : formatBytes(cacheSize)}
+                      {isCacheLoading ? "Calculating..." : formatBytes(cacheSize)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1494,7 +1495,7 @@ export function SettingsPanel() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">自动清理</p>
+                    <p className="text-sm font-medium">Automatic cleanup</p>
                     <p className="text-xs text-muted-foreground">默认关闭</p>
                   </div>
                   <Switch
@@ -1505,7 +1506,7 @@ export function SettingsPanel() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Label className="text-xs text-muted-foreground">清理</Label>
+                  <Label className="text-xs text-muted-foreground">Clear</Label>
                   <Input
                     type="number"
                     min={1}
@@ -1583,8 +1584,8 @@ export function SettingsPanel() {
 
               {/* About */}
               <div className="text-center py-8 text-muted-foreground border-t border-border">
-                <p className="text-sm font-medium">魔因漫创 Moyin Creator</p>
-                <p className="text-xs mt-1">v{appVersion} · AI 驱动的动漫视频创作工具</p>
+                <p className="text-sm font-medium">Moyin Creator</p>
+                <p className="text-xs mt-1">v{appVersion} · AI filmmaking studio</p>
               </div>
             </div>
           </ScrollArea>

@@ -68,10 +68,10 @@ const AGE_PRESETS = [
 
 // Sheet elements
 const SHEET_ELEMENTS = [
-  { id: 'three-view', label: '三视图', prompt: 'front view, side view, back view, turnaround', default: true },
-  { id: 'expressions', label: '表情设定', prompt: 'expression sheet, multiple facial expressions, happy, sad, angry, surprised', default: true },
-  { id: 'proportions', label: '比例设定', prompt: 'height chart, body proportions, head-to-body ratio reference', default: false },
-  { id: 'poses', label: '动作设定', prompt: 'pose sheet, various action poses, standing, sitting, running', default: false },
+  { id: 'three-view', label: "Three views", prompt: 'front view, side view, back view, turnaround', default: true },
+  { id: 'expressions', label: "Expression design", prompt: 'expression sheet, multiple facial expressions, happy, sad, angry, surprised', default: true },
+  { id: 'proportions', label: "Proportions", prompt: 'height chart, body proportions, head-to-body ratio reference', default: false },
+  { id: 'poses', label: "Action design", prompt: 'pose sheet, various action poses, standing, sitting, running', default: false },
 ] as const;
 
 type SheetElementId = typeof SHEET_ELEMENTS[number]['id'];
@@ -333,7 +333,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
       return;
     }
     if (!description.trim()) {
-      toast.error("请输入角色描述");
+      toast.error("Enter a character description");
       return;
     }
     if (selectedElements.length === 0) {
@@ -423,7 +423,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
       setPreviewUrl(result.imageUrl);
       setPreviewCharacterId(targetId);
       setGenerationStatus('completed');
-      toast.success("图片生成完成，请预览确认");
+      toast.success("Image generated. Preview to confirm.");
     } catch (error) {
       const err = error as Error;
       setGenerationStatus('error', err.message);
@@ -436,7 +436,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
   const handleSavePreview = async () => {
     if (!previewUrl || !previewCharacterId) return;
 
-    toast.loading("正在保存图片到本地...", { id: 'saving-preview' });
+    toast.loading("Saving image locally...", { id: 'saving-preview' });
     
     try {
       // Save image to local storage
@@ -468,10 +468,10 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
 
       setPreviewUrl(null);
       setPreviewCharacterId(null);
-      toast.success("角色设定图已保存到本地！", { id: 'saving-preview' });
+      toast.success("Character reference saved locally!", { id: 'saving-preview' });
     } catch (error) {
       console.error('Failed to save preview:', error);
-      toast.error("保存失败", { id: 'saving-preview' });
+      toast.error("Save failed", { id: 'saving-preview' });
     }
   };
 
@@ -485,7 +485,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
     return (
       <div className="h-full flex flex-col overflow-hidden">
         <div className="p-3 pb-2 border-b shrink-0">
-          <h3 className="font-medium text-sm">预览角色设定图</h3>
+          <h3 className="font-medium text-sm">Preview character reference</h3>
         </div>
         <ScrollArea className="flex-1 min-h-0">
           <div className="p-3 space-y-4 pb-32">
@@ -496,20 +496,20 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
                 className="w-full h-auto"
               />
               <div className="absolute top-2 left-2 bg-amber-500 text-white text-xs px-2 py-1 rounded">
-                预览
+                Preview
               </div>
             </div>
           </div>
         </ScrollArea>
         <div className="p-3 border-t space-y-2 shrink-0">
           <Button onClick={handleSavePreview} className="w-full">
-            保存设定图
+            Save reference
           </Button>
           <Button onClick={handleCreateAndGenerate} variant="outline" className="w-full" disabled={isGenerating}>
-            重新生成
+            Regenerate
           </Button>
           <Button onClick={handleDiscardPreview} variant="ghost" className="w-full text-muted-foreground" size="sm">
-            放弃并返回
+            Discard and return
           </Button>
         </div>
       </div>
@@ -519,7 +519,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
   return (
     <div className="h-full flex flex-col overflow-hidden">
       <div className="p-3 pb-2 border-b shrink-0">
-        <h3 className="font-medium text-sm">生成控制台</h3>
+        <h3 className="font-medium text-sm">Generation console</h3>
       </div>
       
       <div className="flex-1 min-h-0 overflow-y-auto">
@@ -538,10 +538,10 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
           {/* Gender and Age */}
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-2">
-              <Label className="text-xs">性别</Label>
+              <Label className="text-xs">Gender</Label>
               <Select value={gender} onValueChange={setGender} disabled={isGenerating}>
                 <SelectTrigger>
-                  <SelectValue placeholder="选择" />
+                  <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
                   {GENDER_PRESETS.map((g) => (
@@ -554,7 +554,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
               <Label className="text-xs">年龄段</Label>
               <Select value={age} onValueChange={setAge} disabled={isGenerating}>
                 <SelectTrigger>
-                  <SelectValue placeholder="选择" />
+                  <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
                   {AGE_PRESETS.map((a) => (
@@ -610,12 +610,12 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
                   {isManuallyModified ? (
                     <>
                       <AlertTriangle className="h-3 w-3 text-amber-500" />
-                      <span className="text-[10px] text-amber-500">已修改</span>
+                      <span className="text-[10px] text-amber-500">Modified</span>
                     </>
                   ) : (
                     <>
                       <CheckCircle2 className="h-3 w-3 text-green-500" />
-                      <span className="text-[10px] text-green-500">已校准</span>
+                      <span className="text-[10px] text-green-500">Calibrated</span>
                     </>
                   )}
                 </div>
@@ -827,7 +827,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
                   {/* 负面提示词 */}
                   {charNegativePrompt && (
                     <div className="space-y-2 pt-2 border-t">
-                      <Label className="text-[10px] text-muted-foreground">负面提示词</Label>
+                      <Label className="text-[10px] text-muted-foreground">Negative prompt</Label>
                       <Input
                         value={charNegativePrompt.avoid?.join(', ') || ''}
                         onChange={(e) => {
@@ -886,7 +886,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
 
           {/* Style */}
           <div className="space-y-2">
-            <Label className="text-xs">视觉风格</Label>
+            <Label className="text-xs">Visual style</Label>
             <StylePicker
               value={styleId}
               onChange={(id) => setStyleId(id)}
@@ -897,7 +897,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
           {/* Reference images */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs">参考图片</Label>
+              <Label className="text-xs">Reference image</Label>
               <span className="text-xs text-muted-foreground">{referenceImages.length}/3</span>
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -932,7 +932,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
                     onClick={() => document.getElementById('gen-panel-ref-image')?.click()}
                   >
                     <ImagePlus className="h-4 w-4" />
-                    <span className="text-[10px]">上传</span>
+                    <span className="text-[10px]">Upload</span>
                   </div>
                 </>
               )}
@@ -974,7 +974,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
               {isGenerating ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  生成中...
+                  Generating...
                 </>
               ) : (
                 <>
@@ -1117,7 +1117,7 @@ export function GenerationPanel({ selectedCharacter, onCharacterCreated }: Gener
               disabled={isGenerating}
             >
               <Copy className="h-4 w-4 mr-2" />
-              复制角色数据
+              Copy character data
             </Button>
           </div>
         </div>

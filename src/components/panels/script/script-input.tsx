@@ -42,21 +42,21 @@ import type { PromptLanguage } from "@/types/script";
 import { useScriptStore } from "@/stores/script-store";
 
 const PROMPT_LANGUAGE_OPTIONS = [
-  { value: "zh", label: "仅中文" },
-  { value: "en", label: "仅英文" },
-  { value: "zh+en", label: "中英文" },
+  { value: "zh", label: "Chinese only" },
+  { value: "en", label: "English only" },
+  { value: "zh+en", label: "Chinese and English" },
 ];
 
 const DURATION_OPTIONS = [
   { value: "auto", label: "自动" },
-  { value: "10s", label: "10秒" },
-  { value: "15s", label: "15秒" },
-  { value: "20s", label: "20秒" },
-  { value: "30s", label: "30秒" },
-  { value: "60s", label: "1分钟" },
-  { value: "90s", label: "1分30秒" },
-  { value: "120s", label: "2分钟" },
-  { value: "180s", label: "3分钟" },
+  { value: "10s", label: "10 sec" },
+  { value: "15s", label: "15 sec" },
+  { value: "20s", label: "20 sec" },
+  { value: "30s", label: "30 sec" },
+  { value: "60s", label: "1 min" },
+  { value: "90s", label: "1 min 30 sec" },
+  { value: "120s", label: "2 min" },
+  { value: "180s", label: "3 min" },
 ];
 
 const SCENE_COUNT_OPTIONS = [
@@ -78,7 +78,7 @@ const SHOT_COUNT_OPTIONS = [
   { value: "8", label: "8个分镜" },
   { value: "10", label: "10个分镜" },
   { value: "12", label: "12个分镜" },
-  { value: "custom", label: "自定义..." },
+  { value: "custom", label: "Custom..." },
 ];
 
 interface ScriptInputProps {
@@ -236,11 +236,11 @@ export function ScriptInput({
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="import" className="text-xs">
             <FileText className="h-3 w-3 mr-1" />
-            导入
+            Import
           </TabsTrigger>
           <TabsTrigger value="create" className="text-xs">
             <Sparkles className="h-3 w-3 mr-1" />
-            创作
+            Create
           </TabsTrigger>
         </TabsList>
 
@@ -248,7 +248,7 @@ export function ScriptInput({
         <TabsContent value="import" className="flex-1 mt-3 overflow-y-auto">
           <div className="space-y-2">
             <Label className="text-xs text-muted-foreground">
-              粘贴完整剧本（包含大纲、人物小传、各集内容）
+              Paste the full screenplay, including outline, character biographies and episodes
             </Label>
             <Textarea
               placeholder="支持的格式：\n• 第X集（集标记）\n• **1-1日 内 地点**（场景头）\n• 人物：角色A、角色B\n• 角色名：（动作）台词\n• △动作描写\n• 【字幕】【闪回】等"
@@ -302,7 +302,7 @@ export function ScriptInput({
                             <span className="w-5 h-5 rounded-full border-2 border-current" />
                           )}
                           <span className="text-base">AI 校准分镜</span>
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">二次</span>
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Second pass</span>
                         </div>
                       )}
                       
@@ -317,7 +317,7 @@ export function ScriptInput({
                             <span className="w-5 h-5 rounded-full border-2 border-current" />
                           )}
                           <span className="text-base">AI 角色校准</span>
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">二次</span>
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Second pass</span>
                         </div>
                       )}
                       
@@ -332,7 +332,7 @@ export function ScriptInput({
                             <span className="w-5 h-5 rounded-full border-2 border-current" />
                           )}
                           <span className="text-base">AI 场景校准</span>
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">二次</span>
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Second pass</span>
                         </div>
                       )}
                     </>
@@ -348,7 +348,7 @@ export function ScriptInput({
                         ) : (
                           <span className="w-5 h-5 rounded-full border-2 border-current" />
                         )}
-                        <span className="text-base">导入剧本</span>
+                        <span className="text-base">Import screenplay</span>
                       </div>
                       
                       {/* 标题校准 */}
@@ -442,12 +442,12 @@ export function ScriptInput({
               {isGenerating ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  生成中...
+                  Generating...
                 </>
               ) : (
                 <>
                   <Sparkles className="h-4 w-4 mr-2" />
-                  AI生成剧本
+                  Generate screenplay with AI
                 </>
               )}
             </Button>
@@ -456,7 +456,7 @@ export function ScriptInput({
             {rawScript && (
               <div className="space-y-2">
                 <Label className="text-xs text-muted-foreground">
-                  生成的剧本（可编辑）
+                  Generated screenplay (editable)
                 </Label>
                 <Textarea
                   value={rawScript}
@@ -497,7 +497,7 @@ export function ScriptInput({
         {mode === "import" && (
           <div className="space-y-3">
             <div className="space-y-1">
-              <Label className="text-xs">剧本语言</Label>
+              <Label className="text-xs">Script language</Label>
               <Select
                 value={language}
                 onValueChange={onLanguageChange}
@@ -507,17 +507,17 @@ export function ScriptInput({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="中文">中文</SelectItem>
+                  <SelectItem value="中文">Chinese</SelectItem>
                   <SelectItem value="English">English</SelectItem>
-                  <SelectItem value="日本語">日本語</SelectItem>
+                  <SelectItem value="日本語">Japanese</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">提示词语言</Label>
+              <Label className="text-xs">Prompt language</Label>
               <Select
-                value={promptLanguage || "zh"}
+                value={promptLanguage || "en"}
                 onValueChange={(v) => onPromptLanguageChange?.(v as PromptLanguage)}
                 disabled={parseStatus === "parsing"}
               >
@@ -539,17 +539,17 @@ export function ScriptInput({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label className="text-xs">场景数量（可选）</Label>
+                <Label className="text-xs">Scene count (optional)</Label>
                 <Select
                   value={sceneCount || ""}
                   onValueChange={(v) => onSceneCountChange?.(v)}
                   disabled={parseStatus === "parsing"}
                 >
                   <SelectTrigger className="h-8 text-xs">
-                    <SelectValue placeholder="自动" />
+                    <SelectValue placeholder="Automatic" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="auto">自动</SelectItem>
+                    <SelectItem value="auto">Automatic</SelectItem>
                     {SCENE_COUNT_OPTIONS.map((opt) => (
                       <SelectItem key={opt.value} value={opt.value}>
                         {opt.label}
@@ -560,14 +560,14 @@ export function ScriptInput({
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs">分镜数量（可选）</Label>
+                <Label className="text-xs">Shot count (optional)</Label>
                 {showCustomShotInput ? (
                   <div className="flex gap-1">
                     <Input
                       type="number"
                       min="1"
                       max="100"
-                      placeholder="输入数量"
+                      placeholder="Enter quantity"
                       value={customShotValue}
                       onChange={(e) => setCustomShotValue(e.target.value)}
                       onBlur={() => {
@@ -593,7 +593,7 @@ export function ScriptInput({
                         onShotCountChange?.("auto");
                       }}
                     >
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 ) : (
@@ -609,10 +609,10 @@ export function ScriptInput({
                     disabled={parseStatus === "parsing"}
                   >
                     <SelectTrigger className="h-8 text-xs">
-                      <SelectValue placeholder="自动" />
+                      <SelectValue placeholder="Automatic" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="auto">自动</SelectItem>
+                      <SelectItem value="auto">Automatic</SelectItem>
                       {SHOT_COUNT_OPTIONS.map((opt) => (
                         <SelectItem key={opt.value} value={opt.value}>
                           {opt.label}
@@ -628,7 +628,7 @@ export function ScriptInput({
             <div className="space-y-1">
               <Label className="text-xs flex items-center gap-1">
                 <Palette className="h-3 w-3" />
-                视觉风格
+                Visual style
               </Label>
               <StylePicker
                 value={styleId}
@@ -646,9 +646,9 @@ export function ScriptInput({
         {mode === "create" && (
           <div className="space-y-3">
             <div className="space-y-1">
-              <Label className="text-xs">提示词语言</Label>
+              <Label className="text-xs">Prompt language</Label>
               <Select
-                value={promptLanguage || "zh"}
+                value={promptLanguage || "en"}
                 onValueChange={(v) => onPromptLanguageChange?.(v as PromptLanguage)}
                 disabled={parseStatus === "parsing"}
               >
@@ -669,7 +669,7 @@ export function ScriptInput({
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="space-y-1">
-                <Label className="text-xs">语言</Label>
+                <Label className="text-xs">Language</Label>
                 <Select
                   value={language}
                   onValueChange={onLanguageChange}
@@ -679,15 +679,15 @@ export function ScriptInput({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="中文">中文</SelectItem>
+                    <SelectItem value="中文">Chinese</SelectItem>
                     <SelectItem value="English">English</SelectItem>
-                    <SelectItem value="日本語">日本語</SelectItem>
+                    <SelectItem value="日本語">Japanese</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs">时长</Label>
+                <Label className="text-xs">Duration</Label>
                 <Select
                   value={targetDuration}
                   onValueChange={onDurationChange}
@@ -707,7 +707,7 @@ export function ScriptInput({
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs">风格</Label>
+                <Label className="text-xs">Style</Label>
                 <StylePicker
                   value={styleId}
                   onChange={(id) => onStyleChange(id)}
@@ -718,17 +718,17 @@ export function ScriptInput({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label className="text-xs">场景数量（可选）</Label>
+                <Label className="text-xs">Scene count (optional)</Label>
                 <Select
                   value={sceneCount || ""}
                   onValueChange={(v) => onSceneCountChange?.(v)}
                   disabled={parseStatus === "parsing"}
                 >
                   <SelectTrigger className="h-8 text-xs">
-                    <SelectValue placeholder="自动" />
+                    <SelectValue placeholder="Automatic" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="auto">自动</SelectItem>
+                    <SelectItem value="auto">Automatic</SelectItem>
                     {SCENE_COUNT_OPTIONS.map((opt) => (
                       <SelectItem key={opt.value} value={opt.value}>
                         {opt.label}
@@ -739,14 +739,14 @@ export function ScriptInput({
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs">分镜数量（可选）</Label>
+                <Label className="text-xs">Shot count (optional)</Label>
                 {showCustomShotInput ? (
                   <div className="flex gap-1">
                     <Input
                       type="number"
                       min="1"
                       max="100"
-                      placeholder="输入数量"
+                      placeholder="Enter quantity"
                       value={customShotValue}
                       onChange={(e) => setCustomShotValue(e.target.value)}
                       onBlur={() => {
@@ -772,7 +772,7 @@ export function ScriptInput({
                         onShotCountChange?.("auto");
                       }}
                     >
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 ) : (
@@ -788,10 +788,10 @@ export function ScriptInput({
                     disabled={parseStatus === "parsing"}
                   >
                     <SelectTrigger className="h-8 text-xs">
-                      <SelectValue placeholder="自动" />
+                      <SelectValue placeholder="Automatic" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="auto">自动</SelectItem>
+                      <SelectItem value="auto">Automatic</SelectItem>
                       {SHOT_COUNT_OPTIONS.map((opt) => (
                         <SelectItem key={opt.value} value={opt.value}>
                           {opt.label}
@@ -810,8 +810,8 @@ export function ScriptInput({
           <div className="flex items-start gap-2 p-2 rounded-md bg-yellow-500/10 border border-yellow-500/20">
             <AlertCircle className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
             <div className="text-xs text-yellow-600 dark:text-yellow-400">
-              <p className="font-medium">API 未配置</p>
-              <p className="opacity-80">请在设置中配置API密钥</p>
+              <p className="font-medium">API not configured</p>
+              <p className="opacity-80">Configure your API key in Settings</p>
             </div>
           </div>
         )}
@@ -829,12 +829,12 @@ export function ScriptInput({
               {isImporting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  导入中...
+                  Importing...
                 </>
               ) : (
                 <>
                   <FileText className="h-4 w-4 mr-2" />
-                  导入完整剧本
+                  Import full screenplay
                 </>
               )}
             </Button>
@@ -851,7 +851,7 @@ export function ScriptInput({
               {isCalibrating || calibrationStatus === 'calibrating' ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  AI校准中...
+                  AI calibrating...
                 </>
               ) : (
                 <>
@@ -873,14 +873,14 @@ export function ScriptInput({
               {isGeneratingSynopsis || synopsisStatus === 'generating' ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  生成大纲中...
+                  Generating outline...
                 </>
               ) : (
                 <>
                   <BookOpen className="h-4 w-4 mr-2" />
                   {(missingSynopsisCount ?? 0) > 0 
                     ? `生成大纲（${missingSynopsisCount}集缺失）`
-                    : '重新生成大纲'
+                    : "Regenerate outline"
                   }
                 </>
               )}
@@ -898,12 +898,12 @@ export function ScriptInput({
               {parseStatus === "parsing" ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  解析中...
+                  Parsing...
                 </>
               ) : (
                 <>
                   <Wand2 className="h-4 w-4 mr-2" />
-                  AI解析剧本
+                  Analyse screenplay
                 </>
               )}
             </Button>

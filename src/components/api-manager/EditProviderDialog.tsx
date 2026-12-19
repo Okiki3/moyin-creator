@@ -57,7 +57,7 @@ export function EditProviderDialog({
     if (!provider) return;
 
     if (!name.trim()) {
-      toast.error("请输入名称");
+      toast.error("Enter a name");
       return;
     }
 
@@ -76,7 +76,7 @@ export function EditProviderDialog({
     });
 
     onOpenChange(false);
-    toast.success("已保存更改");
+    toast.success("Changes saved");
   };
 
   const keyCount = getApiKeyCount(apiKey);
@@ -91,17 +91,17 @@ export function EditProviderDialog({
         <div className="flex flex-col gap-4 py-4">
           {/* Platform (read-only) */}
           <div className="space-y-2">
-            <Label className="text-muted-foreground">平台</Label>
+            <Label className="text-muted-foreground">Platform</Label>
             <Input value={provider?.platform || ""} disabled className="bg-muted" />
           </div>
 
           {/* Name */}
           <div className="space-y-2">
-            <Label>名称</Label>
+            <Label>Name</Label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="供应商名称"
+              placeholder="Provider name"
             />
           </div>
 
@@ -126,7 +126,7 @@ export function EditProviderDialog({
             <Textarea
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              placeholder="输入 API Keys（每行一个，或用逗号分隔）"
+              placeholder="Enter API keys, one per line or comma-separated"
               className="font-mono text-sm min-h-[100px]"
             />
             <p className="text-xs text-muted-foreground">
@@ -150,9 +150,9 @@ export function EditProviderDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            取消
+            Cancel
           </Button>
-          <Button onClick={handleSave}>保存</Button>
+          <Button onClick={handleSave}>Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

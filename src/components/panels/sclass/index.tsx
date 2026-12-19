@@ -87,7 +87,7 @@ export function SClassView() {
           <div className="flex items-center gap-2">
             {hasSplitScenes && (
               <span className="text-xs text-muted-foreground">
-                {splitScenes.length} 个分镜
+                {splitScenes.length}  shots
               </span>
             )}
             <Button

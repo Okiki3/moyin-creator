@@ -200,7 +200,7 @@ export function GenerationProgress() {
       <div className="flex items-center justify-between">
         <h3 className="font-medium text-sm">生成进度</h3>
         <span className="text-sm text-muted-foreground">
-          {overallProgress.completed} / {overallProgress.total} 场景
+          {overallProgress.completed} / {overallProgress.total} Scene
         </span>
       </div>
 
@@ -221,13 +221,13 @@ export function GenerationProgress() {
           {statusCounts.completed > 0 && (
             <span className="flex items-center gap-1 text-green-500">
               <CheckCircle2 className="h-3 w-3" />
-              {statusCounts.completed} 完成
+              {statusCounts.completed} Done
             </span>
           )}
           {statusCounts.generating > 0 && (
             <span className="flex items-center gap-1 text-primary">
               <Loader2 className="h-3 w-3 animate-spin" />
-              {statusCounts.generating} 生成中
+              {statusCounts.generating} Generating
             </span>
           )}
           {statusCounts.pending > 0 && (
@@ -239,7 +239,7 @@ export function GenerationProgress() {
           {statusCounts.failed > 0 && (
             <span className="flex items-center gap-1 text-destructive">
               <AlertCircle className="h-3 w-3" />
-              {statusCounts.failed} 失败
+              {statusCounts.failed} Failed
             </span>
           )}
         </div>

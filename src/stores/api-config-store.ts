@@ -1,3 +1,4 @@
+import { relayAwareFetch } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -55,14 +56,14 @@ export const AI_FEATURES: Array<{
   name: string;
   description: string;
 }> = [
-  { key: 'script_analysis', name: '剧本分析', description: '将故事文本分解为结构化剧本' },
-  { key: 'character_generation', name: '角色生成', description: '生成角色参考图和变体服装' },
-  { key: 'scene_generation', name: '场景生成', description: '生成场景环境参考图' },
-  { key: 'video_generation', name: '视频生成', description: '将图片转换为视频' },
-  { key: 'image_understanding', name: '图片理解', description: '分析图片内容' },
-  { key: 'chat', name: '通用对话', description: 'AI 对话和文本生成' },
-  { key: 'freedom_image', name: '自由板块-图片', description: '自由板块独立的图片生成配置' },
-  { key: 'freedom_video', name: '自由板块-视频', description: '自由板块独立的视频生成配置' },
+  { key: 'script_analysis', name: 'Script analysis', description: 'Break a story into a structured screenplay' },
+  { key: 'character_generation', name: 'Character generation', description: 'Generate character references and wardrobe variations' },
+  { key: 'scene_generation', name: 'Scene generation', description: 'Generate location reference images' },
+  { key: 'video_generation', name: 'Video generation', description: 'Generate video from images or text' },
+  { key: 'image_understanding', name: 'Image understanding', description: 'Analyse image contents' },
+  { key: 'chat', name: 'General chat', description: 'AI conversation and text generation' },
+  { key: 'freedom_image', name: 'Studio – image', description: 'Independent image generation for the studio' },
+  { key: 'freedom_video', name: 'Studio – video', description: 'Independent video generation for the studio' },
 ];
 
 
@@ -485,7 +486,7 @@ export interface APIConfigStatus {
  * 2. runninghub - RunningHub，视角切换/多角度生成
  */
 const PROVIDER_INFO: Record<ProviderId, { name: string; services: ServiceType[] }> = {
-  memefast: { name: '魔因API', services: ['chat', 'image', 'video', 'vision'] },
+  memefast: { name: 'Moyin API', services: ['chat', 'image', 'video', 'vision'] },
   runninghub: { name: 'RunningHub', services: ['image', 'vision'] },
   openai: { name: 'OpenAI', services: [] },
   custom: { name: 'Custom', services: [] },
@@ -507,7 +508,7 @@ const defaultFeatureBindings: FeatureBindings = {
 const defaultImageHostProviders: ImageHostProvider[] = createDefaultImageHostProviders();
 
 // Pre-fill MemeFast for new users (no API Key, just the provider entry)
-const memefastTemplate = DEFAULT_PROVIDERS.find(p => p.platform === 'memefast');
+const starterProviders = DEFAULT_PROVIDERS.filter(p => ['relayfast','memefast'].includes(p.platform));
 
 function omitRecordKeys<T>(record: Record<string, T>, keys: Iterable<string>): Record<string, T> {
   const next = { ...record };
@@ -518,14 +519,12 @@ function omitRecordKeys<T>(record: Record<string, T>, keys: Iterable<string>): R
 }
 
 const initialState: APIConfigState = {
-  providers: memefastTemplate
-    ? [{ id: generateId(), ...memefastTemplate, apiKey: '' }]
-    : [],
+  providers: starterProviders.map(template => ({ id: generateId(), ...template, apiKey: '' })),
   featureBindings: defaultFeatureBindings,
   apiKeys: {},
   concurrency: 1,  // Default to serial execution (single key rate limit)
-  aspectRatio: '16:9',
-  orientation: 'landscape',
+  aspectRatio: '9:16',
+  orientation: 'portrait',
   advancedOptions: { ...DEFAULT_ADVANCED_OPTIONS },
   imageHostProviders: defaultImageHostProviders,
   modelEndpointTypes: {},
@@ -609,7 +608,7 @@ export const useAPIConfigStore = create<APIConfigStore>()(
             const domain = baseUrl.replace(/\/v\d+$/, '');
             const pricingUrl = `${domain}/api/pricing_new`;
 
-            const response = await fetch(pricingUrl);
+            const response = await relayAwareFetch(pricingUrl);
             if (!response.ok) {
               return { success: false, count: 0, error: `pricing_new API 返回 ${response.status}` };
             }
@@ -656,7 +655,7 @@ export const useAPIConfigStore = create<APIConfigStore>()(
 
             for (let ki = 0; ki < keys.length; ki++) {
               try {
-                const resp = await fetch(modelsUrl, {
+                const resp = await relayAwareFetch(modelsUrl, {
                   headers: { 'Authorization': `Bearer ${keys[ki]}` },
                 });
                 if (!resp.ok) {
@@ -691,7 +690,7 @@ export const useAPIConfigStore = create<APIConfigStore>()(
 
             for (let ki = 0; ki < keys.length; ki++) {
               try {
-                const response = await fetch(modelsUrl, {
+                const response = await relayAwareFetch(modelsUrl, {
                   headers: { 'Authorization': `Bearer ${keys[ki]}` },
                 });
 
@@ -1130,7 +1129,7 @@ export const useAPIConfigStore = create<APIConfigStore>()(
     }),
     {
       name: 'opencut-api-config',  // localStorage key
-      version: 13,  // v13: clear stale metadata caches on upgrade + fix chained migration
+      version: 14,  // v13: clear stale metadata caches on upgrade + fix chained migration
       migrate: (persistedState: unknown, version: number) => {
         // Use mutable result object for chained migration
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -1436,6 +1435,10 @@ export const useAPIConfigStore = create<APIConfigStore>()(
           }
         }
         result.featureBindings = finalBindings;
+        if (!result.providers?.some(p => p.platform === 'relayfast' || p.baseUrl?.includes('relay.fast'))) {
+          const template = DEFAULT_PROVIDERS.find(p => p.platform === 'relayfast');
+          if (template) result.providers = [...(result.providers || []), { ...template, id: generateId(), apiKey: '' }];
+        }
 
         // Resolve image host providers (handles all legacy formats)
         result.imageHostProviders = resolveImageHostProviders();

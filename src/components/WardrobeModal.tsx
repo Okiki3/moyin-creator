@@ -168,7 +168,7 @@ export function WardrobeModal({
                   className="h-7 text-xs border-zinc-700 hover:bg-zinc-800"
                 >
                   <Plus className="w-3 h-3 mr-1" />
-                  添加变体
+                  Add variation
                 </Button>
               </div>
 
@@ -203,14 +203,14 @@ export function WardrobeModal({
                         setNewVariationPrompt("");
                       }}
                     >
-                      取消
+                      Cancel
                     </Button>
                     <Button
                       size="sm"
                       onClick={handleAddVariation}
                       disabled={!newVariationName.trim()}
                     >
-                      添加
+                      Add
                     </Button>
                   </div>
                 </div>
@@ -285,7 +285,7 @@ function VariationCard({
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-zinc-700">
             <ImageIcon className="w-8 h-8 mb-1" />
-            <span className="text-[10px]">未生成</span>
+            <span className="text-[10px]">Not generated</span>
           </div>
         )}
 
@@ -316,7 +316,7 @@ function VariationCard({
           className="w-full mt-2 h-7 text-xs border-zinc-700"
         >
           <Wand2 className="w-3 h-3 mr-1" />
-          生成图片
+          Generate image
         </Button>
       )}
 
@@ -328,7 +328,7 @@ function VariationCard({
           disabled={isGenerating}
           className="w-full mt-2 h-7 text-xs text-zinc-500 hover:text-zinc-300"
         >
-          重新生成
+          Regenerate
         </Button>
       )}
     </div>

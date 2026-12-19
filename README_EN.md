@@ -34,6 +34,34 @@
 
 Each stage's output automatically flows into the next — no manual glue required. Supports multiple mainstream AI models, ideal for batch production of short dramas, anime series, trailers, and more.
 
+## Web edition (English)
+
+This fork adds a browser/iPad production workspace while preserving the existing desktop editor.
+
+### Run locally
+
+```bash
+npm ci --ignore-scripts --legacy-peer-deps
+npm run build:web
+npm run start:web
+```
+
+Open http://localhost:8080. Docker and Railway use the included Dockerfile and health check. The original desktop commands still work separately.
+
+### Relay.fast production workflow
+
+1. Open **Production** from the main sidebar (or inside any project).
+2. Enter your Relay.fast key for this session, or use the provider configured in Settings. Verify the connection without purchasing a generation.
+3. Create or edit the eight-scene plan. Attach character references and custom voice files to the local continuity library. Import completed clips with **Attach completed clip**, review each and approve in order.
+4. Enter the original scene prompt and exact dialogue. Confirm the text-only limitation and submit a single job.
+5. The workspace requests 15 seconds and 720 × 1280 (9:16) using Gemini Omni 1.2 Flash. Check the actual metadata, audio, acting and continuity before approval. If a request is interrupted, recover its existing job ID instead of automatically spending credits again.
+
+Relay.fast documents the `gemini-omni-1.2-flash` model, JSON `POST /v1/videos` and `GET /v1/videos/{id}` for job polling. The published catalog lists text input and video output. Duration, size, image references and custom voice inputs have not been verified for this specific model; the app requests the first two and does not send unsupported reference files. See https://relay.fast/pricing/gemini-omni-1.2-flash.
+
+The browser stores project data, reference media and clips in IndexedDB on the current device. Export the plan and download clips separately for backups. Production session keys are not written to disk. Keys entered in the original Settings panel remain stored locally by that panel. The server forwards only authorized requests to explicitly allowed relay.fast paths and does not store or provide a shared key. Other providers need browser CORS support or the desktop app.
+
+English localization covers navigation, dashboard, major settings and many editor controls; specialised legacy prompts, presets and text remain to be translated. Original API protocol tokens and attribution are preserved.
+
 ## Features
 
 ### ⭐ S-Class Module — Seedance 2.5, MAGI-2 and SkyReels-V4 Multimodal Creation

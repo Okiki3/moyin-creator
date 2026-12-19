@@ -245,14 +245,14 @@ export function StoryboardPreview({ onBack, onSplitComplete }: StoryboardPreview
           <AlertCircle className="h-8 w-8 text-destructive" />
         </div>
         <div className="text-center space-y-1">
-          <p className="text-sm font-medium text-destructive">生成失败</p>
+          <p className="text-sm font-medium text-destructive">Generation failed</p>
           <p className="text-xs text-muted-foreground max-w-[250px]">
             {storyboardError || splitError || "未知错误"}
           </p>
         </div>
         <Button variant="outline" onClick={handleRegenerate} className="mt-4">
           <RefreshCw className="h-4 w-4 mr-2" />
-          重新生成
+          Regenerate
         </Button>
       </div>
     );
@@ -331,7 +331,7 @@ export function StoryboardPreview({ onBack, onSplitComplete }: StoryboardPreview
                 className="flex-1"
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
-                重新生成
+                Regenerate
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -351,12 +351,12 @@ export function StoryboardPreview({ onBack, onSplitComplete }: StoryboardPreview
                 {isSplitting ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    {storyboardConfig.sceneCount === 1 ? '处理中...' : '切割中...'}
+                    {storyboardConfig.sceneCount === 1 ? '处理中...' : "Splitting..."}
                   </>
                 ) : (
                   <>
                     <Scissors className="h-4 w-4 mr-2" />
-                    {storyboardConfig.sceneCount === 1 ? '下一步' : '切割场景'}
+                    {storyboardConfig.sceneCount === 1 ? "Next" : '切割场景'}
                   </>
                 )}
               </Button>

@@ -1343,7 +1343,7 @@ export function ScriptView() {
       const model = featureConfig.models?.[0];
       
       if (!baseUrl || !model) {
-        toast.error('请先在设置中配置「剧本分析」的 Base URL 和模型');
+        toast.error("Configure the base URL and model for Script analysis in Settings");
         setParseStatus(projectId, "error", "缺少 Base URL 或模型配置");
         return;
       }
@@ -1405,7 +1405,7 @@ export function ScriptView() {
       const baseUrl = featureConfig.baseUrl?.replace(/\/+$/, '');
       const model = featureConfig.models?.[0];
       if (!baseUrl || !model) {
-        toast.error('请先在设置中配置「剧本分析」的 Base URL 和模型');
+        toast.error("Configure the base URL and model for Script analysis in Settings");
         setParseStatus(projectId, "error", "缺少 Base URL 或模型配置");
         return;
       }
@@ -1518,7 +1518,7 @@ export function ScriptView() {
         const baseUrl = featureConfig.baseUrl?.replace(/\/+$/, '');
         const model = featureConfig.models?.[0];
         if (!baseUrl || !model) {
-          toast.error('请先在设置中配置「剧本分析」的 Base URL 和模型');
+          toast.error("Configure the base URL and model for Script analysis in Settings");
           setShotStatus(projectId, "error", "缺少 Base URL 或模型配置");
           return;
         }
@@ -1923,7 +1923,7 @@ export function ScriptView() {
       return {
         found: false,
         name: '',
-        message: '请先导入剧本',
+        message: "Import the screenplay first",
       };
     }
     
@@ -1953,7 +1953,7 @@ export function ScriptView() {
       return {
         found: false,
         name: '',
-        message: '查找失败，请重试',
+        message: "Search failed. Try again.",
       };
     }
   }, [scriptProject?.projectBackground, episodeRawScripts, scriptData?.characters]);
@@ -1972,7 +1972,7 @@ export function ScriptView() {
     if (!background) {
       return {
         found: false,
-        message: '请先导入剧本',
+        message: "Import the screenplay first",
       };
     }
     
@@ -2000,7 +2000,7 @@ export function ScriptView() {
       console.error('[handleAIFindScene] 错误:', error);
       return {
         found: false,
-        message: '查找失败，请重试',
+        message: "Search failed. Try again.",
       };
     }
   }, [scriptProject?.projectBackground, episodeRawScripts, scriptData?.scenes]);
@@ -2015,7 +2015,7 @@ export function ScriptView() {
     
     const background = scriptProject?.projectBackground;
     if (!background) {
-      toast.error('请先导入剧本');
+      toast.error("Import the screenplay first");
       return;
     }
     
@@ -2130,7 +2130,7 @@ export function ScriptView() {
     
     const background = scriptProject?.projectBackground;
     if (!background) {
-      toast.error('请先导入剧本');
+      toast.error("Import the screenplay first");
       return;
     }
     
@@ -2352,7 +2352,7 @@ export function ScriptView() {
           </h2>
           <span className="text-xs text-muted-foreground">
             {parseStatus === "parsing"
-              ? "解析中..."
+              ? "Parsing..."
               : scriptProject?.shotStatus === "generating"
               ? "分镜生成中..."
               : parseStatus === "ready" && scriptData
@@ -2508,7 +2508,7 @@ export function ScriptView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={() => handleStructureCompletion()}>
               确认覆盖
             </AlertDialogAction>

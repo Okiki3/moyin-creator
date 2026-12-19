@@ -67,7 +67,7 @@ export function ExportPanel({ projectName, scriptData, shots, targetDuration }: 
       );
 
       if (success) {
-        toast.success('导出完成！');
+        toast.success("Export complete!");
       }
     } catch (error) {
       const err = error as Error;
@@ -128,7 +128,7 @@ export function ExportPanel({ projectName, scriptData, shots, targetDuration }: 
         </div>
         <div className="p-2 rounded bg-muted/50">
           <div className="text-lg font-semibold text-green-500">{stats.imagesReady}</div>
-          <div className="text-xs text-muted-foreground">图片就绪</div>
+          <div className="text-xs text-muted-foreground">Image ready</div>
         </div>
         <div className="p-2 rounded bg-muted/50">
           <div className="text-lg font-semibold text-blue-500">{stats.videosReady}</div>

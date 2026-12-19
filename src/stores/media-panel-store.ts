@@ -19,7 +19,7 @@ import { create } from "zustand";
 import type { CharacterIdentityAnchors, CharacterNegativePrompt } from "@/types/script";
 
 // Tab-based navigation (simpler flat structure)
-export type Tab = "dashboard" | "overview" | "script" | "characters" | "scenes" | "freedom" | "director" | "sclass" | "assets" | "media" | "export" | "settings";
+export type Tab = "production" | "dashboard" | "overview" | "script" | "characters" | "scenes" | "freedom" | "director" | "sclass" | "assets" | "media" | "export" | "settings";
 
 export interface NavItem {
   id: Tab;
@@ -30,21 +30,22 @@ export interface NavItem {
 
 // Main navigation items (top section)
 export const mainNavItems: NavItem[] = [
-  { id: "overview", label: "概览", icon: LayoutDashboardIcon },
-  { id: "script", label: "剧本", icon: FileTextIcon, phase: "01" },
-  { id: "characters", label: "角色", icon: UsersIcon, phase: "02" },
-  { id: "scenes", label: "场景", icon: MapPinIcon, phase: "02" },
-  { id: "director", label: "导演", icon: ClapperboardIcon, phase: "03" },
-  { id: "sclass", label: "S级", icon: SparklesIcon, phase: "03" },
-  { id: "assets", label: "资产", icon: FolderOpenIcon },
-  { id: "media", label: "素材", icon: VideoIcon },
-  { id: "export", label: "导出", icon: FilmIcon, phase: "04" },
-  { id: "freedom", label: "自由", icon: PaletteIcon, phase: "02" },
+  { id: "production", label: "Production", icon: FilmIcon },
+  { id: "overview", label: "Overview", icon: LayoutDashboardIcon },
+  { id: "script", label: "Script", icon: FileTextIcon, phase: "01" },
+  { id: "characters", label: "Cast", icon: UsersIcon, phase: "02" },
+  { id: "scenes", label: "Scenes", icon: MapPinIcon, phase: "02" },
+  { id: "director", label: "Director", icon: ClapperboardIcon, phase: "03" },
+  { id: "sclass", label: "Pro", icon: SparklesIcon, phase: "03" },
+  { id: "assets", label: "Assets", icon: FolderOpenIcon },
+  { id: "media", label: "Media", icon: VideoIcon },
+  { id: "export", label: "Export", icon: FilmIcon, phase: "04" },
+  { id: "freedom", label: "Studio", icon: PaletteIcon, phase: "02" },
 ];
 
 // Bottom navigation items
 export const bottomNavItems: NavItem[] = [
-  { id: "settings", label: "设置", icon: SettingsIcon },
+  { id: "settings", label: "Settings", icon: SettingsIcon },
 ];
 
 // Legacy exports for compatibility
@@ -57,25 +58,26 @@ export interface StageConfig {
   tabs: Tab[];
 }
 export const stages: StageConfig[] = [
-  { id: "script", label: "剧本", phase: "Phase 01", icon: FileTextIcon, tabs: ["script"] },
-  { id: "assets", label: "角色与场景", phase: "Phase 02", icon: UsersIcon, tabs: ["characters", "scenes"] },
-  { id: "director", label: "导演工作台", phase: "Phase 03", icon: ClapperboardIcon, tabs: ["director"] },
-  { id: "export", label: "成片与导出", phase: "Phase 04", icon: FilmIcon, tabs: ["export"] },
+  { id: "script", label: "Script", phase: "Phase 01", icon: FileTextIcon, tabs: ["script"] },
+  { id: "assets", label: "Cast & scenes", phase: "Phase 02", icon: UsersIcon, tabs: ["characters", "scenes"] },
+  { id: "director", label: "Director workspace", phase: "Phase 03", icon: ClapperboardIcon, tabs: ["director"] },
+  { id: "export", label: "Film & export", phase: "Phase 04", icon: FilmIcon, tabs: ["export"] },
 ];
 
 export const tabs: { [key in Tab]: { icon: LucideIcon; label: string; stage?: Stage } } = {
-  dashboard: { icon: FileTextIcon, label: "项目" },
-  overview: { icon: LayoutDashboardIcon, label: "概览" },
-  script: { icon: FileTextIcon, label: "剧本", stage: "script" },
-  characters: { icon: UsersIcon, label: "角色", stage: "assets" },
-  scenes: { icon: MapPinIcon, label: "场景", stage: "assets" },
-  freedom: { icon: PaletteIcon, label: "自由" },
-  director: { icon: ClapperboardIcon, label: "导演", stage: "director" },
-  sclass: { icon: SparklesIcon, label: "S级", stage: "director" },
-  assets: { icon: FolderOpenIcon, label: "资产" },
-  media: { icon: VideoIcon, label: "素材" },
-  export: { icon: FilmIcon, label: "导出", stage: "export" },
-  settings: { icon: SettingsIcon, label: "设置" },
+  production: { icon: FilmIcon, label: "Production" },
+  dashboard: { icon: FileTextIcon, label: "Projects" },
+  overview: { icon: LayoutDashboardIcon, label: "Overview" },
+  script: { icon: FileTextIcon, label: "Script", stage: "script" },
+  characters: { icon: UsersIcon, label: "Cast", stage: "assets" },
+  scenes: { icon: MapPinIcon, label: "Scenes", stage: "assets" },
+  freedom: { icon: PaletteIcon, label: "Studio" },
+  director: { icon: ClapperboardIcon, label: "Director", stage: "director" },
+  sclass: { icon: SparklesIcon, label: "Pro", stage: "director" },
+  assets: { icon: FolderOpenIcon, label: "Assets" },
+  media: { icon: VideoIcon, label: "Media" },
+  export: { icon: FilmIcon, label: "Export", stage: "export" },
+  settings: { icon: SettingsIcon, label: "Settings" },
 };
 
 // Data passed from script panel to director

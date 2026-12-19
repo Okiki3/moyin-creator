@@ -107,7 +107,7 @@ function FolderContextMenu({
       <ContextMenuContent>
         <ContextMenuItem onClick={() => onRename(folder)}>
           <Pencil className="h-4 w-4 mr-2" />
-          重命名
+          Rename
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem
@@ -115,7 +115,7 @@ function FolderContextMenu({
           onClick={() => onDelete(folder.id)}
         >
           <Trash2 className="h-4 w-4 mr-2" />
-          删除文件夹
+          Delete folder
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -166,17 +166,17 @@ function MediaItemWithContextMenu({
         )}
         <ContextMenuItem onClick={() => onRename(item)}>
           <Pencil className="h-4 w-4 mr-2" />
-          重命名
+          Rename
         </ContextMenuItem>
         <ContextMenuSub>
           <ContextMenuSubTrigger>
             <FolderInput className="h-4 w-4 mr-2" />
-            移动到
+            Move to
           </ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuItem onClick={() => onMove(item.id, null)}>
               <Home className="h-4 w-4 mr-2" />
-              根目录
+              Root
             </ContextMenuItem>
             {folders.map((f) => (
               <ContextMenuItem key={f.id} onClick={() => onMove(item.id, f.id)}>
@@ -189,7 +189,7 @@ function MediaItemWithContextMenu({
         <ContextMenuSeparator />
         <ContextMenuItem onClick={() => onExport(item)}>
           <Download className="h-4 w-4 mr-2" />
-          导出
+          Export
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem
@@ -197,7 +197,7 @@ function MediaItemWithContextMenu({
           onClick={(e) => onRemove(e, item.id)}
         >
           <Trash2 className="h-4 w-4 mr-2" />
-          删除
+          Delete
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -585,7 +585,7 @@ export function MediaView() {
   // Handle folder delete
   const handleDeleteFolder = (id: string) => {
     deleteFolder(id);
-    toast.success("文件夹已删除");
+    toast.success("Folder deleted");
   };
 
   // Handle move to folder
@@ -692,7 +692,7 @@ export function MediaView() {
             className="hover:text-primary flex items-center gap-1 shrink-0"
           >
             <Home className="h-3 w-3" />
-            根目录
+            Root
           </button>
           {breadcrumbPath.map((folder) => (
             <span key={folder.id} className="flex items-center gap-1 shrink-0">
@@ -720,7 +720,7 @@ export function MediaView() {
             ) : (
               <CloudUpload className="h-4 w-4 mr-2" />
             )}
-            上传
+            Upload
           </Button>
 
           <TooltipProvider>
@@ -735,7 +735,7 @@ export function MediaView() {
                   <FolderPlus className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>新建文件夹</TooltipContent>
+              <TooltipContent>New folder</TooltipContent>
             </Tooltip>
           </TooltipProvider>
 
@@ -769,13 +769,13 @@ export function MediaView() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => { setSortBy("name"); setSortOrder("asc"); }}>
-                名称 {sortBy === "name" && (sortOrder === "asc" ? "↑" : "↓")}
+                Name {sortBy === "name" && (sortOrder === "asc" ? "↑" : "↓")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => { setSortBy("type"); setSortOrder("asc"); }}>
-                类型 {sortBy === "type" && (sortOrder === "asc" ? "↑" : "↓")}
+                Genre {sortBy === "type" && (sortOrder === "asc" ? "↑" : "↓")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => { setSortBy("duration"); setSortOrder("asc"); }}>
-                时长 {sortBy === "duration" && (sortOrder === "asc" ? "↑" : "↓")}
+                Duration {sortBy === "duration" && (sortOrder === "asc" ? "↑" : "↓")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -815,7 +815,7 @@ export function MediaView() {
                       >
                         <div className="w-[100px] h-[100px] rounded overflow-hidden bg-primary/5 flex flex-col items-center justify-center border border-primary/20 hover:border-primary/50 gap-1">
                           <IconComp className="h-8 w-8 text-primary/70" />
-                          <span className="text-[10px] text-muted-foreground">{count} 项</span>
+                          <span className="text-[10px] text-muted-foreground">{count}  items</span>
                         </div>
                         <p className="text-xs mt-1 truncate text-center font-medium">{folder.name}</p>
                       </div>
@@ -851,7 +851,7 @@ export function MediaView() {
                         >
                           <div className="w-[100px] h-[100px] rounded overflow-hidden bg-muted/50 flex flex-col items-center justify-center border-2 border-dashed border-muted-foreground/20 hover:border-primary/50 gap-1">
                             <Folder className="h-8 w-8 text-primary/70" />
-                            <span className="text-[10px] text-muted-foreground">{count} 项</span>
+                            <span className="text-[10px] text-muted-foreground">{count}  items</span>
                           </div>
                           <p className="text-xs mt-1 truncate text-center">{folder.name}</p>
                         </div>
@@ -930,7 +930,7 @@ export function MediaView() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm truncate font-medium">{folder.name}</p>
-                        <p className="text-xs text-muted-foreground">{count} 项</p>
+                        <p className="text-xs text-muted-foreground">{count}  items</p>
                       </div>
                     </div>
                   );
@@ -961,7 +961,7 @@ export function MediaView() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm truncate">{folder.name}</p>
-                          <p className="text-xs text-muted-foreground">{count} 项</p>
+                          <p className="text-xs text-muted-foreground">{count}  items</p>
                         </div>
                       </div>
                     </FolderContextMenu>
@@ -1031,20 +1031,20 @@ export function MediaView() {
       <Dialog open={newFolderDialogOpen} onOpenChange={setNewFolderDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>新建文件夹</DialogTitle>
+            <DialogTitle>New folder</DialogTitle>
           </DialogHeader>
           <Input
             value={newFolderName}
             onChange={(e) => setNewFolderName(e.target.value)}
-            placeholder="文件夹名称"
+            placeholder="Folder name"
             onKeyDown={(e) => e.key === 'Enter' && handleCreateFolder()}
             autoFocus
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setNewFolderDialogOpen(false)}>
-              取消
+              Cancel
             </Button>
-            <Button onClick={handleCreateFolder}>创建</Button>
+            <Button onClick={handleCreateFolder}>Create</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1053,7 +1053,7 @@ export function MediaView() {
       <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>重命名</DialogTitle>
+            <DialogTitle>Rename</DialogTitle>
           </DialogHeader>
           <Input
             value={renameTarget?.name || ''}
@@ -1064,9 +1064,9 @@ export function MediaView() {
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setRenameDialogOpen(false)}>
-              取消
+              Cancel
             </Button>
-            <Button onClick={handleRename}>确定</Button>
+            <Button onClick={handleRename}>OK</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

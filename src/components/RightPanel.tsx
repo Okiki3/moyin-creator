@@ -29,7 +29,7 @@ export function RightPanel() {
   return (
     <div className="h-full min-w-0 flex flex-col overflow-hidden bg-panel">
       <div className="p-3 border-b border-border">
-        <h3 className="font-medium text-sm">属性</h3>
+        <h3 className="font-medium text-sm">Properties</h3>
       </div>
       {renderContent()}
     </div>

@@ -110,7 +110,7 @@ export function EditableTextField({
     <div 
       className={cn("cursor-pointer group/field", className)}
       onDoubleClick={startEditing}
-      title="双击编辑"
+      title="Double-click to edit"
     >
       <Label className="text-[10px] text-muted-foreground flex items-center gap-1">
         {label}

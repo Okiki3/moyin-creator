@@ -93,7 +93,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
   const handleSaveName = () => {
     if (editName.trim() && editName.trim() !== character.name) {
       updateCharacter(character.id, { name: editName.trim() });
-      toast.success("名称已更新");
+      toast.success("Name updated");
     }
     setIsEditingName(false);
   };
@@ -102,14 +102,14 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
     if (confirm(`确定要删除角色 "${character.name}" 吗？`)) {
       deleteCharacter(character.id);
       selectCharacter(null);
-      toast.success("角色已删除");
+      toast.success("Character deleted");
     }
   };
 
   const handleSaveNotes = () => {
     updateCharacter(character.id, { notes: editNotes.trim() || undefined });
     setIsEditingNotes(false);
-    toast.success("备注已更新");
+    toast.success("Notes updated");
   };
 
   const handleAddTag = () => {
@@ -118,7 +118,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
     const currentTags = character.tags || [];
     if (!currentTags.includes(tag)) {
       updateCharacter(character.id, { tags: [...currentTags, tag] });
-      toast.success("标签已添加");
+      toast.success("Tag added");
     }
     setNewTag("");
   };
@@ -162,7 +162,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
       toast.success(`${name}.png 导出成功`);
     } catch (err) {
       console.error('Export image failed:', err);
-      toast.error('导出失败');
+      toast.error("Export failed");
     }
   };
 
@@ -216,7 +216,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
           <div className="space-y-2">
             <div 
               className="aspect-square rounded-lg bg-muted overflow-hidden border relative cursor-zoom-in"
-              title="双击查看完整图片"
+              title="Double-click to view full image"
               draggable
               onDoubleClick={() => {
                 const url = currentView?.imageUrl || character.thumbnailUrl;
@@ -309,7 +309,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
             {/* Description */}
             {character.description && (
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">描述</Label>
+                <Label className="text-xs text-muted-foreground">Description</Label>
                 <p className="text-xs whitespace-pre-wrap bg-muted rounded p-2 max-h-[120px] overflow-y-auto">
                   {character.description}
                 </p>
@@ -331,7 +331,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
               <div className="flex items-center justify-between">
                 <Label className="text-xs text-muted-foreground flex items-center gap-1">
                   <StickyNote className="h-3 w-3" />
-                  角色备注
+                  Character notes
                 </Label>
                 {!isEditingNotes && (
                   <Button
@@ -352,16 +352,16 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
                   <Textarea
                     value={editNotes}
                     onChange={(e) => setEditNotes(e.target.value)}
-                    placeholder="添加剧情相关的备注..."
+                    placeholder="Add story-related notes..."
                     className="text-xs min-h-[60px]"
                     autoFocus
                   />
                   <div className="flex gap-1">
                     <Button size="sm" className="h-6 text-xs" onClick={handleSaveNotes}>
-                      保存
+                      Save
                     </Button>
                     <Button size="sm" variant="ghost" className="h-6 text-xs" onClick={() => setIsEditingNotes(false)}>
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground flex items-center gap-1">
                 <Tag className="h-3 w-3" />
-                角色标签
+                Character tags
               </Label>
               <div className="flex flex-wrap gap-1">
                 {(character.tags || []).map((tag) => (
@@ -397,7 +397,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
                 <Input
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
-                  placeholder="添加标签..."
+                  placeholder="Add tag..."
                   className="h-7 text-xs"
                   onKeyDown={(e) => e.key === "Enter" && handleAddTag()}
                 />
@@ -410,7 +410,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
             {/* Reference images */}
             {character.referenceImages && character.referenceImages.length > 0 && (
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">参考图片</Label>
+                <Label className="text-xs text-muted-foreground">Reference image</Label>
                 <div className="flex gap-1.5">
                   {character.referenceImages.map((img, i) => (
                     <img
@@ -458,7 +458,7 @@ export function CharacterDetail({ character }: CharacterDetailProps) {
               onClick={handleDelete}
             >
               <Trash2 className="h-4 w-4 mr-2" />
-              删除角色
+              Delete character
             </Button>
           </div>
 

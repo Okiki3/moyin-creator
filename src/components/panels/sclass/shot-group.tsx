@@ -178,16 +178,16 @@ export function ShotGroupCard({
           <Layers className="h-3.5 w-3.5 text-primary shrink-0" />
           <span className="text-sm font-medium truncate">{group.name}</span>
           {isExtendChild && (
-            <span className="text-[10px] px-1.5 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full shrink-0">延长</span>
+            <span className="text-[10px] px-1.5 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full shrink-0">Extend</span>
           )}
           {isEditChild && (
-            <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-full shrink-0">编辑</span>
+            <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-full shrink-0">Edit</span>
           )}
         </div>
 
         {/* 镜头数 */}
         <span className="text-xs text-muted-foreground shrink-0">
-          {group.sceneIds.length} 镜头
+          {group.sceneIds.length} Shot
         </span>
 
         {/* 时长标签 */}
@@ -290,17 +290,17 @@ export function ShotGroupCard({
             {isGenerating ? (
               <>
                 <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                生成中
+                Generating
               </>
             ) : isCompleted ? (
               <>
                 <Film className="h-3 w-3 mr-1" />
-                重新生成
+                Regenerate
               </>
             ) : (
               <>
                 <Play className="h-3 w-3 mr-1" />
-                生成视频
+                Generate video
               </>
             )}
           </Button>
@@ -318,7 +318,7 @@ export function ShotGroupCard({
                       onClick={() => onExtendGroup?.(group.id)}
                     >
                       <Timer className="h-3 w-3 mr-1" />
-                      延长
+                      Extend
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>基于当前视频继续延长，可向后或向前拓展</TooltipContent>
@@ -335,7 +335,7 @@ export function ShotGroupCard({
                       onClick={() => onEditGroup?.(group.id)}
                     >
                       <Scissors className="h-3 w-3 mr-1" />
-                      编辑
+                      Edit
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>对当前视频进行剧情编辑、角色替换、属性修改等</TooltipContent>
@@ -473,7 +473,7 @@ export function ShotGroupCard({
                 <span className="text-xs text-orange-600 dark:text-orange-400">生成 Prompt</span>
                 <Button variant="ghost" size="sm" className="h-6 px-2 ml-auto text-xs" onClick={handleCopyPrompt}>
                   <Copy className="h-3 w-3 mr-1" />
-                  复制
+                  Duplicate
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-1 line-clamp-3 whitespace-pre-wrap break-all">

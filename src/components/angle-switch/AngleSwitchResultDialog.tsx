@@ -99,11 +99,11 @@ export function AngleSwitchResultDialog({
           <div className="grid grid-cols-2 gap-3">
             {/* 原图 */}
             <div>
-              <div className="text-xs text-muted-foreground mb-1">原图</div>
+              <div className="text-xs text-muted-foreground mb-1">Original image</div>
               <div className="aspect-video bg-muted rounded overflow-hidden border-2 border-border">
                 <img
                   src={result.originalImage}
-                  alt="原图"
+                  alt="Original image"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -111,11 +111,11 @@ export function AngleSwitchResultDialog({
 
             {/* 当前选中 */}
             <div>
-              <div className="text-xs text-primary mb-1">当前选中</div>
+              <div className="text-xs text-primary mb-1">Selected</div>
               <div className="aspect-video bg-muted rounded overflow-hidden border-2 border-primary">
                 <img
                   src={currentImage}
-                  alt="当前选中"
+                  alt="Selected"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -126,7 +126,7 @@ export function AngleSwitchResultDialog({
           {/* 历史记录 */}
           {history.length > 0 && (
             <div>
-              <div className="text-xs text-muted-foreground mb-2">历史记录 ({history.length}张)</div>
+              <div className="text-xs text-muted-foreground mb-2">History ({history.length}张)</div>
               <div className="flex gap-2 overflow-x-auto pb-2">
                 {history.map((item, index) => (
                   <button
@@ -157,15 +157,15 @@ export function AngleSwitchResultDialog({
             onClick={() => handleDownload(result.newImage, `angle-switch-${Date.now()}.png`)}
           >
             <Download className="h-4 w-4 mr-2" />
-            下载
+            Download
           </Button>
           <Button variant="outline" onClick={onRegenerate}>
             <RotateCw className="h-4 w-4 mr-2" />
-            重新生成
+            Regenerate
           </Button>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             <X className="h-4 w-4 mr-2" />
-            取消
+            Cancel
           </Button>
           <Button onClick={onApply}>
             <Check className="h-4 w-4 mr-2" />

@@ -25,6 +25,7 @@ import { MediaView } from "@/components/panels/media";
 import { SettingsPanel } from "@/components/panels/SettingsPanel";
 import { ExportView } from "@/components/panels/export";
 import { OverviewPanel } from "@/components/panels/overview";
+import { ProductionView } from "@/components/panels/production";
 import { AssetsView } from "@/components/panels/assets";
 
 export function Layout() {
@@ -36,7 +37,7 @@ export function Layout() {
       <div className="h-full flex bg-background">
         <TabBar />
         <div className="flex-1">
-          {activeTab === "settings" ? <SettingsPanel /> : <Dashboard />}
+          {activeTab === "settings" ? <SettingsPanel /> : activeTab === "production" ? <ProductionView /> : <Dashboard />}
         </div>
       </div>
     );
@@ -44,13 +45,14 @@ export function Layout() {
 
   // Full-screen views (no resizable panels)
   // 这些板块有自己的多栏布局，不需要全局的预览和属性面板
-  const fullScreenTabs = ["export", "settings", "overview", "script", "characters", "scenes", "freedom", "assets"];
+  const fullScreenTabs = ["production", "export", "settings", "overview", "script", "characters", "scenes", "freedom", "assets"];
   if (fullScreenTabs.includes(activeTab)) {
     return (
       <div className="h-full flex bg-background">
         <TabBar />
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
           <ProjectHeader />
+          {activeTab === "production" && <ProductionView />}
           {activeTab === "export" && <ExportView />}
           {activeTab === "settings" && <SettingsPanel />}
           {activeTab === "overview" && <OverviewPanel />}

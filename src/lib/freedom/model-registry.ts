@@ -776,6 +776,7 @@ export const T2I_MODELS: T2IModel[] = [
 // ---------------------------------------------------------------------------
 
 export const T2V_MODELS: T2VModel[] = [
+  { id: 'gemini-omni-1.2-flash', name: 'Gemini Omni 1.2 Flash (Relay.fast)', inputs: {prompt: promptInput(), aspect_ratio: aspectRatioInput(['9:16','16:9'],'9:16'), duration: durationInput({default:15,enum:[15]}), resolution: resolutionInput(['720p'],'720p')} },
   // 1
   {
     id: 'seedance-lite-t2v',

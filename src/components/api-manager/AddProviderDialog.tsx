@@ -45,12 +45,13 @@ const PLATFORM_PRESETS: Array<{
   models: string[];
   recommended?: boolean;
 }> = [
+  { platform: "relayfast", name: "Relay.fast", baseUrl: "https://relay.fast/v1", description: "OpenAI-compatible gateway with Gemini Omni 1.2 Flash video generation", services: ["Chat", "Image generation", "Video generation"], models: ["gemini-omni-1.2-flash"], recommended: true },
   {
     platform: "memefast",
-    name: "魔因API",
+    name: "Moyin API",
     baseUrl: "https://memefast.top",
-    description: "543+ 模型中转，支持 GPT/Claude/Gemini/DeepSeek/Veo/Sora 等",
-    services: ["对话", "图片生成", "视频生成", "图片理解"],
+    description: "AI gateway supporting GPT, Claude, Gemini, DeepSeek, Veo and Sora",
+    services: ["Chat", "Image generation", "Video generation", "Image understanding"],
     models: [
       "deepseek-v3.2",
       "glm-4.7",
@@ -70,15 +71,15 @@ const PLATFORM_PRESETS: Array<{
     platform: "runninghub",
     name: "RunningHub",
     baseUrl: "https://www.runninghub.cn/openapi/v2",
-    description: "Qwen 视角切换 / 多角度生成",
-    services: ["视角切换", "图生图"],
+    description: "Qwen viewpoint and multi-angle generation",
+    services: ["Viewpoint switching", "Image to image"],
     models: ["2009613632530812930"],
   },
   {
     platform: "custom",
-    name: "自定义",
+    name: "Custom",
     baseUrl: "",
-    description: "自定义 OpenAI 兼容 API 供应商",
+    description: "Custom OpenAI-compatible provider",
     services: [],
     models: [],
   },
@@ -132,19 +133,19 @@ export function AddProviderDialog({
 
   const handleSubmit = () => {
     if (!platform) {
-      toast.error("请选择平台");
+      toast.error("Choose a platform");
       return;
     }
     if (!name.trim()) {
-      toast.error("请输入名称");
+      toast.error("Enter a name");
       return;
     }
     if (isCustom && !baseUrl.trim()) {
-      toast.error("自定义平台需要输入 Base URL");
+      toast.error("Custom providers require a base URL");
       return;
     }
     if (!apiKey.trim()) {
-      toast.error("请输入 API Key");
+      toast.error("Enter API key");
       return;
     }
 
@@ -183,10 +184,10 @@ export function AddProviderDialog({
         <div className="flex flex-col gap-4 py-4">
           {/* Platform Selection */}
           <div className="space-y-2">
-            <Label>平台</Label>
+            <Label>Platform</Label>
             <Select value={platform} onValueChange={setPlatform}>
               <SelectTrigger>
-                <SelectValue placeholder="选择平台" />
+                <SelectValue placeholder="Choose platform" />
               </SelectTrigger>
               <SelectContent>
               {availablePlatforms.map((preset) => (
@@ -195,7 +196,7 @@ export function AddProviderDialog({
                       {preset.name}
                       {preset.recommended && (
                         <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded font-medium">
-                          推荐
+                          Recommended
                         </span>
                       )}
                     </span>
@@ -207,11 +208,11 @@ export function AddProviderDialog({
 
           {/* Name */}
           <div className="space-y-2">
-            <Label>名称</Label>
+            <Label>Name</Label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="供应商名称"
+              placeholder="Provider name"
             />
           </div>
 
@@ -234,7 +235,7 @@ export function AddProviderDialog({
               type="password"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              placeholder="输入 API Key"
+              placeholder="Enter API key"
               className="font-mono"
             />
             <p className="text-xs text-muted-foreground">
@@ -255,9 +256,9 @@ export function AddProviderDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            取消
+            Cancel
           </Button>
-          <Button onClick={handleSubmit}>{isMemefastAppend ? "追加 Key" : "添加"}</Button>
+          <Button onClick={handleSubmit}>{isMemefastAppend ? "追加 Key" : "Add"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

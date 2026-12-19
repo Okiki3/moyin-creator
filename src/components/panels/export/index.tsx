@@ -100,7 +100,7 @@ export function ExportView() {
           },
           (p) => setExportProgress(p)
         );
-        if (success) toast.success('导出完成！');
+        if (success) toast.success("Export complete!");
       } else if (scriptData) {
         const success = await exportProjectToFolder(
           {
@@ -114,7 +114,7 @@ export function ExportView() {
           },
           (p) => setExportProgress(p)
         );
-        if (success) toast.success('导出完成！');
+        if (success) toast.success("Export complete!");
       } else {
         toast.error('没有可导出的数据');
       }
@@ -317,7 +317,7 @@ export function ExportView() {
                 {hasSplitScenes && (
                   <div className="flex items-center gap-4 mt-2 text-[10px] text-muted-foreground">
                     <span>图片: {imageReadyItems}/{totalItems}</span>
-                    <span>视频: {completedItems}/{totalItems}</span>
+                    <span>Video: {completedItems}/{totalItems}</span>
                   </div>
                 )}
               </div>

@@ -264,21 +264,21 @@ export function GroupRefManager({
       <div className="flex items-center gap-4 flex-wrap">
         <span className="text-xs font-medium text-muted-foreground">@引用素材</span>
         <QuotaBar
-          label="图片"
+          label="Image"
           icon={<ImageIcon className="h-3 w-3 text-blue-500" />}
           current={imageCount}
           max={SEEDANCE_LIMITS.maxImages}
           color="bg-blue-500"
         />
         <QuotaBar
-          label="视频"
+          label="Video"
           icon={<Film className="h-3 w-3 text-purple-500" />}
           current={videoRefs.length}
           max={SEEDANCE_LIMITS.maxVideos}
           color="bg-purple-500"
         />
         <QuotaBar
-          label="音频"
+          label="Audio"
           icon={<Music className="h-3 w-3 text-green-500" />}
           current={audioRefs.length}
           max={SEEDANCE_LIMITS.maxAudios}
@@ -433,7 +433,7 @@ function AutoImageSection({
       >
         <ImageIcon className="h-3 w-3 text-blue-500" />
         <span>
-          自动收集 {totalCount} 张图片
+          自动收集 {totalCount}  images
           {truncated && <span className="text-amber-500 ml-1">(超出限制已截断至 {SEEDANCE_LIMITS.maxImages})</span>}
         </span>
         <span className="text-[10px]">{expanded ? "▼" : "▶"}</span>
@@ -444,7 +444,7 @@ function AutoImageSection({
           {/* 首帧图 */}
           {frameRefs.length > 0 && (
             <RefGroup
-              label="首帧"
+              label="First frame"
               icon={<Clapperboard className="h-3 w-3 text-blue-400" />}
               refs={frameRefs}
             />
@@ -460,7 +460,7 @@ function AutoImageSection({
           {/* 场景图 */}
           {sceneRefs.length > 0 && (
             <RefGroup
-              label="场景"
+              label="Scene"
               icon={<MapPin className="h-3 w-3 text-teal-400" />}
               refs={sceneRefs}
             />

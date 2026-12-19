@@ -95,7 +95,7 @@ export function DirectorView() {
   const STEPS = [
     { id: 'idle', name: '输入故事', storyboardStatus: 'idle' as const },
     { id: 'preview', name: '预览故事板', storyboardStatus: 'preview' as const },
-    { id: 'editing', name: '编辑场景', storyboardStatus: 'editing' as const },
+    { id: 'editing', name: "Edit scene", storyboardStatus: 'editing' as const },
   ];
 
   // Get current step index
@@ -169,7 +169,7 @@ export function DirectorView() {
       // 从服务映射获取图片生成配置
       const featureConfig = getFeatureConfig('character_generation');
       if (!featureConfig) {
-        throw new Error('请先在设置中配置图片生成 API');
+        throw new Error("Configure the image API in Settings first");
       }
       const apiKey = featureConfig.apiKey;
       const provider = featureConfig.platform as string;
@@ -266,7 +266,7 @@ export function DirectorView() {
       }
     );
 
-    toast.success('所有视频生成完成！');
+    toast.success("All videos generated!");
   }, [splitScenes, storyboardConfig]);
 
   // Render based on current status (prioritize storyboard workflow)
@@ -315,7 +315,7 @@ export function DirectorView() {
               <div className="text-4xl">😕</div>
               <p className="text-sm text-destructive">{storyboardError}</p>
               <Button onClick={() => resetStoryboard()} variant="outline">
-                重试
+                Retry
               </Button>
             </div>
           );
@@ -350,7 +350,7 @@ export function DirectorView() {
                 <h3 className="font-medium">{screenplay?.title || "剧本预览"}</h3>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-muted-foreground">
-                    {screenplay?.scenes.length || 0} 个场景
+                    {screenplay?.scenes.length || 0}  scenes
                   </span>
                   {(screenplay?.scenes.length || 0) > 0 && (
                     <Button
@@ -358,7 +358,7 @@ export function DirectorView() {
                       size="sm"
                       className="h-6 px-2 text-xs text-muted-foreground hover:text-destructive"
                       onClick={deleteAllScenes}
-                      title="删除全部场景"
+                      title="Delete all scenes"
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>
@@ -427,7 +427,7 @@ export function DirectorView() {
               className="w-full"
             >
               <Square className="h-4 w-4 mr-2" />
-              取消生成
+              Cancel generation
             </Button>
           </div>
         );
@@ -445,7 +445,7 @@ export function DirectorView() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">
-                  {screenplay?.scenes.length || 0} 个场景
+                  {screenplay?.scenes.length || 0}  scenes
                 </span>
                 {(screenplay?.scenes.length || 0) > 0 && (
                   <Button
@@ -453,7 +453,7 @@ export function DirectorView() {
                     size="sm"
                     className="h-6 px-2 text-xs text-muted-foreground hover:text-destructive"
                     onClick={deleteAllScenes}
-                    title="删除全部场景"
+                    title="Delete all scenes"
                   >
                     <Trash2 className="h-3 w-3" />
                   </Button>
@@ -526,7 +526,7 @@ export function DirectorView() {
               className="w-full"
             >
               <Square className="h-4 w-4 mr-2" />
-              取消生成
+              Cancel generation
             </Button>
           </div>
         );
@@ -569,7 +569,7 @@ export function DirectorView() {
             <div className="text-4xl">😕</div>
             <p className="text-sm text-destructive">{screenplayError}</p>
             <Button onClick={reset} variant="outline">
-              重试
+              Retry
             </Button>
           </div>
         );
@@ -674,7 +674,7 @@ export function DirectorView() {
             disabled={!canGoNext}
             className="flex-1"
           >
-            下一步
+            Next
             <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>

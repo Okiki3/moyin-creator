@@ -144,7 +144,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
   // Handle keyframe generation
   const handleGenerateKeyframe = async (shot: Shot, type: "start" | "end") => {
     if (!onGenerateImage) {
-      toast.error("图片生成服务未配置");
+      toast.error("Image generation service not configured");
       return;
     }
 
@@ -197,7 +197,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
     const eKf = shot.keyframes?.find((k) => k.type === "end");
 
     if (!sKf?.imageUrl && !shot.imageUrl) {
-      toast.error("请先生成起始帧");
+      toast.error("Generate the start frame first");
       return;
     }
 
@@ -220,7 +220,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
         },
       });
 
-      toast.success("视频生成完成");
+      toast.success("Video generation completed");
     } catch (error) {
       toast.error(`视频生成失败: ${(error as Error).message}`);
     } finally {
@@ -273,7 +273,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
       : endKf?.imageUrl;
 
     if (!originalImage) {
-      toast.error("找不到原图");
+      toast.error("Original image not found");
       return;
     }
 
@@ -304,7 +304,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
       setAngleSwitchOpen(false);
       setAngleSwitchResultOpen(true);
 
-      toast.success("视角切换生成完成");
+      toast.success("Viewpoint generation completed");
     } catch (error) {
       toast.error(`视角切换失败: ${(error as Error).message}`);
     } finally {
@@ -338,13 +338,13 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
 
     setAngleSwitchResultOpen(false);
     setAngleSwitchResult(null);
-    toast.success("视角已应用");
+    toast.success("Viewpoint applied");
   };
 
   // Batch generate start frames
   const handleBatchGenerateImages = async () => {
     if (!onGenerateImage) {
-      toast.error("图片生成服务未配置");
+      toast.error("Image generation service not configured");
       return;
     }
 
@@ -405,7 +405,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
     }
 
     setBatchProgress({ isVisible: false, current: 0, total: 0 });
-    toast.success("批量生成完成");
+    toast.success("Batch generation completed");
   };
 
   if (shots.length === 0) {
@@ -426,7 +426,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
         current={batchProgress.current}
         total={batchProgress.total}
         message={batchProgress.message}
-        title="批量生成首帧"
+        title="Generate first frames in batch"
       />
 
       {/* Toolbar */}
@@ -447,7 +447,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
           className="h-8"
         >
           <Sparkles className="w-3 h-3 mr-1.5" />
-          {allStartFramesGenerated ? "重新生成首帧" : "批量生成首帧"}
+          {allStartFramesGenerated ? "重新生成首帧" : "Generate first frames in batch"}
         </Button>
       </div>
 
@@ -662,7 +662,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                     {/* Start Frame */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-medium text-zinc-500">起始帧</span>
+                        <span className="text-[10px] font-medium text-zinc-500">Start frame</span>
                         <div className="flex items-center gap-2">
                           {(startKf?.imageUrl || activeShot.imageUrl) && (
                             <button
@@ -671,7 +671,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                               className="text-[10px] text-amber-400 hover:text-amber-300 disabled:opacity-50 flex items-center gap-0.5"
                             >
                               <RotateCw className="w-3 h-3" />
-                              视角
+                              Viewpoint
                             </button>
                           )}
                           <button
@@ -679,7 +679,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                             disabled={processingType === "start"}
                             className="text-[10px] text-indigo-400 hover:text-white disabled:opacity-50"
                           >
-                            {startKf?.imageUrl || activeShot.imageUrl ? "重新生成" : "生成"}
+                            {startKf?.imageUrl || activeShot.imageUrl ? "Regenerate" : "Generate"}
                           </button>
                         </div>
                       </div>
@@ -705,7 +705,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                     {/* End Frame */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-medium text-zinc-500">结束帧</span>
+                        <span className="text-[10px] font-medium text-zinc-500">End frame</span>
                         <div className="flex items-center gap-2">
                           {endKf?.imageUrl && (
                             <button
@@ -714,7 +714,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                               className="text-[10px] text-amber-400 hover:text-amber-300 disabled:opacity-50 flex items-center gap-0.5"
                             >
                               <RotateCw className="w-3 h-3" />
-                              视角
+                              Viewpoint
                             </button>
                           )}
                           <button
@@ -722,7 +722,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                             disabled={processingType === "end"}
                             className="text-[10px] text-indigo-400 hover:text-white disabled:opacity-50"
                           >
-                            {endKf?.imageUrl ? "重新生成" : "生成"}
+                            {endKf?.imageUrl ? "Regenerate" : "Generate"}
                           </button>
                         </div>
                       </div>
@@ -731,7 +731,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                           <img src={endKf.imageUrl} className="w-full h-full object-cover" />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-[9px] text-zinc-700">可选</span>
+                            <span className="text-[9px] text-zinc-700">Optional</span>
                           </div>
                         )}
                         {processingType === "end" && (
@@ -749,7 +749,7 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-white flex items-center gap-1.5">
                       <Video className="w-3.5 h-3.5 text-indigo-500" />
-                      视频生成
+                      Video generation
                     </span>
                     {(activeShot.videoUrl || activeShot.interval?.videoUrl) && (
                       <span className="text-[10px] text-green-500 font-mono">● READY</span>
@@ -777,11 +777,11 @@ export function ShotGridView({ onGenerateImage, onGenerateVideo }: ShotGridViewP
                     {processingType === "video" ? (
                       <>
                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        生成中...
+                        Generating...
                       </>
                     ) : (
                       <>
-                        {activeShot.videoUrl || activeShot.interval?.videoUrl ? "重新生成视频" : "生成视频"}
+                        {activeShot.videoUrl || activeShot.interval?.videoUrl ? "Regenerate video" : "Generate video"}
                       </>
                     )}
                   </Button>

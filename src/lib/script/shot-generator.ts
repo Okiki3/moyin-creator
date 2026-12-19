@@ -1,3 +1,4 @@
+import { relayAwareFetch } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -53,7 +54,7 @@ async function pollTaskStatus(
       const url = new URL(buildEndpoint(baseUrl, `tasks/${taskId}`));
       url.searchParams.set('_ts', Date.now().toString());
 
-      const response = await fetch(url.toString(), {
+      const response = await relayAwareFetch(url.toString(), {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${apiKey}`,
@@ -178,7 +179,7 @@ export async function generateShotImage(
 
   // Use retry wrapper for 429 rate limit handling
   const data = await retryOperation(async () => {
-    const response = await fetch(buildEndpoint(baseUrl, 'images/generations'), {
+    const response = await relayAwareFetch(buildEndpoint(baseUrl, 'images/generations'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -286,7 +287,7 @@ export async function generateShotVideo(
 
   // Use retry wrapper for 429 rate limit handling
   const data = await retryOperation(async () => {
-    const response = await fetch(buildEndpoint(baseUrl, 'videos/generations'), {
+    const response = await relayAwareFetch(buildEndpoint(baseUrl, 'videos/generations'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

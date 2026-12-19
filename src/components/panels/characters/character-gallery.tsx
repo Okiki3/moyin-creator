@@ -160,14 +160,14 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
 
   const handleCreateFolder = () => {
     if (!newFolderName.trim()) {
-      toast.error("请输入文件夹名称");
+      toast.error("Enter a folder name");
       return;
     }
     const projectId = resourceSharing.shareCharacters ? undefined : activeProjectId || undefined;
     addFolder(newFolderName.trim(), currentFolderId, projectId);
     setNewFolderName("");
     setShowNewFolderDialog(false);
-    toast.success("文件夹已创建");
+    toast.success("Folder created");
   };
 
   const handleRenameFolder = () => {
@@ -175,13 +175,13 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
     renameFolder(renamingFolder.id, renameValue.trim());
     setRenamingFolder(null);
     setRenameValue("");
-    toast.success("文件夹已重命名");
+    toast.success("Folder renamed");
   };
 
   const handleDeleteFolder = (id: string) => {
     if (confirm("确定要删除此文件夹吗？文件夹内的角色将移动到上级目录。")) {
       deleteFolder(id);
-      toast.success("文件夹已删除");
+      toast.success("Folder deleted");
     }
   };
 
@@ -191,7 +191,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
       if (selectedCharacterId === char.id) {
         onCharacterSelect(null);
       }
-      toast.success("角色已删除");
+      toast.success("Character deleted");
     }
   };
 
@@ -218,7 +218,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
             onClick={() => setCurrentFolder(null)}
           >
             <Home className="h-3.5 w-3.5" />
-            角色库
+            Character library
           </Button>
           {breadcrumbPath.map((folder) => (
             <div key={folder.id} className="flex items-center">
@@ -255,7 +255,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
                 className="h-8 px-2 rounded-r-none text-xs"
                 onClick={() => setEpisodeViewScope('episode')}
               >
-                本集
+                This episode
               </Button>
               <Button
                 variant={episodeViewScope === 'all' ? 'secondary' : 'ghost'}
@@ -263,7 +263,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
                 className="h-8 px-2 rounded-l-none text-xs"
                 onClick={() => setEpisodeViewScope('all')}
               >
-                全剧
+                All episodes
               </Button>
             </div>
           )}
@@ -274,7 +274,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
             onClick={() => setShowNewFolderDialog(true)}
           >
             <FolderPlus className="h-3.5 w-3.5 mr-1" />
-            新建
+            New
           </Button>
           <div className="flex border rounded-md">
             <Button
@@ -302,7 +302,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
         {/* Folders */}
         {subFolders.length > 0 && (
           <div className="mb-4">
-            <div className="text-xs text-muted-foreground mb-2">文件夹</div>
+            <div className="text-xs text-muted-foreground mb-2">Folder</div>
             <div className={cn(
               viewMode === "grid" 
                 ? "grid grid-cols-3 gap-2" 
@@ -347,7 +347,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
         {currentCharacters.length > 0 ? (
           <div>
             <div className="text-xs text-muted-foreground mb-2">
-              角色 ({currentCharacters.length})
+              Characters ({currentCharacters.length})
             </div>
             <div className={cn(
               viewMode === "grid" 
@@ -379,7 +379,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
                         {/* Grid view */}
                         <div
                           className="aspect-square rounded bg-muted flex items-center justify-center overflow-hidden mb-2 cursor-zoom-in"
-                          title="双击查看大图"
+                          title="Double-click to enlarge"
                           onDoubleClick={(e) => {
                             e.stopPropagation();
                             if (char.thumbnailUrl) setPreviewImageUrl(char.thumbnailUrl);
@@ -398,7 +398,7 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
                         <div className="text-center">
                           <p className="text-sm font-medium truncate">{char.name}</p>
                           <p className="text-xs text-muted-foreground">
-                            {char.views.length > 0 ? `${char.views.length} 视图` : "未生成"}
+                            {char.views.length > 0 ? `${char.views.length} 视图` : "Not generated"}
                           </p>
                         </div>
                       </>
@@ -463,20 +463,20 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
       <Dialog open={showNewFolderDialog} onOpenChange={setShowNewFolderDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>新建文件夹</DialogTitle>
+            <DialogTitle>New folder</DialogTitle>
           </DialogHeader>
           <Input
             value={newFolderName}
             onChange={(e) => setNewFolderName(e.target.value)}
-            placeholder="文件夹名称"
+            placeholder="Folder name"
             onKeyDown={(e) => e.key === "Enter" && handleCreateFolder()}
             autoFocus
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowNewFolderDialog(false)}>
-              取消
+              Cancel
             </Button>
-            <Button onClick={handleCreateFolder}>创建</Button>
+            <Button onClick={handleCreateFolder}>Create</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -485,20 +485,20 @@ export function CharacterGallery({ onCharacterSelect, selectedCharacterId }: Cha
       <Dialog open={!!renamingFolder} onOpenChange={(open) => !open && setRenamingFolder(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>重命名文件夹</DialogTitle>
+            <DialogTitle>Rename folder</DialogTitle>
           </DialogHeader>
           <Input
             value={renameValue}
             onChange={(e) => setRenameValue(e.target.value)}
-            placeholder="文件夹名称"
+            placeholder="Folder name"
             onKeyDown={(e) => e.key === "Enter" && handleRenameFolder()}
             autoFocus
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setRenamingFolder(null)}>
-              取消
+              Cancel
             </Button>
-            <Button onClick={handleRenameFolder}>保存</Button>
+            <Button onClick={handleRenameFolder}>Save</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -524,12 +524,12 @@ function FolderContextMenu({
       <ContextMenuContent>
         <ContextMenuItem onClick={onRename}>
           <Pencil className="h-4 w-4 mr-2" />
-          重命名
+          Rename
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem className="text-destructive" onClick={onDelete}>
           <Trash2 className="h-4 w-4 mr-2" />
-          删除文件夹
+          Delete folder
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -557,12 +557,12 @@ function CharacterContextMenu({
         <ContextMenuSub>
           <ContextMenuSubTrigger>
             <FolderInput className="h-4 w-4 mr-2" />
-            移动到
+            Move to
           </ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuItem onClick={() => onMove(null)}>
               <Home className="h-4 w-4 mr-2" />
-              根目录
+              Root
             </ContextMenuItem>
             {folders.map((f) => (
               <ContextMenuItem key={f.id} onClick={() => onMove(f.id)}>
@@ -575,7 +575,7 @@ function CharacterContextMenu({
         <ContextMenuSeparator />
         <ContextMenuItem className="text-destructive" onClick={onDelete}>
           <Trash2 className="h-4 w-4 mr-2" />
-          删除角色
+          Delete character
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

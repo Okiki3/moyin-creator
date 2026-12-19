@@ -114,7 +114,7 @@ export function SaveToPropsDialog({
             <div className="w-32 h-32 rounded-lg border border-border bg-muted overflow-hidden">
               <img
                 src={imageUrl}
-                alt="预览"
+                alt="Preview"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -196,7 +196,7 @@ export function SaveToPropsDialog({
                       onClick={handleCreateFolder}
                       disabled={!newFolderName.trim()}
                     >
-                      确认
+                      Confirm
                     </Button>
                     <Button
                       size="sm"
@@ -207,7 +207,7 @@ export function SaveToPropsDialog({
                         setNewFolderName('');
                       }}
                     >
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 ) : (
@@ -226,7 +226,7 @@ export function SaveToPropsDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose} disabled={saving}>
-            取消
+            Cancel
           </Button>
           <Button onClick={handleSave} disabled={saving}>
             {saving ? (
@@ -237,7 +237,7 @@ export function SaveToPropsDialog({
             ) : (
               <>
                 <Package className="mr-2 h-4 w-4" />
-                保存
+                Save
               </>
             )}
           </Button>

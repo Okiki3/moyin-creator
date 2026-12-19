@@ -86,7 +86,7 @@ export function StyleCard({
         {/* 自定义标记 */}
         {isCustom && (
           <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[10px] bg-primary/80 text-primary-foreground">
-            自定义
+            Custom
           </div>
         )}
       </div>

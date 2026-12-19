@@ -157,14 +157,14 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
         return (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <ImageIcon className="h-3 w-3" />
-            生成图片
+            Generate image
           </span>
         );
       case "video":
         return (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <VideoIcon className="h-3 w-3" />
-            生成视频
+            Generate video
           </span>
         );
       case "audio":
@@ -176,7 +176,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
       case "done":
         return (
           <span className="text-xs text-green-500">
-            完成
+            Done
           </span>
         );
       default:
@@ -211,7 +211,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
         <div className="flex items-center gap-2">
           {getStatusIcon()}
           <span className="font-medium text-sm">
-            场景 {scene.sceneId}
+            Scene {scene.sceneId}
           </span>
           {/* Mood badge */}
           {isPreview && !progress && (
@@ -235,13 +235,13 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
                     className="h-5 px-1.5 text-[10px] text-muted-foreground"
                   >
                     <Plus className="h-3 w-3 mr-0.5" />
-                    情绪
+                    Emotion
                   </Button>
                 )}
               </PopoverTrigger>
               <PopoverContent className="w-56 p-2" onClick={(e) => e.stopPropagation()}>
                 <div className="space-y-2">
-                  <div className="text-xs font-medium text-muted-foreground">选择情绪标签</div>
+                  <div className="text-xs font-medium text-muted-foreground">Choose emotion tags</div>
                   <div className="flex flex-wrap gap-1">
                     {MOOD_PRESETS.map((preset) => (
                       <Badge
@@ -309,7 +309,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
               onClick={handleRetry}
             >
               <RotateCcw className="h-3 w-3 mr-1" />
-              重试
+              Retry
             </Button>
           )}
           {canDelete && onDelete && (
@@ -318,7 +318,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
               variant="ghost"
               className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
               onClick={handleDelete}
-              title="删除场景"
+              title="Delete scene"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
@@ -346,7 +346,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
               onClick={handleNarrationCancel}
             >
               <X className="h-3 w-3 mr-1" />
-              取消
+              Cancel
             </Button>
             <Button
               size="sm"
@@ -355,7 +355,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
               onClick={handleNarrationSave}
             >
               <Check className="h-3 w-3 mr-1" />
-              保存
+              Save
             </Button>
           </div>
         </div>
@@ -366,7 +366,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
             isPreview && !progress && "cursor-text hover:bg-muted/50 rounded px-1 -mx-1"
           )}
           onDoubleClick={handleNarrationDoubleClick}
-          title={isPreview && !progress ? "双击编辑" : undefined}
+          title={isPreview && !progress ? "Double-click to edit" : undefined}
         >
           {scene.narration}
         </p>
@@ -414,7 +414,7 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
               }}
             >
               <RotateCcw className="h-3 w-3 mr-1" />
-              重新生成
+              Regenerate
             </Button>
           )}
         </div>
@@ -431,11 +431,11 @@ export function SceneCard({ scene, progress, isPreview, showImage, onRetryImage,
       {isSelected && (
         <div className="mt-3 pt-3 border-t space-y-2">
           <div>
-            <label className="text-xs font-medium text-muted-foreground">镜头</label>
+            <label className="text-xs font-medium text-muted-foreground">Shot</label>
             <p className="text-xs">{scene.camera}</p>
           </div>
           <div>
-            <label className="text-xs font-medium text-muted-foreground">视觉描述</label>
+            <label className="text-xs font-medium text-muted-foreground">Visual description</label>
             <p className="text-xs line-clamp-3">{scene.visualContent}</p>
           </div>
           <div>

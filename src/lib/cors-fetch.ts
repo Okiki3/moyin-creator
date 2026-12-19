@@ -1,3 +1,4 @@
+import { relayAwareFetch } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -41,7 +42,7 @@ export async function corsFetch(
 
   // Electron 或非开发环境：直连
   if (isElectron() || !isViteDev()) {
-    return fetch(targetUrl, init);
+    return relayAwareFetch(targetUrl, init);
   }
 
   // 浏览器开发模式：走 Vite 代理
@@ -65,5 +66,5 @@ export async function corsFetch(
     },
   };
 
-  return fetch(proxyUrl, proxyInit);
+  return relayAwareFetch(proxyUrl, proxyInit);
 }

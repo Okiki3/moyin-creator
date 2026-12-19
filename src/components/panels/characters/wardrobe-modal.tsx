@@ -231,7 +231,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
     const ts = Date.now();
     const safeName = `${character.name}_${varName}_${ts}`.replace(/[^a-zA-Z0-9\u4e00-\u9fa5_]/g, '_');
 
-    toast.loading("正在保存图片到本地...", { id: 'saving-wardrobe' });
+    toast.loading("Saving image locally...", { id: 'saving-wardrobe' });
 
     try {
       // 1. Persist image locally (same as generation-panel)
@@ -262,7 +262,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
       toast.success("变体图片已保存到本地！", { id: 'saving-wardrobe' });
     } catch (error) {
       console.error('[Wardrobe] Failed to save preview:', error);
-      toast.error("保存失败", { id: 'saving-wardrobe' });
+      toast.error("Save failed", { id: 'saving-wardrobe' });
     }
   };
 
@@ -293,7 +293,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                 className="w-full h-auto"
               />
               <div className="absolute top-2 left-2 bg-amber-500 text-white text-xs px-2 py-1 rounded">
-                预览
+                Preview
               </div>
             </div>
           </div>
@@ -302,7 +302,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
             <div className="flex gap-2">
               <Button onClick={handleSavePreview} className="flex-1">
                 <Check className="h-4 w-4 mr-2" />
-                保存
+                Save
               </Button>
               <Button 
                 onClick={() => handleGenerateVariation(variation!)} 
@@ -310,11 +310,11 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                 disabled={generatingVariationId !== null}
               >
                 <RotateCcw className="h-4 w-4 mr-2" />
-                重新生成
+                Regenerate
               </Button>
             </div>
             <Button onClick={handleDiscardPreview} variant="ghost" className="w-full">
-              放弃并返回
+              Discard and return
             </Button>
           </div>
         </DialogContent>
@@ -356,7 +356,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <h4 className="font-medium text-sm">{character.name}</h4>
-                <span className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">基础定妆照</span>
+                <span className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">Base character portrait</span>
               </div>
               <p className="text-xs text-muted-foreground truncate mt-0.5">
                 {character.visualTraits || character.description || '未设置视觉描述'}
@@ -428,7 +428,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                                 <img src={img} alt="ref" className="w-full h-full object-cover" />
                               </div>
                             ))}
-                            <span className="text-[10px] text-muted-foreground self-center">参考</span>
+                            <span className="text-[10px] text-muted-foreground self-center">Reference</span>
                           </div>
                         )}
 
@@ -443,17 +443,17 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                           {generatingVariationId === variation.id ? (
                             <>
                               <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                              生成中...
+                              Generating...
                             </>
                           ) : variation.referenceImage ? (
                             <>
                               <RotateCcw className="h-3 w-3 mr-1" />
-                              重新生成
+                              Regenerate
                             </>
                           ) : (
                             <>
                               <Wand2 className="h-3 w-3 mr-1" />
-                              生成图片
+                              Generate image
                             </>
                           )}
                         </Button>
@@ -503,7 +503,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
               className="space-y-4 p-4 border rounded-lg bg-muted/30 min-w-0"
               onPointerDown={(e) => e.stopPropagation()}
             >
-              <Label className="text-sm font-medium">添加自定义变体</Label>
+              <Label className="text-sm font-medium">Add custom variation</Label>
 
               {/* Variation name */}
               <div className="space-y-1">
@@ -545,7 +545,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                         <X className="h-3 w-3" />
                       </button>
                       <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-[9px] text-white text-center py-0.5">
-                        参考 {idx + 1}
+                        Reference {idx + 1}
                       </div>
                     </div>
                   ))}
@@ -557,7 +557,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
                       className="w-20 h-20 rounded-lg border-2 border-dashed border-muted-foreground/30 flex flex-col items-center justify-center gap-1 hover:border-primary/50 hover:bg-muted/50 transition-colors"
                     >
                       <Upload className="h-5 w-5 text-muted-foreground" />
-                      <span className="text-[10px] text-muted-foreground">上传</span>
+                      <span className="text-[10px] text-muted-foreground">Upload</span>
                     </button>
                   )}
                 </div>
@@ -590,11 +590,11 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
               <div className="flex gap-2 pt-1">
                 <Button size="sm" onClick={handleAddVariation} disabled={!newVariationName.trim()}>
                   <Check className="h-3 w-3 mr-1" />
-                  添加变体
+                  Add variation
                 </Button>
                 <Button size="sm" variant="outline" onClick={resetAddForm}>
                   <X className="h-3 w-3 mr-1" />
-                  取消
+                  Cancel
                 </Button>
               </div>
             </div>
@@ -605,7 +605,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
               onClick={() => setShowAddForm(true)}
             >
               <Plus className="h-4 w-4 mr-2" />
-              添加自定义变体
+              Add custom variation
             </Button>
           )}
 
@@ -621,7 +621,7 @@ export function WardrobeModal({ character, open, onOpenChange }: WardrobeModalPr
         <div className="px-6 pb-6 pt-3 border-t shrink-0">
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              关闭
+              Close
             </Button>
           </DialogFooter>
         </div>
@@ -837,7 +837,7 @@ async function pollForVariationImage(
       });
 
       if (!response.ok) {
-        if (response.status === 404) throw new Error('任务不存在');
+        if (response.status === 404) throw new Error("Task not found");
         continue;
       }
 
@@ -868,5 +868,5 @@ async function pollForVariationImage(
     }
   }
 
-  throw new Error('图片生成超时');
+  throw new Error("Image generation timed out");
 }

@@ -50,7 +50,7 @@ import { getStyleName } from "@/lib/constants/visual-styles";
 const OVERVIEW_WORKFLOW_SECTIONS: Array<{ id: number; title: string; steps: string[] }> = [
   {
     id: 1,
-    title: "剧本模块",
+    title: "Script module",
     steps: [
       "点击剧本模块",
       "导入",
@@ -70,7 +70,7 @@ const OVERVIEW_WORKFLOW_SECTIONS: Array<{ id: number; title: string; steps: stri
   },
   {
     id: 2,
-    title: "导演模块",
+    title: "Director module",
     steps: [
       "点击导演模块",
       "点击左边树形栏",
@@ -257,7 +257,7 @@ export function OverviewPanel() {
           <div className="border-b px-5 py-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
               <BookOpen className="h-3.5 w-3.5" />
-              新手引导
+              Getting started
             </div>
             <h3 className="mt-2 text-lg font-semibold text-foreground">单机版爱阅真人剧基础工作流</h3>
             <p className="mt-1 text-sm text-muted-foreground">按顺序执行，不要跳步。</p>
@@ -295,7 +295,7 @@ export function OverviewPanel() {
       <div className="p-3 pb-2 bg-panel border-b flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <BookOpen className="h-4 w-4" />
-          <h2 className="font-semibold text-sm">项目概览</h2>
+          <h2 className="font-semibold text-sm">Project overview</h2>
           <span className="text-xs text-muted-foreground">
             《{meta.title}》
             {meta.genre && <Badge variant="secondary" className="ml-1 text-[10px]">{meta.genre}</Badge>}
@@ -314,20 +314,20 @@ export function OverviewPanel() {
           <ScrollArea className="h-full">
             <div className="p-4 space-y-4 pb-32">
               {/* 故事核心 */}
-              <SectionCard icon={BookOpen} title="故事核心">
-                <FieldRow label="标题">
-                  <EditableText value={meta.title} placeholder="剧名" onSave={(v) => update({ title: v })} />
+              <SectionCard icon={BookOpen} title="Story core">
+                <FieldRow label="Title">
+                  <EditableText value={meta.title} placeholder="Series title" onSave={(v) => update({ title: v })} />
                 </FieldRow>
                 <FieldRow label="Logline">
                   <EditableText value={meta.logline} placeholder="一句话概括故事主线..." onSave={(v) => update({ logline: v })} />
                 </FieldRow>
-                <FieldRow label="大纲">
+                <FieldRow label="Outline">
                   <EditableText value={meta.outline} placeholder="100-500字完整故事线..." onSave={(v) => update({ outline: v })} multiline />
                 </FieldRow>
-                <FieldRow label="核心冲突">
+                <FieldRow label="Central conflict">
                   <EditableText value={meta.centralConflict} placeholder="主线矛盾..." onSave={(v) => update({ centralConflict: v })} />
                 </FieldRow>
-                <FieldRow label="主题">
+                <FieldRow label="Theme">
                   <div className="flex flex-wrap gap-1">
                     {meta.themes?.map((t, i) => (
                       <Badge key={i} variant="secondary" className="text-[10px]">{t}</Badge>
@@ -340,36 +340,36 @@ export function OverviewPanel() {
               </SectionCard>
 
               {/* 世界观 */}
-              <SectionCard icon={Globe} title="世界观">
-                <FieldRow label="时代">
+              <SectionCard icon={Globe} title="Worldbuilding">
+                <FieldRow label="Era">
                   <EditableText value={meta.era} placeholder="古代/现代/未来..." onSave={(v) => update({ era: v })} />
                 </FieldRow>
-                <FieldRow label="类型">
+                <FieldRow label="Genre">
                   <EditableText value={meta.genre} placeholder="武侠/商战/爱情..." onSave={(v) => update({ genre: v })} />
                 </FieldRow>
-                <FieldRow label="时间线">
+                <FieldRow label="Timeline">
                   <EditableText value={meta.timelineSetting} placeholder="精确时间线设定..." onSave={(v) => update({ timelineSetting: v })} />
                 </FieldRow>
-                <FieldRow label="社会体系">
+                <FieldRow label="Social structure">
                   <EditableText value={meta.socialSystem} placeholder="社会/权力结构..." onSave={(v) => update({ socialSystem: v })} />
                 </FieldRow>
-                <FieldRow label="力量体系">
+                <FieldRow label="Power system">
                   <EditableText value={meta.powerSystem} placeholder="武功/魔法/科技..." onSave={(v) => update({ powerSystem: v })} />
                 </FieldRow>
-                <FieldRow label="世界观">
+                <FieldRow label="Worldbuilding">
                   <EditableText value={meta.worldNotes} placeholder="补充设定..." onSave={(v) => update({ worldNotes: v })} multiline />
                 </FieldRow>
               </SectionCard>
 
               {/* 制作设定 */}
-              <SectionCard icon={Settings2} title="制作设定">
-                <FieldRow label="视觉风格">
-                  <span className="text-xs">{meta.styleId ? getStyleName(meta.styleId) : "未设置"}</span>
+              <SectionCard icon={Settings2} title="Production settings">
+                <FieldRow label="Visual style">
+                  <span className="text-xs">{meta.styleId ? getStyleName(meta.styleId) : "Not set"}</span>
                 </FieldRow>
-                <FieldRow label="色彩基调">
+                <FieldRow label="Colour palette">
                   <EditableText value={meta.colorPalette} placeholder="全剧主色调..." onSave={(v) => update({ colorPalette: v })} />
                 </FieldRow>
-                <FieldRow label="语言">
+                <FieldRow label="Language">
                   <span className="text-xs">{meta.language || "中文"}</span>
                 </FieldRow>
               </SectionCard>
@@ -401,13 +401,13 @@ export function OverviewPanel() {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-1.5 font-medium">
                               {statusIcon}
-                              <span>第{ep.episodeIndex}集</span>
+                              <span>Episode {ep.episodeIndex} episodes</span>
                               <span className="text-muted-foreground font-normal truncate max-w-[200px]">
                                 {ep.title.replace(/^第\d+集[：:]?\s*/, '')}
                               </span>
                             </div>
                             <div className="flex items-center gap-2 text-[10px] text-muted-foreground shrink-0">
-                              {epSceneCount > 0 && <span>{epSceneCount} 场景</span>}
+                              {epSceneCount > 0 && <span>{epSceneCount} Scene</span>}
                               {ep.season && <Badge variant="outline" className="text-[9px] h-4 px-1">{ep.season}</Badge>}
                               {/* 编辑标题 */}
                               <Button
@@ -519,7 +519,7 @@ export function OverviewPanel() {
                             setShowNewEpisode(false);
                           }}
                         >
-                          <Check className="h-3 w-3 mr-1" /> 添加
+                          <Check className="h-3 w-3 mr-1" /> Add
                         </Button>
                         <Button
                           size="icon"
@@ -537,7 +537,7 @@ export function OverviewPanel() {
                         className="w-full h-8 text-xs"
                         onClick={() => setShowNewEpisode(true)}
                       >
-                        <Plus className="h-3 w-3 mr-1" /> 新建集
+                        <Plus className="h-3 w-3 mr-1" /> New episode
                       </Button>
                     )}
                   </div>
@@ -556,7 +556,7 @@ export function OverviewPanel() {
               {/* 角色列表 */}
               <SectionCard icon={Users} title={`角色 (${meta.characters.length})`}>
                 {meta.characters.length === 0 ? (
-                  <p className="text-xs text-muted-foreground italic">暂无角色数据</p>
+                  <p className="text-xs text-muted-foreground italic">No character data yet</p>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
                     {meta.characters.slice(0, 20).map((char) => (
@@ -567,10 +567,10 @@ export function OverviewPanel() {
                         <div className="font-medium flex items-center gap-1">
                           {char.name}
                           {char.tags?.includes("protagonist") && (
-                            <Badge variant="default" className="text-[9px] h-4 px-1">主角</Badge>
+                            <Badge variant="default" className="text-[9px] h-4 px-1">Lead</Badge>
                           )}
                           {char.tags?.includes("supporting") && (
-                            <Badge variant="secondary" className="text-[9px] h-4 px-1">配角</Badge>
+                            <Badge variant="secondary" className="text-[9px] h-4 px-1">Supporting character</Badge>
                           )}
                         </div>
                         {char.age && <span className="text-muted-foreground">{char.age}岁</span>}

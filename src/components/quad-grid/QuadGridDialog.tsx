@@ -41,19 +41,19 @@ const VARIATION_OPTIONS: {
 }[] = [
   {
     type: "angle",
-    label: "视角变体",
+    label: "Viewpoint variation",
     description: "同一场景的4个不同视角",
     variations: ["正面偏左", "正面偏右", "侧面特写", "全景俯瞰"],
   },
   {
     type: "composition",
-    label: "构图变体",
+    label: "Composition variation",
     description: "同一场景的4种不同构图",
     variations: ["全身远景", "半身中景", "面部特写", "环境交代"],
   },
   {
     type: "moment",
-    label: "时刻变体",
+    label: "Time variation",
     description: "动作的4个时间节点",
     variations: ["动作起始", "动作过程", "动作高潮", "动作结束"],
   },
@@ -92,7 +92,7 @@ export function QuadGridDialog({
         <DialogHeader className="pb-2">
           <DialogTitle className="text-sm text-white flex items-center gap-2">
             <Grid2X2 className="h-4 w-4 text-cyan-400" />
-            四宫格生成 - {frameType === "start" ? "首帧" : "尾帧"}
+            四宫格生成 - {frameType === "start" ? "First frame" : "Last frame"}
           </DialogTitle>
           <DialogDescription className="text-xs text-zinc-400">
             基于当前图片生成4张一致性变体，继承人物/场景/光色
@@ -193,7 +193,7 @@ export function QuadGridDialog({
                   onClick={() => onOpenChange(false)}
                   className="flex-1 h-8 text-xs bg-transparent border-zinc-700 hover:bg-zinc-800 text-white"
                 >
-                  取消
+                  Cancel
                 </Button>
                 <Button
                   size="sm"

@@ -132,7 +132,7 @@ export function StylePicker({
           {customAsPresets.length > 0 && (
             <div className="mb-4">
               <div className="px-2 py-1.5 text-xs font-medium text-primary border-b border-primary/30 mb-2">
-                我的风格
+                My styles
               </div>
               <div className="space-y-1">
                 {customAsPresets.map((style) => (

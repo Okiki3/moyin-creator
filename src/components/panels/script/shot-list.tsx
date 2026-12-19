@@ -314,7 +314,7 @@ export function ShotList({ projectId, shots, styleId }: ShotListProps) {
           {isGenerating ? (
             <>
               <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-              生成中...
+              Generating...
             </>
           ) : (
             <>
@@ -377,7 +377,7 @@ function ShotCard({
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-sm">镜头 {shot.index}</span>
+            <span className="font-medium text-sm">Shot {shot.index}</span>
             <span className="text-xs text-muted-foreground">{shot.shotSize}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
@@ -434,7 +434,7 @@ function ShotCard({
               disabled={isGenerating}
             >
               <ImageIcon className="h-3 w-3 mr-1" />
-              {shot.imageStatus === 'completed' ? '重新生成' : '生成图片'}
+              {shot.imageStatus === 'completed' ? "Regenerate" : "Generate image"}
             </Button>
 
             {shot.imageStatus === 'completed' && (
@@ -446,7 +446,7 @@ function ShotCard({
                 disabled={isGenerating || shot.videoStatus === 'generating'}
               >
                 <Video className="h-3 w-3 mr-1" />
-                {shot.videoStatus === 'completed' ? '重新生成' : '生成视频'}
+                {shot.videoStatus === 'completed' ? "Regenerate" : "Generate video"}
               </Button>
             )}
           </div>

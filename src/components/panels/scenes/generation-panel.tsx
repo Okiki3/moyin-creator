@@ -693,7 +693,7 @@ ${gridItemsZh}
   const handleSavePreview = async () => {
     if (!previewUrl || !previewSceneId) return;
 
-    toast.loading("正在保存图片到本地...", { id: 'saving-scene-preview' });
+    toast.loading("Saving image locally...", { id: 'saving-scene-preview' });
 
     try {
       const sceneName = (name || selectedScene?.name || 'scene').replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_');
@@ -730,7 +730,7 @@ ${gridItemsZh}
       toast.success("场景概念图已保存到本地！", { id: 'saving-scene-preview' });
     } catch (error) {
       console.error('Failed to save scene preview:', error);
-      toast.error("保存失败", { id: 'saving-scene-preview' });
+      toast.error("Save failed", { id: 'saving-scene-preview' });
     }
   };
 
@@ -747,7 +747,7 @@ ${gridItemsZh}
    */
   const handleGenerateContactSheetPrompt = () => {
     if (!selectedScene) {
-      toast.error("请先选择场景");
+      toast.error("Select a scene first");
       return;
     }
 
@@ -845,7 +845,7 @@ ${gridItemsZh}
    */
   const handleGenerateContactSheetImage = async () => {
     if (!contactSheetPrompt) {
-      toast.error("请先生成提示词");
+      toast.error("Generate the prompt first");
       return;
     }
 
@@ -1453,7 +1453,7 @@ ${gridItemsZh}
    */
   const handleAutoGenerateContactSheet = async () => {
     if (!contactSheetPrompt) {
-      toast.error("请先生成提示词");
+      toast.error("Generate the prompt first");
       return;
     }
 
@@ -2021,8 +2021,8 @@ No characters, empty environment.`;
         const viewLabels = [
           { key: 'front', name: '正面', row: 0, col: 0 },
           { key: 'back', name: '背面', row: 0, col: 1 },
-          { key: 'left', name: '左侧', row: 1, col: 0 },
-          { key: 'right', name: '右侧', row: 1, col: 1 },
+          { key: 'left', name: "Left", row: 1, col: 0 },
+          { key: 'right', name: "Right", row: 1, col: 1 },
         ];
 
         for (const view of viewLabels) {
@@ -2131,7 +2131,7 @@ No characters, empty environment.`;
    */
   const handleGenerateOrthographicPrompt = () => {
     if (!selectedScene) {
-      toast.error("请先选择场景");
+      toast.error("Select a scene first");
       return;
     }
 
@@ -2186,7 +2186,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
    */
   const handleGenerateOrthographicImage = async () => {
     if (!orthographicPrompt) {
-      toast.error("请先生成提示词");
+      toast.error("Generate the prompt first");
       return;
     }
 
@@ -2350,7 +2350,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
    */
   const handleSaveOrthographicViews = async () => {
     if (!selectedScene) {
-      toast.error("请先选择场景");
+      toast.error("Select a scene first");
       return;
     }
 
@@ -2365,8 +2365,8 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
     const viewLabels = [
       { key: 'front', name: '正面', nameEn: 'Front View', image: front },
       { key: 'back', name: '背面', nameEn: 'Back View', image: back },
-      { key: 'left', name: '左侧', nameEn: 'Left View', image: left },
-      { key: 'right', name: '右侧', nameEn: 'Right View', image: right },
+      { key: 'left', name: "Left", nameEn: 'Left View', image: left },
+      { key: 'right', name: "Right", nameEn: 'Right View', image: right },
     ];
 
     for (const view of viewLabels) {
@@ -2462,7 +2462,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             <h3 className="font-medium text-sm">四视图（正交视图）</h3>
           </div>
           <Button variant="ghost" size="sm" onClick={handleCancelOrthographic}>
-            取消
+            Cancel
           </Button>
         </div>
         
@@ -2471,7 +2471,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             {/* 视觉风格 + 宽高比 */}
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-2">
-                <Label className="text-xs">视觉风格</Label>
+                <Label className="text-xs">Visual style</Label>
                 <StylePicker
                   value={styleId}
                   onChange={(id) => setStyleId(id)}
@@ -2479,14 +2479,14 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs">宽高比</Label>
+                <Label className="text-xs">Aspect ratio</Label>
                 <Select value={orthographicAspectRatio} onValueChange={(v) => setOrthographicAspectRatio(v as '16:9' | '9:16')} disabled={isGeneratingOrthographic}>
                   <SelectTrigger className="h-8">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="16:9">16:9 横屏</SelectItem>
-                    <SelectItem value="9:16">9:16 竖屏</SelectItem>
+                    <SelectItem value="16:9">16:9 Landscape</SelectItem>
+                    <SelectItem value="9:16">9:16 Portrait</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -2497,19 +2497,19 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
               <Label className="text-xs">视角布局 (2x2)</Label>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 <div className="p-2 rounded border bg-muted/50 text-center">
-                  <span className="font-medium">正面</span>
+                  <span className="font-medium">Front</span>
                   <span className="text-muted-foreground block">Front View</span>
                 </div>
                 <div className="p-2 rounded border bg-muted/50 text-center">
-                  <span className="font-medium">背面</span>
+                  <span className="font-medium">Back</span>
                   <span className="text-muted-foreground block">Back View</span>
                 </div>
                 <div className="p-2 rounded border bg-muted/50 text-center">
-                  <span className="font-medium">左侧</span>
+                  <span className="font-medium">Left</span>
                   <span className="text-muted-foreground block">Left Profile</span>
                 </div>
                 <div className="p-2 rounded border bg-muted/50 text-center">
-                  <span className="font-medium">右侧</span>
+                  <span className="font-medium">Right</span>
                   <span className="text-muted-foreground block">Right Profile</span>
                 </div>
               </div>
@@ -2595,18 +2595,18 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   {isGeneratingOrthographic ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      生成中... {orthographicProgress}%
+                      Generating... {orthographicProgress}%
                     </>
                   ) : (
                     <>
                       <Box className="h-4 w-4 mr-2" />
-                      生成四视图
+                      Generate four views
                     </>
                   )}
                 </Button>
                 <div className="flex items-center gap-2">
                   <div className="flex-1 h-px bg-border" />
-                  <span className="text-xs text-muted-foreground">或</span>
+                  <span className="text-xs text-muted-foreground">or</span>
                   <div className="flex-1 h-px bg-border" />
                 </div>
                 <label className="block">
@@ -2649,7 +2649,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                           className="h-5 px-2 text-xs"
                           onClick={() => handleCopyOrthographicPrompt(isZh ? false : true)}
                         >
-                          <Copy className="h-3 w-3 mr-1" />复制
+                          <Copy className="h-3 w-3 mr-1" />Duplicate
                         </Button>
                       </div>
                       <Textarea
@@ -2690,7 +2690,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   {isSplitting ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      切割中...
+                      Splitting...
                     </>
                   ) : (
                     <>
@@ -2710,8 +2710,8 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   {[
                     { key: 'front', name: '正面', image: orthographicViews.front },
                     { key: 'back', name: '背面', image: orthographicViews.back },
-                    { key: 'left', name: '左侧', image: orthographicViews.left },
-                    { key: 'right', name: '右侧', image: orthographicViews.right },
+                    { key: 'left', name: "Left", image: orthographicViews.left },
+                    { key: 'right', name: "Right", image: orthographicViews.right },
                   ].map((view) => (
                     <div key={view.key} className="space-y-1">
                       <div className={`relative rounded overflow-hidden border bg-muted ${orthographicAspectRatio === '16:9' ? 'aspect-video' : 'aspect-[9/16]'}`}>
@@ -2765,7 +2765,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
       <div className="h-full flex flex-col">
         <div className="p-3 pb-2 border-b flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h3 className="font-medium text-sm">多视角联合图</h3>
+            <h3 className="font-medium text-sm">Multi-view composite</h3>
             {hasMultiplePages && (
               <span className="text-xs text-muted-foreground">
                 ({currentPageIndex + 1}/{totalPages})
@@ -2773,7 +2773,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             )}
           </div>
           <Button variant="ghost" size="sm" onClick={handleCancelContactSheet}>
-            取消
+            Cancel
           </Button>
         </div>
         
@@ -2799,7 +2799,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   上一页
                 </Button>
                 <span className="text-xs">
-                  联合图 {currentPageIndex + 1} / {totalPages}
+                  Composite {currentPageIndex + 1} / {totalPages}
                 </span>
                 <Button
                   variant="ghost"
@@ -2824,7 +2824,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-2">
-                  <Label className="text-xs">视觉风格</Label>
+                  <Label className="text-xs">Visual style</Label>
                   <StylePicker
                     value={styleId}
                     onChange={(id) => setStyleId(id)}
@@ -2832,14 +2832,14 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs">宽高比</Label>
+                  <Label className="text-xs">Aspect ratio</Label>
                   <Select value={contactSheetAspectRatio} onValueChange={(v) => setContactSheetAspectRatio(v as '16:9' | '9:16')} disabled={isGeneratingContactSheet}>
                     <SelectTrigger className="h-8">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="16:9">16:9 横屏</SelectItem>
-                      <SelectItem value="9:16">9:16 竖屏</SelectItem>
+                      <SelectItem value="16:9">16:9 Landscape</SelectItem>
+                      <SelectItem value="9:16">9:16 Portrait</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -2912,7 +2912,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   {isGeneratingContactSheet ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      生成中... {contactSheetProgress}%
+                      Generating... {contactSheetProgress}%
                     </>
                   ) : (
                     <>
@@ -2923,7 +2923,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                 </Button>
                 <div className="flex items-center gap-2">
                   <div className="flex-1 h-px bg-border" />
-                  <span className="text-xs text-muted-foreground">或</span>
+                  <span className="text-xs text-muted-foreground">or</span>
                   <div className="flex-1 h-px bg-border" />
                 </div>
                 <label className="block">
@@ -2966,7 +2966,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                           className="h-5 px-2 text-xs"
                           onClick={() => handleCopyPrompt(isZh ? false : true)}
                         >
-                          <Copy className="h-3 w-3 mr-1" />复制
+                          <Copy className="h-3 w-3 mr-1" />Duplicate
                         </Button>
                       </div>
                       <Textarea
@@ -3007,7 +3007,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                   {isSplitting ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      切割中...
+                      Splitting...
                     </>
                   ) : (
                     <>
@@ -3094,7 +3094,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                 className="w-full h-auto"
               />
               <div className="absolute top-2 left-2 bg-amber-500 text-white text-xs px-2 py-1 rounded">
-                预览
+                Preview
               </div>
             </div>
             <Button onClick={handleSavePreview} className="w-full">
@@ -3103,10 +3103,10 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             </Button>
             <Button onClick={handleGenerate} variant="outline" className="w-full" disabled={isGenerating}>
               <RotateCcw className="h-4 w-4 mr-2" />
-              重新生成
+              Regenerate
             </Button>
             <Button onClick={handleDiscardPreview} variant="ghost" className="w-full text-muted-foreground" size="sm">
-              放弃并返回
+              Discard and return
             </Button>
           </div>
         </ScrollArea>
@@ -3117,7 +3117,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
   return (
     <div className="h-full flex flex-col">
       <div className="p-3 pb-2 border-b space-y-2">
-        <h3 className="font-medium text-sm">生成控制台</h3>
+        <h3 className="font-medium text-sm">Generation console</h3>
         {/* 生成模式切换 */}
         <ToggleGroup 
           type="single" 
@@ -3129,13 +3129,13 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             <ImageIcon className="h-3 w-3 mr-1" />
             单图
           </ToggleGroupItem>
-          <ToggleGroupItem value="contact-sheet" aria-label="联合图" className="text-xs px-2.5 h-7 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+          <ToggleGroupItem value="contact-sheet" aria-label="Composite" className="text-xs px-2.5 h-7 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
             <Grid3X3 className="h-3 w-3 mr-1" />
-            联合图
+            Composite
           </ToggleGroupItem>
-          <ToggleGroupItem value="orthographic" aria-label="四视图" className="text-xs px-2.5 h-7 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+          <ToggleGroupItem value="orthographic" aria-label="Four views" className="text-xs px-2.5 h-7 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
             <Box className="h-3 w-3 mr-1" />
-            四视图
+            Four views
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
@@ -3168,10 +3168,10 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
           {/* Time and Atmosphere */}
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-2">
-              <Label className="text-xs">时间</Label>
+              <Label className="text-xs">Time</Label>
               <Select value={time} onValueChange={setTime} disabled={isGenerating}>
                 <SelectTrigger>
-                  <SelectValue placeholder="选择" />
+                  <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
                   {TIME_PRESETS.map((t) => (
@@ -3181,10 +3181,10 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-xs">氛围</Label>
+              <Label className="text-xs">Atmosphere</Label>
               <Select value={atmosphere} onValueChange={setAtmosphere} disabled={isGenerating}>
                 <SelectTrigger>
-                  <SelectValue placeholder="选择" />
+                  <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
                   {ATMOSPHERE_PRESETS.map((a) => (
@@ -3197,7 +3197,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
 
           {/* Style */}
           <div className="space-y-2">
-            <Label className="text-xs">视觉风格</Label>
+            <Label className="text-xs">Visual style</Label>
             <StylePicker
               value={styleId}
               onChange={(id) => setStyleId(id)}
@@ -3208,7 +3208,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
           {/* Reference images */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs">参考图片</Label>
+              <Label className="text-xs">Reference image</Label>
               <span className="text-xs text-muted-foreground">{referenceImages.length}/3</span>
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -3243,7 +3243,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
                     onClick={() => document.getElementById('scene-gen-ref-image')?.click()}
                   >
                     <ImagePlus className="h-4 w-4" />
-                    <span className="text-[10px]">上传</span>
+                    <span className="text-[10px]">Upload</span>
                   </div>
                 </>
               )}
@@ -3261,7 +3261,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
         {savedChildSceneIds.length > 0 && (
           <div className="p-3 rounded-lg border-2 border-dashed border-primary/50 bg-primary/5 space-y-2">
             <div className="text-xs text-center">
-              <span className="font-medium">已保存 {savedChildSceneIds.length} 个子场景</span>
+              <span className="font-medium">Saved {savedChildSceneIds.length} 个子场景</span>
               <p className="text-muted-foreground">可为每个子场景生成四视图（共 {savedChildSceneIds.length * 4} 张）</p>
             </div>
             <div className="flex gap-2">
@@ -3289,7 +3289,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
           !selectedScene ? (
             <Button onClick={handleCreateScene} className="w-full" disabled={!name.trim() || !location.trim()}>
               <Plus className="h-4 w-4 mr-2" />
-              创建场景
+              Create scene
             </Button>
           ) : (
             <Button 
@@ -3300,7 +3300,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
               {isGenerating ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  生成中...
+                  Generating...
                 </>
               ) : (
                 <>
@@ -3340,13 +3340,13 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
             ) : (
               <Button onClick={handleCreateScene} className="w-full" disabled={!name.trim() || !location.trim()}>
                 <Plus className="h-4 w-4 mr-2" />
-                创建场景
+                Create scene
               </Button>
             )}
             {/* 或直接上传 */}
             <div className="flex items-center gap-2">
               <div className="flex-1 h-px bg-border" />
-              <span className="text-xs text-muted-foreground">或</span>
+              <span className="text-xs text-muted-foreground">or</span>
               <div className="flex-1 h-px bg-border" />
             </div>
             <label className="block">
@@ -3370,7 +3370,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
           !selectedScene ? (
             <Button onClick={handleCreateScene} className="w-full" disabled={!name.trim() || !location.trim()}>
               <Plus className="h-4 w-4 mr-2" />
-              创建场景
+              Create scene
             </Button>
           ) : (
             <Button 
@@ -3379,7 +3379,7 @@ ${anchor} 的背面直视镜头。展示后部结构。背景是物体面向的�
               disabled={isGenerating}
             >
               <Box className="h-4 w-4 mr-2" />
-              生成四视图
+              Generate four views
             </Button>
           )
         )}

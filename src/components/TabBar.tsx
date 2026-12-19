@@ -10,7 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ChevronLeft, LayoutDashboard, Settings, Sun, Moon, HelpCircle } from "lucide-react";
+import { ChevronLeft, LayoutDashboard, Settings, Sun, Moon, HelpCircle, Clapperboard } from "lucide-react";
 
 export function TabBar() {
   const { activeTab, inProject, setActiveTab, setInProject } = useMediaPanelStore();
@@ -46,6 +46,7 @@ export function TabBar() {
               <TooltipContent side="right">Project dashboard</TooltipContent>
             </Tooltip>
           </TooltipProvider>
+          <button onClick={() => setActiveTab("production")} className={cn("w-full flex flex-col items-center py-2.5 transition-colors",activeTab==="production"?"text-primary bg-primary/10":"text-muted-foreground hover:text-foreground")}><Clapperboard className="h-5 w-5 mb-0.5"/><span className="text-[8px]">Production</span></button>
         </nav>
         {/* Bottom: Help + Settings + Theme */}
         <div className="mt-auto border-t border-border py-1">
@@ -53,7 +54,7 @@ export function TabBar() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <a
-                  href="https://github.com/MemeCalculate/moyin-creator/blob/main/docs/WORKFLOW_GUIDE.md"
+                  href="https://github.com/Okiki3/moyin-creator/blob/main/docs/WORKFLOW_GUIDE.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex flex-col items-center py-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -165,7 +166,7 @@ export function TabBar() {
           <Tooltip>
             <TooltipTrigger asChild>
               <a
-                href="https://github.com/MemeCalculate/moyin-creator/blob/main/docs/WORKFLOW_GUIDE.md"
+                href="https://github.com/Okiki3/moyin-creator/blob/main/docs/WORKFLOW_GUIDE.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex flex-col items-center py-2 text-muted-foreground hover:text-foreground transition-colors"

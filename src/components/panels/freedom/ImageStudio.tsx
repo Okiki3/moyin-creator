@@ -56,7 +56,7 @@ export function ImageStudio() {
 
   const handleGenerate = useCallback(async () => {
     if (!imagePrompt.trim()) {
-      toast.error('请输入描述文字');
+      toast.error("Enter a description");
       return;
     }
 
@@ -106,7 +106,7 @@ export function ImageStudio() {
           <div className="p-4 space-y-5">
             {/* Model Selection */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">模型选择</Label>
+              <Label className="text-sm font-medium">Select model</Label>
               <ModelSelector
                 type="image"
                 value={selectedImageModel}
@@ -121,7 +121,7 @@ export function ImageStudio() {
 
             {/* Aspect Ratio */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">宽高比</Label>
+              <Label className="text-sm font-medium">Aspect ratio</Label>
               <div className="flex flex-wrap gap-1.5">
                 {aspectRatios.map((ratio) => (
                   <Button
@@ -140,10 +140,10 @@ export function ImageStudio() {
             {/* Resolution (conditional) */}
             {hasResolution && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium">分辨率</Label>
+                <Label className="text-sm font-medium">Resolution</Label>
                 <Select value={imageResolution} onValueChange={setImageResolution}>
                   <SelectTrigger className="h-9">
-                    <SelectValue placeholder="选择分辨率" />
+                    <SelectValue placeholder="Choose resolution" />
                   </SelectTrigger>
                   <SelectContent>
                     {resolutions.map((r) => (
@@ -216,7 +216,7 @@ export function ImageStudio() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">风格</Label>
+                  <Label className="text-sm font-medium">Style</Label>
                   <Select
                     value={imageExtraParams.style || 'Auto'}
                     onValueChange={(v) => updateExtraParam('style', v)}
@@ -235,7 +235,7 @@ export function ImageStudio() {
 
             {/* Prompt Input */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">描述文字</Label>
+              <Label className="text-sm font-medium">Description</Label>
               <Textarea
                 placeholder="描述你想生成的图片..."
                 value={imagePrompt}
@@ -251,9 +251,9 @@ export function ImageStudio() {
               disabled={imageGenerating || !imagePrompt.trim()}
             >
               {imageGenerating ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> 生成中...</>
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
               ) : (
-                <><Sparkles className="mr-2 h-4 w-4" /> 生成图片</>
+                <><Sparkles className="mr-2 h-4 w-4" /> Generate image</>
               )}
             </Button>
           </div>
@@ -280,7 +280,7 @@ export function ImageStudio() {
               </Button>
               <Button size="sm" variant="secondary" asChild>
                 <a href={imageResult} download target="_blank" rel="noopener">
-                  <Download className="h-4 w-4 mr-1" /> 下载
+                  <Download className="h-4 w-4 mr-1" /> Download
                 </a>
               </Button>
             </div>

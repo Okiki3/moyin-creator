@@ -79,7 +79,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
   const handleSaveName = () => {
     if (editName.trim() && editName.trim() !== scene.name) {
       updateScene(scene.id, { name: editName.trim() });
-      toast.success("名称已更新");
+      toast.success("Name updated");
     }
     setIsEditingName(false);
   };
@@ -95,7 +95,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
   const handleSaveNotes = () => {
     updateScene(scene.id, { notes: editNotes.trim() || undefined });
     setIsEditingNotes(false);
-    toast.success("备注已更新");
+    toast.success("Notes updated");
   };
 
   const handleSaveLocation = () => {
@@ -118,7 +118,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
     const currentTags = scene.tags || [];
     if (!currentTags.includes(tag)) {
       updateScene(scene.id, { tags: [...currentTags, tag] });
-      toast.success("标签已添加");
+      toast.success("Tag added");
     }
     setNewTag("");
   };
@@ -136,7 +136,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
       if (href.startsWith('local-image://')) {
         const base64 = await readImageAsBase64(href);
         if (!base64) {
-          toast.error("无法读取本地图片");
+          toast.error("Unable to read local image");
           return;
         }
         href = base64;
@@ -147,7 +147,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
       link.click();
     } catch (error) {
       console.error('Export failed:', error);
-      toast.error("导出失败");
+      toast.error("Export failed");
     }
   };
 
@@ -201,7 +201,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
           <div className="space-y-2">
             <div 
               className="aspect-video rounded-lg bg-muted overflow-hidden border relative cursor-zoom-in"
-              title="双击查看完整图片"
+              title="Double-click to view full image"
               draggable={!!scene.referenceImage}
               onDoubleClick={() => {
                 if (resolvedImage) setPreviewImageUrl(resolvedImage);
@@ -286,10 +286,10 @@ export function SceneDetail({ scene }: SceneDetailProps) {
                   />
                   <div className="flex gap-1">
                     <Button size="sm" className="h-6 text-xs" onClick={handleSaveLocation}>
-                      保存
+                      Save
                     </Button>
                     <Button size="sm" variant="ghost" className="h-6 text-xs" onClick={() => setIsEditingLocation(false)}>
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -329,10 +329,10 @@ export function SceneDetail({ scene }: SceneDetailProps) {
                   />
                   <div className="flex gap-1">
                     <Button size="sm" className="h-6 text-xs" onClick={handleSaveVisualPrompt}>
-                      保存
+                      Save
                     </Button>
                     <Button size="sm" variant="ghost" className="h-6 text-xs" onClick={() => setIsEditingVisualPrompt(false)}>
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -369,16 +369,16 @@ export function SceneDetail({ scene }: SceneDetailProps) {
                   <Textarea
                     value={editNotes}
                     onChange={(e) => setEditNotes(e.target.value)}
-                    placeholder="添加剧情相关的备注..."
+                    placeholder="Add story-related notes..."
                     className="text-xs min-h-[60px]"
                     autoFocus
                   />
                   <div className="flex gap-1">
                     <Button size="sm" className="h-6 text-xs" onClick={handleSaveNotes}>
-                      保存
+                      Save
                     </Button>
                     <Button size="sm" variant="ghost" className="h-6 text-xs" onClick={() => setIsEditingNotes(false)}>
-                      取消
+                      Cancel
                     </Button>
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
                 <Input
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
-                  placeholder="添加标签..."
+                  placeholder="Add tag..."
                   className="h-7 text-xs"
                   onKeyDown={(e) => e.key === "Enter" && handleAddTag()}
                 />
@@ -454,7 +454,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
                 }}
               >
                 <Box className="h-4 w-4 mr-2" />
-                生成四视图
+                Generate four views
               </Button>
             )}
 
@@ -465,7 +465,7 @@ export function SceneDetail({ scene }: SceneDetailProps) {
               onClick={handleDelete}
             >
               <Trash2 className="h-4 w-4 mr-2" />
-              删除场景
+              Delete scene
             </Button>
           </div>
 

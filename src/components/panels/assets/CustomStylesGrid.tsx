@@ -48,12 +48,12 @@ export function CustomStylesGrid() {
       {/* 顶部栏 */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-foreground">我的风格</h2>
-          <span className="text-xs text-muted-foreground">{styles.length} 个</span>
+          <h2 className="text-sm font-semibold text-foreground">My styles</h2>
+          <span className="text-xs text-muted-foreground">{styles.length} </span>
         </div>
         <Button size="sm" onClick={() => setEditingStyle("new")}>
           <Plus className="w-3.5 h-3.5 mr-1.5" />
-          新建风格
+          New style
         </Button>
       </div>
 
@@ -70,7 +70,7 @@ export function CustomStylesGrid() {
                 onClick={() => setEditingStyle("new")}
               >
                 <Plus className="w-3.5 h-3.5 mr-1.5" />
-                新建风格
+                New style
               </Button>
             </div>
           ) : (
@@ -91,11 +91,11 @@ export function CustomStylesGrid() {
                   <ContextMenuContent>
                     <ContextMenuItem onClick={() => setEditingStyle(style.id)}>
                       <Pencil className="w-3.5 h-3.5 mr-2" />
-                      编辑
+                      Edit
                     </ContextMenuItem>
                     <ContextMenuItem onClick={() => duplicateStyle(style.id)}>
                       <Copy className="w-3.5 h-3.5 mr-2" />
-                      复制
+                      Duplicate
                     </ContextMenuItem>
                     <ContextMenuSeparator />
                     <ContextMenuItem
@@ -103,7 +103,7 @@ export function CustomStylesGrid() {
                       onClick={() => deleteStyle(style.id)}
                     >
                       <Trash2 className="w-3.5 h-3.5 mr-2" />
-                      删除
+                      Delete
                     </ContextMenuItem>
                   </ContextMenuContent>
                 </ContextMenu>

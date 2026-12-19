@@ -1,3 +1,4 @@
+import { RELAY_VIDEO_MODELS } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -38,9 +39,10 @@ export interface IProvider {
  * 2. RunningHub - 视角切换/多角度生成
  */
 export const DEFAULT_PROVIDERS: Omit<IProvider, 'id' | 'apiKey'>[] = [
+  { platform: 'relayfast', name: 'Relay.fast', baseUrl: 'https://relay.fast/v1', model: RELAY_VIDEO_MODELS, capabilities: ['text', 'vision', 'image_generation', 'video_generation'] },
   {
     platform: 'memefast',
-    name: '魔因API',
+    name: 'Moyin API',
     baseUrl: 'https://memefast.top',
     model: [
       'deepseek-v3.2',
@@ -74,6 +76,7 @@ export const DEFAULT_PROVIDERS: Omit<IProvider, 'id' | 'apiKey'>[] = [
  */
 export function classifyModelByName(modelName: string): ModelCapability[] {
   const name = modelName.toLowerCase();
+  if (RELAY_VIDEO_MODELS.includes(name)) return ['video_generation'];
 
   // ---- 视频生成模型 ----
   const videoPatterns = [
@@ -240,7 +243,7 @@ export function getApiKeyCount(apiKey: string): number {
  * Mask an API key for display
  */
 export function maskApiKey(key: string): string {
-  if (!key || key.length === 0) return '未设置';
+  if (!key || key.length === 0) return 'Not set';
   if (key.length <= 10) return `${key.substring(0, 4)}***`;
   return `${key.substring(0, 8)}...${key.substring(key.length - 4)}`;
 }

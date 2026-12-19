@@ -59,37 +59,37 @@ interface FeatureMeta {
 const FEATURE_CONFIGS: FeatureMeta[] = [
   {
     key: "script_analysis",
-    name: "剧本分析 / 对话",
-    description: "将故事文本分解为结构化剧本",
+    name: "Screenplay analysis / chat",
+    description: "Break a story into a structured screenplay",
     icon: <FileText className="h-4 w-4" />,
     requiredCapability: "text",
   },
   {
     key: "character_generation",
-    name: "图片生成",
-    description: "生成角色和场景参考图",
+    name: "Image generation",
+    description: "Generate character and location references",
     icon: <Image className="h-4 w-4" />,
     requiredCapability: "image_generation",
     recommendation: "💎 推荐使用 Nano Banana Pro (Gemini 3 Pro)— 画质优秀、一致性好",
   },
   {
     key: "video_generation",
-    name: "视频生成",
-    description: "将图片转换为视频",
+    name: "Video generation",
+    description: "Generate video from images",
     icon: <Video className="h-4 w-4" />,
     requiredCapability: "video_generation",
     recommendation: "🧪 测试推荐 doubao-seedance-1-0-lite-t2v-250428 — 适合快速验证流程",
   },
   {
     key: "image_understanding",
-    name: "图片理解",
-    description: "分析图片内容生成描述",
+    name: "Image understanding",
+    description: "Analyse image content and produce a description",
     icon: <ScanEye className="h-4 w-4" />,
     requiredCapability: "vision",
   },
   {
     key: "freedom_image",
-    name: "自由板块-图片",
+    name: "Studio – image",
     description: "自由板块独立的图片生成配置（未配置时回退到「图片生成」）",
     icon: <Sparkles className="h-4 w-4" />,
     requiredCapability: "image_generation",
@@ -97,7 +97,7 @@ const FEATURE_CONFIGS: FeatureMeta[] = [
   },
   {
     key: "freedom_video",
-    name: "自由板块-视频",
+    name: "Studio – video",
     description: "自由板块独立的视频生成配置（未配置时回退到「视频生成」）",
     icon: <Clapperboard className="h-4 w-4" />,
     requiredCapability: "video_generation",
@@ -389,10 +389,10 @@ export function FeatureBindingPanel() {
       <div className="flex items-center justify-between">
         <h3 className="font-bold text-foreground flex items-center gap-2">
           <Link2 className="h-4 w-4" />
-          服务映射
+          Feature bindings
         </h3>
         <span className="text-xs text-muted-foreground">
-          已配置: {configuredCount}/{FEATURE_CONFIGS.length}
+          Configured: {configuredCount}/{FEATURE_CONFIGS.length}
         </span>
       </div>
 
@@ -483,12 +483,12 @@ export function FeatureBindingPanel() {
                       )}
                       {isFreedomFeature && (
                         <span className="text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded">
-                          可用 {selectableOptionKeys.length}
+                          Available {selectableOptionKeys.length}
                         </span>
                       )}
                       {isFreedomFeature && invalidBindings.length > 0 && (
                         <span className="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded">
-                          暂不可用 {invalidBindings.length}
+                          Unavailable {invalidBindings.length}
                         </span>
                       )}
                     </div>
@@ -590,7 +590,7 @@ export function FeatureBindingPanel() {
                         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <input
                           type="text"
-                          placeholder="搜索模型名称..."
+                          placeholder="Search models..."
                           value={searchQuery[feature.key] || ''}
                           onChange={(e) => setSearchQuery(prev => ({ ...prev, [feature.key]: e.target.value }))}
                           className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary/50"
@@ -624,7 +624,7 @@ export function FeatureBindingPanel() {
                                     : "bg-muted/30 border-border hover:bg-accent/50 text-muted-foreground"
                                 )}
                               >
-                                全部品牌
+                                All brands
                                 <span className={cn(
                                   "text-[10px] px-1 py-0.5 rounded-full min-w-[18px] text-center",
                                   !activeBrand ? "bg-primary/20" : "bg-muted"
@@ -668,7 +668,7 @@ export function FeatureBindingPanel() {
                             <div className="space-y-1 max-h-[280px] overflow-y-auto">
                               {filteredOptions.length === 0 ? (
                                 <p className="text-xs text-muted-foreground py-2 text-center">
-                                  无匹配模型
+                                  No matching models
                                 </p>
                               ) : (
                                 filteredOptions.map((option) => {
@@ -724,7 +724,7 @@ export function FeatureBindingPanel() {
           <AlertCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
           <div className="text-xs">
             <p className="font-medium text-destructive">
-              部分服务未配置
+              Some features are not configured
             </p>
             <p className="text-muted-foreground mt-1">
               请在上方为每个功能选择「供应商/模型」，并确保对应供应商已填写 API Key。

@@ -1,3 +1,4 @@
+import { relayAwareFetch, isRelayUrl, generateRelayVideo } from '@/lib/relay/client';
 // Copyright (c) 2025 hotflow2024
 // Licensed under AGPL-3.0-or-later. See LICENSE for details.
 // Commercial licensing available. See COMMERCIAL_LICENSE.md.
@@ -338,7 +339,7 @@ async function ensureMinImageSize(
   let objectUrl: string | undefined;
   try {
     // 通过 fetch 加载图片为 blob，避免 CORS 问题
-    const response = await fetch(imageUrl);
+    const response = await relayAwareFetch(imageUrl);
     if (!response.ok) {
       console.warn('[VideoGen] ensureMinImageSize: fetch failed', response.status);
       return imageUrl;
@@ -449,6 +450,13 @@ export async function callVideoGenerationApi(
   const videoBaseUrl = featureConfig?.baseUrl?.replace(/\/+$/, '');
   if (!videoBaseUrl) {
     throw new Error('请先在设置中配置视频生成服务映射');
+  }
+
+  if (isRelayUrl(videoBaseUrl)) {
+    if (imageWithRoles.length || videoRefs?.length || audioRefs?.length) throw new Error('Relay.fast currently documents text-to-video for this model. Reference images, videos and custom voices are not confirmed; use the Production panel for a deliberate text-only test.');
+    const portrait = aspectRatio === '9:16' || aspectRatio === '3:4';
+    const size = videoResolution === '1080p' ? (portrait ? '1080x1920' : '1920x1080') : videoResolution === '480p' ? (portrait ? '480x854' : '854x480') : (portrait ? '720x1280' : '1280x720');
+    return (await generateRelayVideo(apiKey, {model,prompt,seconds:duration,size}, onProgress, signal)).url;
   }
 
   // 确保所有输入图片满足视频 API 的最小尺寸要求（如 Seedance ≥ 300px）
@@ -603,7 +611,7 @@ async function callUnifiedVideoApi(
   console.log(`[VideoGen] Unified format → POST ${endpointPaths.submit}`, { model, metadata, hasImage: !!firstFrame?.url });
 
   // 提交：直接使用端点类型对应的 URL
-  const resp = await fetch(submitUrl, {
+  const resp = await relayAwareFetch(submitUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -652,7 +660,7 @@ async function callUnifiedVideoApi(
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
     await sleepOrAbort(pollInterval, signal);
 
-    const statusResponse = await fetch(pollUrl, {
+    const statusResponse = await relayAwareFetch(pollUrl, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -762,7 +770,7 @@ async function callVolcVideoApi(
     imageCount: imageWithRoles.filter(i => i.url).length,
   });
 
-  const submitResponse = await fetch(`${baseUrl}/volc/v1/contents/generations/tasks`, {
+  const submitResponse = await relayAwareFetch(`${baseUrl}/volc/v1/contents/generations/tasks`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -823,7 +831,7 @@ async function callVolcVideoApi(
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
 
-    const statusResponse = await fetch(
+    const statusResponse = await relayAwareFetch(
       `${baseUrl}/volc/v1/contents/generations/tasks/${taskId}`,
       {
         method: 'GET',
@@ -912,7 +920,7 @@ async function callWanVideoApi(
 
   console.log('[VideoGen] Wan format → POST /alibailian/api/v1/services/aigc/video-generation/video-synthesis', { model });
 
-  const submitResponse = await fetch(
+  const submitResponse = await relayAwareFetch(
     `${baseUrl}/alibailian/api/v1/services/aigc/video-generation/video-synthesis`,
     {
       method: 'POST',
@@ -944,7 +952,7 @@ async function callWanVideoApi(
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
 
-    const statusResponse = await fetch(
+    const statusResponse = await relayAwareFetch(
       `${baseUrl}/alibailian/api/v1/tasks/${taskId}`,
       {
         method: 'GET',
@@ -1046,7 +1054,7 @@ async function callKlingVideoApi(
   const submitUrl = `${baseUrl}/kling/v1/videos/${endpointPath}`;
   console.log('[VideoGen] Kling format →', endpointPath, { model, submitUrl });
 
-  const submitResponse = await fetch(submitUrl, {
+  const submitResponse = await relayAwareFetch(submitUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -1078,7 +1086,7 @@ async function callKlingVideoApi(
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
     await sleepOrAbort(pollInterval, signal);
 
-    const statusResponse = await fetch(pollUrl, {
+    const statusResponse = await relayAwareFetch(pollUrl, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -1149,7 +1157,7 @@ async function callOpenAIOfficialVideoApi(
   const submitUrl = `${baseUrl}/v1/videos`;
   console.log('[VideoGen] OpenAI Official format → POST /v1/videos', { model, size: toSoraSize(aspectRatio, videoResolution) });
 
-  const submitResponse = await fetch(submitUrl, {
+  const submitResponse = await relayAwareFetch(submitUrl, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${apiKey}` },
     body: form,
@@ -1178,7 +1186,7 @@ async function callOpenAIOfficialVideoApi(
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
     await sleepOrAbort(pollInterval, signal);
 
-    const statusResponse = await fetch(pollUrl, {
+    const statusResponse = await relayAwareFetch(pollUrl, {
       method: 'GET',
       headers: { 'Authorization': `Bearer ${apiKey}` },
       signal,
@@ -1237,7 +1245,7 @@ async function callReplicateVideoApi(
   const submitUrl = `${rootBase}/replicate/v1/predictions`;
   console.log('[VideoGen] Replicate format → POST /replicate/v1/predictions', { model });
 
-  const submitResponse = await fetch(submitUrl, {
+  const submitResponse = await relayAwareFetch(submitUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -1270,7 +1278,7 @@ async function callReplicateVideoApi(
     onProgress?.(Math.min(20 + Math.floor((attempt / maxAttempts) * 80), 99));
     await sleepOrAbort(pollInterval, signal);
 
-    const statusResponse = await fetch(pollUrl, {
+    const statusResponse = await relayAwareFetch(pollUrl, {
       method: 'GET',
       headers: { 'Authorization': `Bearer ${apiKey}` },
       signal,
@@ -1550,7 +1558,7 @@ export async function callJuxinVideoGenerationApi(
   const submitData = await retryOperation(async () => {
     // 每次重试动态取当前 key，利用 keyManager rotate 后的新 key
     const currentApiKey = keyManager?.getCurrentKey?.() || apiKey;
-    const submitResponse = await fetch(`${apiBaseUrl}/v1/video/create`, {
+    const submitResponse = await relayAwareFetch(`${apiBaseUrl}/v1/video/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1616,7 +1624,7 @@ export async function callJuxinVideoGenerationApi(
     const queryUrl = new URL(`${apiBaseUrl}/v1/video/query`);
     queryUrl.searchParams.set('id', taskId);
 
-    const statusResponse = await fetch(queryUrl.toString(), {
+    const statusResponse = await relayAwareFetch(queryUrl.toString(), {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

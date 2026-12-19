@@ -98,7 +98,7 @@ export function QuadGridResultDialog({
         <DialogHeader className="pb-2">
           <DialogTitle className="text-sm text-white flex items-center gap-2">
             <Grid2X2 className="h-4 w-4 text-cyan-400" />
-            四宫格结果 - {frameType === "start" ? "首帧" : "尾帧"}
+            四宫格结果 - {frameType === "start" ? "First frame" : "Last frame"}
           </DialogTitle>
           <DialogDescription className="text-xs text-zinc-400">
             点击选择图片，可应用到当前分镜或复制到其他分镜
@@ -114,7 +114,7 @@ export function QuadGridResultDialog({
               <div className="aspect-video rounded overflow-hidden border border-zinc-700">
                 <img
                   src={result.originalImage}
-                  alt="原图"
+                  alt="Original image"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -158,7 +158,7 @@ export function QuadGridResultDialog({
                           handleDownload(img, index);
                         }}
                         className="p-1 rounded bg-black/60 text-white hover:bg-blue-600"
-                        title="下载"
+                        title="Download"
                       >
                         <Download className="h-3 w-3" />
                       </button>
@@ -192,8 +192,8 @@ export function QuadGridResultDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="start" className="text-xs">首帧</SelectItem>
-                  <SelectItem value="end" className="text-xs">尾帧</SelectItem>
+                  <SelectItem value="start" className="text-xs">First frame</SelectItem>
+                  <SelectItem value="end" className="text-xs">Last frame</SelectItem>
                 </SelectContent>
               </Select>
               <Button
@@ -204,7 +204,7 @@ export function QuadGridResultDialog({
                 className="h-7 text-xs border-zinc-700"
               >
                 <Copy className="h-3 w-3 mr-1" />
-                复制
+                Duplicate
               </Button>
             </div>
           )}
@@ -218,7 +218,7 @@ export function QuadGridResultDialog({
             className="h-8 text-xs border-zinc-700"
           >
             <X className="h-3 w-3 mr-1" />
-            关闭
+            Close
           </Button>
           <Button
             size="sm"
@@ -226,7 +226,7 @@ export function QuadGridResultDialog({
             className="h-8 text-xs bg-cyan-500 hover:bg-cyan-600 text-black"
           >
             <Check className="h-3 w-3 mr-1" />
-            应用到{frameType === "start" ? "首帧" : "尾帧"}
+            应用到{frameType === "start" ? "First frame" : "Last frame"}
           </Button>
         </DialogFooter>
       </DialogContent>

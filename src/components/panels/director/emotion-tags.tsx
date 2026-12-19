@@ -136,7 +136,7 @@ export function EmotionTags({ value, onChange, disabled }: EmotionTagsProps) {
         </PopoverTrigger>
         <PopoverContent className="w-72 p-3" align="start">
           <div className="space-y-3">
-            <p className="text-sm font-medium">选择情绪标签</p>
+            <p className="text-sm font-medium">Choose emotion tags</p>
             <p className="text-xs text-muted-foreground">
               按顺序添加标签，视频将按此顺序呈现情绪变化
             </p>

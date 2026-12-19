@@ -80,14 +80,14 @@ export function CharacterSelector({
         >
           <Users className="h-3 w-3" />
           {validSelectedCount > 0 ? (
-            <span>已选 {validSelectedCount} 个</span>
+            <span>已选 {validSelectedCount} </span>
           ) : (
-            <span>角色库</span>
+            <span>Character library</span>
           )}
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-64 p-2" align="start">
-        <p className="text-sm font-medium mb-2">选择角色</p>
+        <p className="text-sm font-medium mb-2">Select character</p>
         {visibleCharacters.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-4">
             角色库为空，请先创建角色
@@ -136,13 +136,13 @@ export function CharacterSelector({
                         )}
                       >
                         {thumbnail ? (
-                          <img src={thumbnail} alt="基础定妆照" className="w-8 h-8 rounded object-cover shrink-0 border border-muted-foreground/10" />
+                          <img src={thumbnail} alt="Base character portrait" className="w-8 h-8 rounded object-cover shrink-0 border border-muted-foreground/10" />
                         ) : (
                           <div className="w-8 h-8 rounded bg-muted flex items-center justify-center shrink-0">
                             <User className="h-3 w-3" />
                           </div>
                         )}
-                        <span className="flex-1 text-[11px] truncate">基础定妆照</span>
+                        <span className="flex-1 text-[11px] truncate">Base character portrait</span>
                         {!selectedVarId && <Check className="h-3 w-3 text-primary shrink-0" />}
                       </button>
                       {/* 变体列表 */}

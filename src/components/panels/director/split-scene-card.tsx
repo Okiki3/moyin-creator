@@ -292,7 +292,7 @@ export function SplitSceneCard({
       if (imageUrl.startsWith('local-image://')) {
         // Electron 自定义协议：通过 IPC 读取为 base64 再转 blob
         const base64 = await readImageAsBase64(imageUrl);
-        if (!base64) throw new Error('无法读取本地图片');
+        if (!base64) throw new Error("Unable to read local image");
         const res = await fetch(base64);
         blob = await res.blob();
       } else {
@@ -312,7 +312,7 @@ export function SplitSceneCard({
       toast.success(`${filename} 下载完成`);
     } catch (err) {
       console.error('Download failed:', err);
-      toast.error('下载失败');
+      toast.error("Download failed");
     }
   };
 
@@ -378,7 +378,7 @@ export function SplitSceneCard({
       {/* 分镜编号和控制栏 */}
       <div className="flex items-center justify-between px-3 py-1.5 bg-muted/30 border-b">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-bold text-muted-foreground">分镜 #{scene.id + 1}</span>
+          <span className="text-sm font-bold text-muted-foreground">Shot #{scene.id + 1}</span>
           {(scene.sceneName || scene.sceneLocation) && (
             <TooltipProvider>
               <Tooltip>
@@ -390,8 +390,8 @@ export function SplitSceneCard({
                 </TooltipTrigger>
                 <TooltipContent>
                   <div className="text-xs">
-                    {scene.sceneName && <p>场景: {scene.sceneName}</p>}
-                    {scene.sceneLocation && <p>地点: {scene.sceneLocation}</p>}
+                    {scene.sceneName && <p>Scene: {scene.sceneName}</p>}
+                    {scene.sceneLocation && <p>Location: {scene.sceneLocation}</p>}
                   </div>
                 </TooltipContent>
               </Tooltip>
@@ -415,16 +415,16 @@ export function SplitSceneCard({
               <AlertDialogHeader>
                 <AlertDialogTitle>删除分镜 #{scene.id + 1}？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  此操作将删除该分镜的所有内容，无法撤销。
+                  This deletes all content in the shot and cannot be undone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>取消</AlertDialogCancel>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={() => onDelete(scene.id)}
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
-                  删除
+                  Delete
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -447,7 +447,7 @@ export function SplitSceneCard({
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                首帧
+                First frame
               </button>
               {hasImage && (
                 <div className="flex items-center gap-1">
@@ -457,7 +457,7 @@ export function SplitSceneCard({
                     className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 hover:bg-amber-500/30 disabled:opacity-50 flex items-center gap-0.5"
                   >
                     <RotateCw className="h-2.5 w-2.5" />
-                    视角
+                    Viewpoint
                   </button>
                   <button
                     onClick={(e) => { e.stopPropagation(); onQuadGrid?.(scene.id, "start"); }}
@@ -465,7 +465,7 @@ export function SplitSceneCard({
                     className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-600 hover:bg-cyan-500/30 disabled:opacity-50 flex items-center gap-0.5"
                   >
                     <Grid2X2 className="h-2.5 w-2.5" />
-                    四宫格
+                    Four-panel grid
                   </button>
                 </div>
               )}
@@ -501,7 +501,7 @@ export function SplitSceneCard({
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); onAngleSwitch?.(scene.id, "start"); }}
                       disabled={isAngleSwitching}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-amber-600 disabled:opacity-50"
-                      title="切换视角"
+                      title="Change viewpoint"
                     >
                       <RotateCw className="h-3 w-3" />
                     </button>
@@ -510,7 +510,7 @@ export function SplitSceneCard({
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); onQuadGrid?.(scene.id, "start"); }}
                       disabled={isQuadGridGenerating}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-cyan-600 disabled:opacity-50"
-                      title="四宫格生成"
+                      title="Generate four-panel grid"
                     >
                       <Grid2X2 className="h-3 w-3" />
                     </button>
@@ -518,7 +518,7 @@ export function SplitSceneCard({
                       type="button"
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleDownloadImage(resolvedImageUrl || scene.imageDataUrl, `分镜${scene.id + 1}_首帧.png`); }}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-blue-600"
-                      title="下载首帧"
+                      title="Download first frame"
                     >
                       <Download className="h-3 w-3" />
                     </button>
@@ -526,7 +526,7 @@ export function SplitSceneCard({
                       type="button"
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleRemoveImage(); }}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-red-600"
-                      title="删除首帧"
+                      title="Delete first frame"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -538,19 +538,19 @@ export function SplitSceneCard({
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-1">
                   <Upload className="h-4 w-4 text-muted-foreground/50" />
-                  <span className="text-[10px] text-muted-foreground/50">上传</span>
+                  <span className="text-[10px] text-muted-foreground/50">Upload</span>
                 </div>
               )}
               {isImageGenerating && (
                 <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-1">
                   <Loader2 className="h-4 w-4 text-white animate-spin" />
-                  <span className="text-[10px] text-white">生成中 {scene.imageProgress}%</span>
+                  <span className="text-[10px] text-white">Generating {scene.imageProgress}%</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); onStopImageGeneration?.(scene.id); }}
                     className="mt-1 px-2 py-0.5 rounded bg-red-600/80 hover:bg-red-600 text-white text-[9px] flex items-center gap-0.5 transition-colors"
-                    title="停止生成"
+                    title="Stop generation"
                   >
-                    <Square className="h-2.5 w-2.5" />停止
+                    <Square className="h-2.5 w-2.5" />Stop
                   </button>
                 </div>
               )}
@@ -571,7 +571,7 @@ export function SplitSceneCard({
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  尾帧
+                  Last frame
                 </button>
                 <button
                   onClick={() => onUpdateNeedsEndFrame(scene.id, !scene.needsEndFrame)}
@@ -583,7 +583,7 @@ export function SplitSceneCard({
                       : "bg-muted text-muted-foreground/60 hover:bg-muted/80"
                   )}
                 >
-                  {scene.needsEndFrame ? '需要' : '可选'}
+                  {scene.needsEndFrame ? "Required" : "Optional"}
                 </button>
               </div>
               <div className="flex items-center gap-1">
@@ -595,7 +595,7 @@ export function SplitSceneCard({
                       className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 hover:bg-amber-500/30 disabled:opacity-50 flex items-center gap-0.5"
                     >
                       <RotateCw className="h-2.5 w-2.5" />
-                      视角
+                      Viewpoint
                     </button>
                     <button
                       onClick={(e) => { e.stopPropagation(); onQuadGrid?.(scene.id, "end"); }}
@@ -603,7 +603,7 @@ export function SplitSceneCard({
                       className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-600 hover:bg-cyan-500/30 disabled:opacity-50 flex items-center gap-0.5"
                     >
                       <Grid2X2 className="h-2.5 w-2.5" />
-                      四宫格
+                      Four-panel grid
                     </button>
                   </>
                 )}
@@ -622,7 +622,7 @@ export function SplitSceneCard({
                     {scene.endFrameStatus === 'generating' ? (
                       <span className="flex items-center gap-0.5"><Loader2 className="h-2.5 w-2.5 animate-spin" />{scene.endFrameProgress}%</span>
                     ) : (
-                      <span className="flex items-center gap-0.5"><Sparkles className="h-2.5 w-2.5" />AI生成</span>
+                      <span className="flex items-center gap-0.5"><Sparkles className="h-2.5 w-2.5" />AI generate</span>
                     )}
                   </button>
                 )}
@@ -661,7 +661,7 @@ export function SplitSceneCard({
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); onAngleSwitch?.(scene.id, "end"); }}
                       disabled={isAngleSwitching}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-amber-600 disabled:opacity-50"
-                      title="切换视角"
+                      title="Change viewpoint"
                     >
                       <RotateCw className="h-3 w-3" />
                     </button>
@@ -670,7 +670,7 @@ export function SplitSceneCard({
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); onQuadGrid?.(scene.id, "end"); }}
                       disabled={isQuadGridGenerating}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-cyan-600 disabled:opacity-50"
-                      title="四宫格生成"
+                      title="Generate four-panel grid"
                     >
                       <Grid2X2 className="h-3 w-3" />
                     </button>
@@ -678,7 +678,7 @@ export function SplitSceneCard({
                       type="button"
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleDownloadImage(resolvedEndFrameUrl || scene.endFrameImageUrl!, `分镜${scene.id + 1}_尾帧.png`); }}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-blue-600"
-                      title="下载尾帧"
+                      title="Download last frame"
                     >
                       <Download className="h-3 w-3" />
                     </button>
@@ -686,7 +686,7 @@ export function SplitSceneCard({
                       type="button"
                       onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleRemoveEndFrame(); }}
                       className="p-0.5 rounded bg-black/50 text-white hover:bg-red-600"
-                      title="删除尾帧"
+                      title="Delete last frame"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -698,24 +698,24 @@ export function SplitSceneCard({
               ) : scene.endFrameStatus === 'generating' ? (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-1 bg-orange-500/10">
                   <Loader2 className="h-4 w-4 text-orange-500 animate-spin" />
-                  <span className="text-[10px] text-orange-500">生成中 {scene.endFrameProgress}%</span>
+                  <span className="text-[10px] text-orange-500">Generating {scene.endFrameProgress}%</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); onStopEndFrameGeneration?.(scene.id); }}
                     className="mt-0.5 px-2 py-0.5 rounded bg-red-600/80 hover:bg-red-600 text-white text-[9px] flex items-center gap-0.5 transition-colors"
-                    title="停止生成"
+                    title="Stop generation"
                   >
-                    <Square className="h-2.5 w-2.5" />停止
+                    <Square className="h-2.5 w-2.5" />Stop
                   </button>
                 </div>
               ) : scene.needsEndFrame ? (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-1 bg-orange-500/5">
                   <span className="text-orange-500 text-lg">◉</span>
-                  <span className="text-[10px] text-orange-500/70">需要尾帧</span>
+                  <span className="text-[10px] text-orange-500/70">Last frame required</span>
                 </div>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-1 bg-blue-500/5">
                   <Upload className="h-4 w-4 text-blue-400/60" />
-                  <span className="text-[10px] text-blue-400/60">上传/生成</span>
+                  <span className="text-[10px] text-blue-400/60">Upload / generate</span>
                 </div>
               )}
             </div>
@@ -802,9 +802,9 @@ export function SplitSceneCard({
                 disabled={isGeneratingAny || isImageGenerating}
               >
                 {isImageGenerating ? (
-                  <><Loader2 className="h-3 w-3 mr-1 animate-spin" />生成中 {scene.imageProgress}%</>
+                  <><Loader2 className="h-3 w-3 mr-1 animate-spin" />Generating {scene.imageProgress}%</>
                 ) : (
-                  <><ImageIcon className="h-3 w-3 mr-1" />生成图片</>
+                  <><ImageIcon className="h-3 w-3 mr-1" />Generate image</>
                 )}
               </Button>
               {isImageGenerating && (
@@ -813,7 +813,7 @@ export function SplitSceneCard({
                   variant="destructive"
                   className="h-7 text-xs px-2"
                   onClick={() => onStopImageGeneration?.(scene.id)}
-                  title="停止生成"
+                  title="Stop generation"
                 >
                   <Square className="h-3 w-3" />
                 </Button>
@@ -829,11 +829,11 @@ export function SplitSceneCard({
                 disabled={isGeneratingAny || isVideoGenerating}
               >
                 {isVideoGenerating ? (
-                  <><Loader2 className="h-3 w-3 mr-1 animate-spin" />生成中 {scene.videoProgress}%</>
+                  <><Loader2 className="h-3 w-3 mr-1 animate-spin" />Generating {scene.videoProgress}%</>
                 ) : isVideoReady ? (
-                  <><RefreshCw className="h-3 w-3 mr-1" />重新生成</>
+                  <><RefreshCw className="h-3 w-3 mr-1" />Regenerate</>
                 ) : (
-                  <><Play className="h-3 w-3 mr-1" />生成视频</>
+                  <><Play className="h-3 w-3 mr-1" />Generate video</>
                 )}
               </Button>
               {isVideoGenerating && (
@@ -842,7 +842,7 @@ export function SplitSceneCard({
                   variant="destructive"
                   className="h-7 text-xs px-2"
                   onClick={() => onStopVideoGeneration?.(scene.id)}
-                  title="停止生成"
+                  title="Stop generation"
                 >
                   <Square className="h-3 w-3" />
                 </Button>
@@ -863,7 +863,7 @@ export function SplitSceneCard({
                   <Play className="h-4 w-4 text-white" />
                 </div>
                 {canDragVideo && (
-                  <span className="absolute bottom-0.5 right-0.5 text-[8px] bg-green-600 text-white px-1 rounded">拖到时间线</span>
+                  <span className="absolute bottom-0.5 right-0.5 text-[8px] bg-green-600 text-white px-1 rounded">Drag to timeline</span>
                 )}
               </div>
               {/* 提取尾帧按钮 */}
@@ -886,7 +886,7 @@ export function SplitSceneCard({
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="top">
-                    <p className="text-xs">提取最后一帧到下一分镜首帧</p>
+                    <p className="text-xs">Use last frame as the next shot's first frame</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -902,7 +902,7 @@ export function SplitSceneCard({
             )}>
               <AlertCircle className="h-3 w-3" />
               {isVideoModerationSkipped 
-                ? '内容审核跳过'
+                ? "Skipped by content moderation"
                 : (scene.videoError || '生成失败')}
             </span>
           )}
@@ -916,7 +916,7 @@ export function SplitSceneCard({
             className="w-full flex items-center gap-2 px-2.5 py-2 rounded-md bg-muted/50 border hover:bg-muted/70 transition-colors"
           >
             <ChevronRight className={cn("h-3.5 w-3.5 text-muted-foreground shrink-0 transition-transform duration-200", showPromptDetails && "rotate-90")} />
-            <span className="text-xs font-medium">提示词</span>
+            <span className="text-xs font-medium">Prompt</span>
             {/* 填充状态徽章 */}
             <div className="flex items-center gap-1.5 ml-auto">
               <span className={cn(
@@ -925,7 +925,7 @@ export function SplitSceneCard({
                   ? "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/20"
                   : "bg-muted text-muted-foreground/40 border-transparent"
               )}>
-                <Edit3 className="h-2.5 w-2.5" /> 剧本
+                <Edit3 className="h-2.5 w-2.5" /> Script
               </span>
               <span className={cn(
                 "text-[9px] px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5 border",
@@ -933,7 +933,7 @@ export function SplitSceneCard({
                   ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/20"
                   : "bg-muted text-muted-foreground/40 border-transparent"
               )}>
-                <ImageIcon className="h-2.5 w-2.5" /> 首帧
+                <ImageIcon className="h-2.5 w-2.5" /> First frame
               </span>
               <span className={cn(
                 "text-[9px] px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5 border",
@@ -943,7 +943,7 @@ export function SplitSceneCard({
                     ? "bg-orange-500/5 text-orange-400/60 border-dashed border-orange-400/30"
                     : "bg-muted text-muted-foreground/40 border-transparent"
               )}>
-                ◉ 尾帧
+                ◉ Last frame
               </span>
               <span className={cn(
                 "text-[9px] px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5 border",
@@ -951,7 +951,7 @@ export function SplitSceneCard({
                   ? "bg-green-500/15 text-green-600 dark:text-green-400 border-green-500/20"
                   : "bg-muted text-muted-foreground/40 border-transparent"
               )}>
-                <Play className="h-2.5 w-2.5" /> 视频
+                <Play className="h-2.5 w-2.5" /> Video
               </span>
             </div>
           </button>
@@ -993,10 +993,10 @@ export function SplitSceneCard({
                     />
                     <div className="flex gap-1 justify-end mt-1">
                       <Button variant="outline" size="sm" onClick={handleCancelEdit} className="h-5 px-2 text-[10px]">
-                        <X className="h-2.5 w-2.5 mr-0.5" />取消
+                        <X className="h-2.5 w-2.5 mr-0.5" />Cancel
                       </Button>
                       <Button size="sm" onClick={handleSavePrompt} className="h-5 px-2 text-[10px]">
-                        <Check className="h-2.5 w-2.5 mr-0.5" />保存
+                        <Check className="h-2.5 w-2.5 mr-0.5" />Save
                       </Button>
                     </div>
                   </>
@@ -1017,7 +1017,7 @@ export function SplitSceneCard({
               <div className="border-l-[3px] border-orange-500 pl-3 py-1 space-y-1">
                 <Label className="text-[10px] text-orange-600 dark:text-orange-400 flex items-center gap-1 font-medium">
                   <span>◉</span>
-                  尾帧提示词{scene.needsEndFrame ? '' : '（可选）'}
+                  尾帧提示词{scene.needsEndFrame ? '' : "(optional)"}
                 </Label>
                 {editingPrompt === 'endFrame' ? (
                   <>
@@ -1030,10 +1030,10 @@ export function SplitSceneCard({
                     />
                     <div className="flex gap-1 justify-end mt-1">
                       <Button variant="outline" size="sm" onClick={handleCancelEdit} className="h-5 px-2 text-[10px]">
-                        <X className="h-2.5 w-2.5 mr-0.5" />取消
+                        <X className="h-2.5 w-2.5 mr-0.5" />Cancel
                       </Button>
                       <Button size="sm" onClick={handleSavePrompt} className="h-5 px-2 text-[10px]">
-                        <Check className="h-2.5 w-2.5 mr-0.5" />保存
+                        <Check className="h-2.5 w-2.5 mr-0.5" />Save
                       </Button>
                     </div>
                   </>
@@ -1076,10 +1076,10 @@ export function SplitSceneCard({
                     />
                     <div className="flex gap-1 justify-end mt-1">
                       <Button variant="outline" size="sm" onClick={handleCancelEdit} className="h-5 px-2 text-[10px]">
-                        <X className="h-2.5 w-2.5 mr-0.5" />取消
+                        <X className="h-2.5 w-2.5 mr-0.5" />Cancel
                       </Button>
                       <Button size="sm" onClick={handleSavePrompt} className="h-5 px-2 text-[10px]">
-                        <Check className="h-2.5 w-2.5 mr-0.5" />保存
+                        <Check className="h-2.5 w-2.5 mr-0.5" />Save
                       </Button>
                     </div>
                   </>
@@ -1124,7 +1124,7 @@ export function SplitSceneCard({
               )}
               <p className="text-[10px] truncate flex items-center gap-1.5">
                 <span className="shrink-0 inline-flex items-center gap-0.5 text-green-600 dark:text-green-400 font-medium">
-                  <Play className="h-2.5 w-2.5" /> 视频:
+                  <Play className="h-2.5 w-2.5" /> Video:
                 </span>
                 <span className="text-muted-foreground">
                   {getPromptByLanguage(scene.videoPromptZh, scene.videoPrompt) || '未设置'}
@@ -1305,7 +1305,7 @@ export function SplitSceneCard({
                   : "bg-muted text-muted-foreground line-through"
               )}
             >
-              音效
+              Sound effects
             </button>
             <input
               type="text"
@@ -1328,7 +1328,7 @@ export function SplitSceneCard({
                   : "bg-muted text-muted-foreground line-through"
               )}
             >
-              对白
+              Dialogue
             </button>
             <input
               type="text"

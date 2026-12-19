@@ -7,11 +7,11 @@
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MemeCalculate/moyin-creator.git"
+    "url": "https://github.com/Okiki3/moyin-creator.git"
   },
-  "homepage": "https://github.com/MemeCalculate/moyin-creator",
+  "homepage": "https://github.com/Okiki3/moyin-creator",
   "bugs": {
-    "url": "https://github.com/MemeCalculate/moyin-creator/issues"
+    "url": "https://github.com/Okiki3/moyin-creator/issues"
   },
   "updateConfig": {
     "manifestUrl": "http://68.64.176.186/moyin/version.json",
@@ -33,7 +33,11 @@
     "build:mac:universal": "node ./scripts/build-desktop.mjs --mac --universal",
     "build:linux": "node ./scripts/build-desktop.mjs --linux",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "electron-vite preview"
+    "preview": "electron-vite preview",
+    "build:web": "vite build --config vite.web.config.ts",
+    "dev:web": "vite --config vite.web.config.ts --host 127.0.0.1",
+    "start:web": "node server/web.mjs",
+    "test:relay": "node --experimental-strip-types --test tests/relay.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-context-menu": "^2.2.16",

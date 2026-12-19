@@ -42,8 +42,8 @@ const NAV_MODULES: NavModule[] = [
     label: "风格库",
     icon: Palette,
     children: [
-      { id: "style-default", label: "默认风格", icon: Layers },
-      { id: "style-custom", label: "我的风格", icon: UserCircle },
+      { id: "style-default", label: "Default styles", icon: Layers },
+      { id: "style-custom", label: "My styles", icon: UserCircle },
     ],
   },
   {

@@ -182,11 +182,11 @@ export function StyleEditor({ styleId, onClose }: StyleEditorProps) {
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h2 className="text-sm font-semibold flex-1">
-          {isNew ? "新建风格" : "编辑风格"}
+          {isNew ? "New style" : "编辑风格"}
         </h2>
         <Button size="sm" onClick={handleSave} disabled={!form.name.trim()}>
           <Save className="w-3.5 h-3.5 mr-1.5" />
-          保存
+          Save
         </Button>
       </div>
 
@@ -263,7 +263,7 @@ export function StyleEditor({ styleId, onClose }: StyleEditorProps) {
 
           {/* 负面提示词 */}
           <div className="space-y-1.5">
-            <Label className="text-xs">负面提示词</Label>
+            <Label className="text-xs">Negative prompt</Label>
             <textarea
               value={form.negativePrompt}
               onChange={(e) => updateField("negativePrompt", e.target.value)}
@@ -274,7 +274,7 @@ export function StyleEditor({ styleId, onClose }: StyleEditorProps) {
 
           {/* 描述 */}
           <div className="space-y-1.5">
-            <Label className="text-xs">描述</Label>
+            <Label className="text-xs">Description</Label>
             <textarea
               value={form.description}
               onChange={(e) => updateField("description", e.target.value)}
@@ -285,7 +285,7 @@ export function StyleEditor({ styleId, onClose }: StyleEditorProps) {
 
           {/* 参考图上传 */}
           <div className="space-y-1.5">
-            <Label className="text-xs">参考图</Label>
+            <Label className="text-xs">Reference image</Label>
             <div className="space-y-2">
               {/* 已上传图片 */}
               {form.referenceImages.length > 0 && (

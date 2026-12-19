@@ -78,14 +78,14 @@ export function APISettings({ collapsed = true, onToggleCollapse }: APISettingsP
   }> = [
     {
       id: "memefast",
-      name: "魔因API",
+      name: "Moyin API",
       description: "全功能 AI 中转，支持对话/图片/视频/图片理解",
       services: ["对话", "图片", "视频", "图片理解"],
     },
     {
       id: "runninghub",
       name: "RunningHub",
-      description: "Qwen 视角切换 / 多角度生成",
+      description: "Qwen viewpoint and multi-angle generation",
       services: ["视角切换", "图生图"],
     },
   ];
@@ -100,7 +100,7 @@ export function APISettings({ collapsed = true, onToggleCollapse }: APISettingsP
       >
         <span className="flex items-center gap-2">
           <Settings className="h-4 w-4" />
-          API 设置
+          API settings
         </span>
         <ChevronDown className="h-4 w-4" />
       </Button>
@@ -113,7 +113,7 @@ export function APISettings({ collapsed = true, onToggleCollapse }: APISettingsP
       <div className="flex items-center justify-between">
         <h3 className="font-medium text-sm flex items-center gap-2">
           <Settings className="h-4 w-4" />
-          API 设置
+          API settings
         </h3>
         <Button
           variant="ghost"
@@ -134,7 +134,7 @@ export function APISettings({ collapsed = true, onToggleCollapse }: APISettingsP
               {isConfigured(provider.id) && (
                 <span className="text-xs text-green-500 flex items-center gap-1">
                   <Check className="h-3 w-3" />
-                  已配置
+                  Configured
                 </span>
               )}
             </div>

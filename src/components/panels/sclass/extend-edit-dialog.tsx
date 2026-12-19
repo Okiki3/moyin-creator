@@ -226,7 +226,7 @@ export function ExtendEditDialog({
           <div className="space-y-1.5">
             <Label className="text-xs">
               补充描述
-              <span className="text-muted-foreground ml-1">（可选）</span>
+              <span className="text-muted-foreground ml-1">(optional)</span>
             </Label>
             <textarea
               className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
@@ -248,7 +248,7 @@ export function ExtendEditDialog({
             onClick={() => onOpenChange(false)}
             disabled={isGenerating}
           >
-            取消
+            Cancel
           </Button>
           <Button
             size="sm"
@@ -268,7 +268,7 @@ export function ExtendEditDialog({
             ) : (
               <>
                 <Icon className="h-3 w-3 mr-1" />
-                确认{isExtend ? "延长" : "编辑"}
+                Confirm{isExtend ? "Extend" : "Edit"}
               </>
             )}
           </Button>

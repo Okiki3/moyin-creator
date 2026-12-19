@@ -121,11 +121,11 @@ export function AddImageHostDialog({
 
   const handleSubmit = () => {
     if (!name.trim()) {
-      toast.error("请输入名称");
+      toast.error("Enter a name");
       return;
     }
     if (!baseUrl.trim() && !uploadPath.trim()) {
-      toast.error("请配置 Base URL 或 Upload Path");
+      toast.error("Configure the base URL or upload path");
       return;
     }
     if (!apiKey.trim() && !apiKeyOptional) {
@@ -166,10 +166,10 @@ export function AddImageHostDialog({
 
         <div className="flex flex-col gap-4 py-4 overflow-y-auto pr-1">
           <div className="space-y-2">
-            <Label>平台</Label>
+            <Label>Platform</Label>
             <Select value={platform} onValueChange={(v) => setPlatform(v as ImageHostPlatform)}>
               <SelectTrigger>
-                <SelectValue placeholder="选择平台" />
+                <SelectValue placeholder="Choose platform" />
               </SelectTrigger>
               <SelectContent>
                 {IMAGE_HOST_PRESETS.map((preset) => (
@@ -182,8 +182,8 @@ export function AddImageHostDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>名称</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="图床名称" />
+            <Label>Name</Label>
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Image host name" />
           </div>
 
           <div className="space-y-2">
@@ -218,7 +218,7 @@ export function AddImageHostDialog({
             )}
             {platform === "scdn" && (
               <p className="text-xs text-muted-foreground">
-                SCDN 图床支持直接上传，当前更适合作为默认图床使用。
+                SCDN supports direct uploads and works as a default image host.
               </p>
             )}
             {platform === "catbox" && (
@@ -229,15 +229,15 @@ export function AddImageHostDialog({
           </div>
 
           <div className="flex items-center justify-between">
-            <Label>启用</Label>
+            <Label>Enable</Label>
             <Switch checked={enabled} onCheckedChange={setEnabled} />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm text-muted-foreground">高级配置（可选）</Label>
+            <Label className="text-sm text-muted-foreground">Advanced configuration (optional)</Label>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs">API Key Query 参数</Label>
+                <Label className="text-xs">API key query parameter</Label>
                 <Input value={apiKeyParam} onChange={(e) => setApiKeyParam(e.target.value)} placeholder="key" />
               </div>
               <div className="space-y-1">
@@ -245,23 +245,23 @@ export function AddImageHostDialog({
                 <Input value={apiKeyHeader} onChange={(e) => setApiKeyHeader(e.target.value)} placeholder="Authorization" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">过期参数</Label>
+                <Label className="text-xs">Expiration parameter</Label>
                 <Input value={expirationParam} onChange={(e) => setExpirationParam(e.target.value)} placeholder="expiration" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">图片字段名</Label>
+                <Label className="text-xs">Image field name</Label>
                 <Input value={imageField} onChange={(e) => setImageField(e.target.value)} placeholder="image" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">名称字段名</Label>
+                <Label className="text-xs">Name field</Label>
                 <Input value={nameField} onChange={(e) => setNameField(e.target.value)} placeholder="name" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">返回 URL 字段</Label>
+                <Label className="text-xs">Response URL field</Label>
                 <Input value={responseUrlField} onChange={(e) => setResponseUrlField(e.target.value)} placeholder="data.url" />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">删除 URL 字段</Label>
+                <Label className="text-xs">Delete URL field</Label>
                 <Input value={responseDeleteUrlField} onChange={(e) => setResponseDeleteUrlField(e.target.value)} placeholder="data.delete_url" />
               </div>
             </div>
@@ -269,8 +269,8 @@ export function AddImageHostDialog({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>取消</Button>
-          <Button onClick={handleSubmit}>添加</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button onClick={handleSubmit}>Add</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

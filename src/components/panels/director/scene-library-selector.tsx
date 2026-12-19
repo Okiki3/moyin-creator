@@ -204,7 +204,7 @@ export function SceneLibrarySelector({
             <div className="flex gap-3 flex-1">
               {/* 场景选择 - 第一列 */}
               <div className="w-[160px] shrink-0">
-                <Label className="text-xs text-muted-foreground mb-2 block">场景</Label>
+                <Label className="text-xs text-muted-foreground mb-2 block">Scene</Label>
                 <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1">
                   {parentScenes.map((s) => {
                     const isSelected = selectedSceneLibraryId === s.id;
@@ -242,7 +242,7 @@ export function SceneLibrarySelector({
               {/* 视角选择 - 第二列（如果有） */}
               {selectedSceneLibraryId && viewpointScenes.length > 0 && (
                 <div className="w-[140px] shrink-0 border-l pl-3">
-                  <Label className="text-xs text-muted-foreground mb-2 block">视角</Label>
+                  <Label className="text-xs text-muted-foreground mb-2 block">Viewpoint</Label>
                   <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1">
                     <button
                       onClick={() => handleSelectViewpoint('')}
@@ -254,7 +254,7 @@ export function SceneLibrarySelector({
                       <div className="w-8 h-8 rounded bg-muted flex items-center justify-center shrink-0">
                         <MapPin className="h-3 w-3" />
                       </div>
-                      <span className="text-xs">不指定</span>
+                      <span className="text-xs">Unspecified</span>
                       {!selectedViewpointId && <Check className="h-3 w-3 text-primary" />}
                     </button>
                     {viewpointScenes.map((v) => {
@@ -294,7 +294,7 @@ export function SceneLibrarySelector({
               {/* 四视图子场景选择 - 第三列（如果有） */}
               {selectedViewpointId && subViewScenes.length > 0 && (
                 <div className="w-[120px] shrink-0 border-l pl-3">
-                  <Label className="text-xs text-muted-foreground mb-2 block">四视图</Label>
+                  <Label className="text-xs text-muted-foreground mb-2 block">Four views</Label>
                   <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1">
                     <button
                       onClick={() => handleSelectSubView('')}
@@ -306,7 +306,7 @@ export function SceneLibrarySelector({
                       <div className="w-8 h-8 rounded bg-muted flex items-center justify-center shrink-0">
                         <Layers className="h-3 w-3" />
                       </div>
-                      <span className="text-xs">不指定</span>
+                      <span className="text-xs">Unspecified</span>
                       {!selectedSubViewId && <Check className="h-3 w-3 text-primary" />}
                     </button>
                     {subViewScenes.map((sv) => {
@@ -343,7 +343,7 @@ export function SceneLibrarySelector({
               <Label className="text-xs text-muted-foreground mb-2 block">参考图预览</Label>
               {previewRefImage ? (
                 <div className="w-full rounded-lg bg-muted flex items-center justify-center min-h-[120px] max-h-[240px] overflow-hidden">
-                  <ResolvedImg src={previewRefImage} alt="参考图" className="max-w-full max-h-[240px] rounded-lg object-contain" />
+                  <ResolvedImg src={previewRefImage} alt="Reference image" className="max-w-full max-h-[240px] rounded-lg object-contain" />
                 </div>
               ) : (
                 <div className="w-full aspect-video rounded-lg bg-muted flex items-center justify-center">

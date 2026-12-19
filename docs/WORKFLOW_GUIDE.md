@@ -1,145 +1,35 @@
-# 完整的安装前帮助可以看这里
-https://kvodb27hf3.feishu.cn/wiki/JjSmwf173iN3fqkjXakcGbvTnEf?from=from_copylink
+# Moyin Creator workflow
 
-# 🎬 魔因漫创 — 基本工作流教程
+This guide covers the English web edition and the existing desktop editor.
 
-> 从剧本到成片的完整创作流程指南
+## 1. Set up the provider
 
-魔因漫创内置了多种工作流，各板块可以自由组合、独立使用，满足不同创作场景的需求。**本教程介绍的是最常用的基础工作流，推荐新用户从这里开始。**
+Open Settings, add a provider, configure its API key, and sync its model list. Bind separate models to script analysis, image generation, video generation and image understanding. Use low concurrency to manage cost. Configure an image host only if the chosen model requires publicly accessible image references. For browser use, Relay.fast has a restricted same-origin API proxy; other providers must allow browser requests.
 
----
+## 2. Prepare a screenplay
 
-## 📋 流程总览
+Open Script and paste or import the screenplay, or use AI-assisted writing. Choose English as the prompt language. Review the parsed scenes, characters, dialogue and shots. The legacy import parser recognises specific screenplay markers; see [screenplay format](SCRIPT_FORMAT_EXAMPLE.md).
 
-```
-⚙️ 准备工作 → 📝 剧本 → 🔧 AI校准 → 🌄 场景/🎭 角色（可选） → 🎬 导演 / ⭐ S级 → 🎥 生成视频
-```
+Run scene, shot and character calibration as needed. Review model-generated descriptions before using them for generation.
 
----
+## 3. Prepare assets
 
-## 准备工作：环境配置
+Use Cast and Scenes to create reference images and variants. Keep the appearance, wardrobe, locations and voice direction consistent. Save approved references to the local library. Assets and Media provide additional libraries.
 
-在开始创作前，需要先完成以下配置：
+## 4. Choose a generation workflow
 
-### 1. 添加 API 服务商
+### Production (Relay.fast)
 
-进入 **设置 → API 配置 → 添加服务商**，配置你的 AI 服务商账号。
+Open Production and verify your Relay.fast key. Enter the exact dialogue and scene direction. Attach existing completed clips and approve them in order; then generate the next uncompleted scene. Add character and voice references to the continuity library for manual review and descriptive prompt context.
 
-- 建议添加 **尽可能多的 API Key**，系统支持多 Key 轮询负载均衡
-- Key 越多，**并发线程数越高**，批量生成速度越快
-- 支持的服务商：memefast、RunningHub 等
+Gemini Omni 1.2 Flash is documented as text-to-video. The application requests a 15-second 720 × 1280 output. Reference files and custom voices are not sent because their support is unverified. Review the actual video metadata and dialogue before approving each clip. No unknown or failed submission is automatically retried. Recover a job ID from the provider ledger if needed.
 
-### 2. 服务映射
+Download approved clips and export the JSON production plan as backups. Browser storage is specific to the device and browser, not shared cloud storage. The plan does not include binary files or keys.
 
-进入 **设置 → 服务映射**，为各功能选择对应的 AI 模型：
+### Director and Pro (existing editor)
 
-- 为「文生图」「图生视频」「文生视频」等功能分别指定模型
-- 根据你的服务商和需求选择合适的模型
+Load screenplay shots into the Director workspace. Edit the start frame, end frame, visual prompt and video prompt. Choose a compatible model. Generate and inspect reference images, then generate shots or use compatible batch workflows. The Pro workspace includes grouping, multi-shot and model-specific reference controls. Support differs by provider; do not assume that one provider implements another provider's APIs.
 
-> 💡 **新手推荐**：测试时建议先用以下模型：
-> - **图片生成**：`gemini-3-pro-image-preview`
-> - **视频生成**：`doubao-seedance-1-5-pro-251215`
+## 5. Review and export
 
-### 3. 图床配置
-
-进入 **设置 → 图床配置**，配置图片托管服务：
-
-- 申请一个图床服务（用于上传参考图、首帧图等素材）
-- 同样建议配置 **多个 Key**，提升并发上传速度
-
-> ✅ 以上配置完成后，就可以开始创作了。
-
----
-
-## 第一步：剧本板块
-
-进入 **剧本板块**，有两种方式开始：
-
-- **A. 导入剧本** — 将已有的完整剧本粘贴或导入到编辑区
-- **B. AI 创作** — 使用 AI 辅助从零创作剧本
-
-> 📄 **剧本格式参考**：查看 [剧本导入格式示例](./SCRIPT_FORMAT_EXAMPLE.md)，了解标准的场景头、对白、舞台指示等写法。
-
-系统会自动对剧本进行结构化分析，拆解为场景、分镜、角色、对白等元素。
-
----
-
-## 第二步：AI 二次校准
-
-系统自动分析完成后，依次点击以下三个校准按钮进行 **二次深化**：
-
-1. **AI 场景校准** — 优化每个场景的环境描述、氛围、光影等细节
-2. **API 校准分镜** — 精确校准每个分镜的镜头语言、景别、构图
-3. **AI 角色校准** — 深化角色外观描述、表情、动作等一致性锚点
-
-> 校准后，系统会自动为每一步生成更精细、更专业的提示词，大幅提升后续生图/生视频的质量。
-
----
-
-## 第三步：生成素材（可选）
-
-校准完成后，可以选择性地预先生成素材：
-
-- **A. 生成场景** — 根据校准后的场景描述批量生成场景参考图
-- **B. 生成角色** — 根据校准后的角色描述生成角色参考图
-
-> 这一步是可选的。如果直接进入导演/S级板块，系统也会自动调用相关素材。
-
----
-
-## 第四步：进入导演板块 / S级板块
-
-切换到 **导演板块** 或 **⭐ S级板块**：
-
-1. 点击 **右边栏「加载剧本分镜」** — 将剧本中的所有分镜导入当前板块
-2. **左边栏** 会自动为每个分镜填写：
-   - 首帧提示词
-   - 尾帧提示词
-   - 视频提示词
-3. 所有参数均可根据个人喜好 **自由微调**（如镜头运动、时长、风格等）
-
----
-
-## 第五步：生成图片与视频
-
-在导演板块 / S级板块的 **分镜编辑** 中（左边栏）：
-
-### 生图方式（二选一）
-
-- **A. 单镜生成** — 逐个分镜单独生成图片
-- **B. 合并生成（推荐）** — 将多个分镜合并批量生成
-
-> 💡 **推荐使用「合并生成」**，生成后的图片会自动分配到对应的每一个分镜上。
-
-### 生成视频
-
-图片分配完成后，点击 **「生成视频」** 即可开始批量生成分镜视频。
-
----
-
-## 第六步：S级板块 — Seedance 2.0 进阶
-
-S级板块支持 **Seedance 2.0** 的多镜头合并叙事功能：
-
-1. 导入剧本后，可以自由选择 **视频分组长短**：
-   - 1 个镜头 → 15 秒短片
-   - 多个镜头合并 → 15 秒叙事片段
-   - 根据需要灵活调整分组
-2. 系统自动收集 @Image / @Video / @Audio 多模态引用
-3. 点击 **「生成视频」** 即可
-
-> S级板块会自动处理首帧图拼接、提示词三层融合（动作 + 镜头语言 + 对白唇形同步）、参数约束校验等。
-
----
-
-## 💡 小贴士
-
-- **先校准，再生成** — 二次校准能显著提升输出质量，不要跳过
-- **合并生成优先** — 合并生成比单镜生成效率更高，风格更统一
-- **参数可调** — 每个分镜的提示词、首帧、尾帧都支持手动微调
-- **S级板块适合** — 需要多镜头连贯叙事的场景（短剧、番剧预告等）
-- **导演板块适合** — 逐镜头精细控制的场景
-
----
-
-> 📧 有问题？联系 [memecalculate@gmail.com](mailto:memecalculate@gmail.com) 或查看 [README](../README.md)
+Check every shot for framing, dialogue, duration, visual continuity and audio. Replace rejected shots before assembling the film. Use the Media timeline or Export workspace to arrange and export clips. Some filesystem and encoding functionality is desktop-specific.

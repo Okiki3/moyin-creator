@@ -83,7 +83,7 @@ export function ShotListPanel({ onGenerateImage }: ShotListPanelProps) {
   // Batch generate
   const handleBatchGenerate = async () => {
     if (!onGenerateImage) {
-      toast.error("图片生成服务未配置");
+      toast.error("Image generation service not configured");
       return;
     }
 
@@ -136,7 +136,7 @@ export function ShotListPanel({ onGenerateImage }: ShotListPanelProps) {
     }
 
     setBatchProgress({ isVisible: false, current: 0, total: 0 });
-    toast.success("批量生成完成");
+    toast.success("Batch generation completed");
   };
 
   // Get scene name
@@ -149,7 +149,7 @@ export function ShotListPanel({ onGenerateImage }: ShotListPanelProps) {
     return (
       <div className="h-full flex flex-col">
         <div className="p-3 border-b border-border">
-          <h3 className="font-medium text-sm">镜头列表</h3>
+          <h3 className="font-medium text-sm">Shot list</h3>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground p-4">
           <AlertCircle className="w-10 h-10 mb-3 opacity-30" />
@@ -169,13 +169,13 @@ export function ShotListPanel({ onGenerateImage }: ShotListPanelProps) {
         current={batchProgress.current}
         total={batchProgress.total}
         message={batchProgress.message}
-        title="批量生成首帧"
+        title="Generate first frames in batch"
       />
 
       {/* Header */}
       <div className="p-3 border-b border-border space-y-2">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium text-sm">镜头列表</h3>
+          <h3 className="font-medium text-sm">Shot list</h3>
           <div className="flex items-center gap-1">
             <Button
               variant={viewMode === "grid" ? "secondary" : "ghost"}
@@ -216,7 +216,7 @@ export function ShotListPanel({ onGenerateImage }: ShotListPanelProps) {
             disabled={batchProgress.isVisible || !onGenerateImage}
           >
             <Sparkles className="w-3 h-3 mr-1" />
-            {allStartFramesGenerated ? "重新生成" : "批量生成"}
+            {allStartFramesGenerated ? "Regenerate" : "批量生成"}
           </Button>
         </div>
       </div>

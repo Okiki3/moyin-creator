@@ -741,7 +741,7 @@ export function DirectorContextPanel() {
             )}
           </div>
           <span className="text-xs text-muted-foreground">
-            进度: {overallProgress}
+            Progress: {overallProgress}
           </span>
         </div>
         <p className="text-xs text-muted-foreground mt-2">

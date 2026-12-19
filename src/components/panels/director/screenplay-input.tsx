@@ -555,13 +555,13 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
               <SelectItem value="16:9">
                 <span className="flex items-center gap-2">
                   <Monitor className="h-3 w-3" />
-                  16:9 横屏
+                  16:9 Landscape
                 </span>
               </SelectItem>
               <SelectItem value="9:16">
                 <span className="flex items-center gap-2">
                   <Smartphone className="h-3 w-3" />
-                  9:16 竖屏
+                  9:16 Portrait
                 </span>
               </SelectItem>
             </SelectContent>
@@ -570,7 +570,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
 
         {/* Resolution */}
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium">分辨率</Label>
+          <Label className="text-sm font-medium">Resolution</Label>
           <Select
             value={resolution}
             onValueChange={(v) => {
@@ -585,7 +585,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
             disabled={isSubmitting}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="选择分辨率" />
+              <SelectValue placeholder="Choose resolution" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="2K">
@@ -622,7 +622,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
             <SelectContent>
               {getMaxSceneOptions().map((n) => (
                 <SelectItem key={n} value={String(n)}>
-                  {n} 个场景
+                  {n}  scenes
                 </SelectItem>
               ))}
             </SelectContent>
@@ -631,7 +631,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
 
         {/* Style selection */}
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium">视觉风格</Label>
+          <Label className="text-sm font-medium">Visual style</Label>
           <StylePicker
             value={styleId === "random" ? "" : styleId}
             onChange={(id) => setStyleId(id as StyleId)}
@@ -660,7 +660,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
           </Label>
           {selectedCharacters.length > 0 && (
             <span className="text-xs text-muted-foreground">
-              {selectedCharacters.length} 个
+              {selectedCharacters.length} 
             </span>
           )}
         </div>
@@ -685,18 +685,18 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
               </PopoverTrigger>
               <PopoverContent className="w-64 p-0" align="start">
                 <div className="p-2 border-b">
-                  <p className="text-sm font-medium">选择角色</p>
+                  <p className="text-sm font-medium">Select character</p>
                 </div>
                 {visibleCharacters.length === 0 ? (
                   <div className="p-4 text-center">
                     <User className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-                    <p className="text-sm text-muted-foreground mb-2">角色库为空</p>
+                    <p className="text-sm text-muted-foreground mb-2">Character library is empty</p>
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={goToCharacterLibrary}
                     >
-                      去创建角色
+                      Create a character
                     </Button>
                   </div>
                 ) : (
@@ -769,18 +769,18 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
                 </PopoverTrigger>
                 <PopoverContent className="w-64 p-0" align="start">
                   <div className="p-2 border-b">
-                    <p className="text-sm font-medium">选择角色</p>
+                    <p className="text-sm font-medium">Select character</p>
                   </div>
                   {visibleCharacters.length === 0 ? (
                     <div className="p-4 text-center">
                       <User className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-                      <p className="text-sm text-muted-foreground mb-2">角色库为空</p>
+                      <p className="text-sm text-muted-foreground mb-2">Character library is empty</p>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={goToCharacterLibrary}
                       >
-                        去创建角色
+                        Create a character
                       </Button>
                     </div>
                   ) : (
@@ -870,7 +870,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
         <div className="flex items-start gap-2 p-2 rounded-md bg-yellow-500/10 border border-yellow-500/20">
           <AlertCircle className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
           <div className="text-xs text-yellow-600 dark:text-yellow-400">
-            <p className="font-medium">API 未配置</p>
+            <p className="font-medium">API not configured</p>
             <p className="text-yellow-600/80 dark:text-yellow-400/80">
               请在设置中为「剧本分析/对话」配置服务映射
             </p>
@@ -889,7 +889,7 @@ export function ScreenplayInput({ onGenerateStoryboard }: ScreenplayInputProps) 
           {isSubmitting ? (
             <>
               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2" />
-              生成中...
+              Generating...
             </>
           ) : (
             <>

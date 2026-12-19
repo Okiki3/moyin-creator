@@ -514,7 +514,7 @@ export function ModelSelector({ type, value, onChange, className }: ModelSelecto
                       {brand.displayName}
                     </Badge>
                     <span className="text-xs text-muted-foreground">
-                      可用 {brandAvailableCounts[brandId] ?? brandModels.length}
+                      Available {brandAvailableCounts[brandId] ?? brandModels.length}
                     </span>
                   </div>
                   {brandModels.map((model) => (
@@ -546,7 +546,7 @@ export function ModelSelector({ type, value, onChange, className }: ModelSelecto
                   <Settings className="h-5 w-5 mx-auto mb-1 opacity-50" />
                   <p>暂无可用模型</p>
                   <p className="text-xs">
-                    请先在设置 → 服务映射 → {type === 'image' ? '自由板块-图片' : '自由板块-视频'} 中勾选模型
+                    请先在设置 → 服务映射 → {type === 'image' ? "Studio – image" : "Studio – video"} 中勾选模型
                   </p>
                 </div>
               )}

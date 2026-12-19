@@ -44,7 +44,7 @@ export function CinemaStudio() {
 
   const handleGenerate = useCallback(async () => {
     if (!cinemaPrompt.trim()) {
-      toast.error('请输入描述文字');
+      toast.error("Enter a description");
       return;
     }
 
@@ -150,7 +150,7 @@ export function CinemaStudio() {
             disabled={cinemaGenerating || !cinemaPrompt.trim()}
           >
             {cinemaGenerating ? (
-              <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> 生成中...</>
+              <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
             ) : (
               <><Sparkles className="mr-2 h-4 w-4" /> 电影级拍摄</>
             )}
@@ -175,7 +175,7 @@ export function CinemaStudio() {
             <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
               <Button size="sm" variant="secondary" asChild>
                 <a href={cinemaResult} download target="_blank" rel="noopener">
-                  <Download className="h-4 w-4 mr-1" /> 下载
+                  <Download className="h-4 w-4 mr-1" /> Download
                 </a>
               </Button>
             </div>
