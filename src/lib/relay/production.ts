@@ -36,3 +36,18 @@ export const saveProduction=(id:string,value:Production)=>dbAction('productions'
 export const putAsset=(id:string,blob:Blob)=>dbAction('assets','readwrite',s=>s.put(blob,id));
 export const getAsset=(id:string)=>dbAction<Blob|undefined>('assets','readonly',s=>s.get(id));
 export const deleteAsset=(id:string)=>dbAction('assets','readwrite',s=>s.delete(id));
+
+// Commit the project and all its imported media together, so a failed import
+// cannot leave a half-restored production.
+export async function storeImportedProduction(id:string,production:Production,assets:Map<string,Blob>):Promise<void>{
+  const db=await openDb();
+  try{
+    await new Promise<void>((resolve,reject)=>{
+      const tx=db.transaction(['productions','assets'],'readwrite');
+      const store=tx.objectStore('assets');
+      tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+      for(const [key,blob] of assets)store.put(blob,key);
+      tx.objectStore('productions').put(production,id);
+    });
+  }finally{db.close();}
+}

@@ -6,7 +6,8 @@ import { useAPIConfigStore } from '@/stores/api-config-store';
 import { useMediaPanelStore } from '@/stores/media-panel-store';
 import { parseApiKeys } from '@/lib/api-key-manager';
 import { isRelayUrl, OMNI_MODEL, checkRelayKey, submitRelayVideo, retrieveRelayVideo, getRelayVideoBlob, type RelayJob } from '@/lib/relay/client';
-import { newProduction, newScene, canGenerate, buildScenePrompt, readProduction, saveProduction, putAsset, getAsset, deleteAsset, type Production, type Scene, type Reference } from '@/lib/relay/production';
+import { parseProductionArchive } from '@/lib/relay/archive';
+import { storeImportedProduction, newProduction, newScene, canGenerate, buildScenePrompt, readProduction, saveProduction, putAsset, getAsset, deleteAsset, type Production, type Scene, type Reference } from '@/lib/relay/production';
 
 const inputStyle='w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/60';
 const card='rounded-xl border border-border bg-card p-4';
@@ -42,6 +43,8 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
   const [reviewConfirmed,setReviewConfirmed]=useState(false);
   const [resume,setResume]=useState('');
   const current=useRef(production);
+  const archiveInput=useRef<HTMLInputElement>(null);
+  const importing=useRef(false);
   const running=useRef(false);
   const mounted=useRef(true);
   const timer=useRef<ReturnType<typeof setTimeout>>();
@@ -52,7 +55,7 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
     return()=>{active=false;mounted.current=false;if(timer.current)clearTimeout(timer.current);};
   },[scope]);
   function update(fn:(p:Production)=>Production) {
-    const next=fn(current.current);current.current=next;if(mounted.current)setProduction(next);void saveProduction(scope,next).catch(()=>{if(mounted.current)setMessage('Could not save to browser storage. Free up space and export the production plan.');});
+    if(importing.current)return;const next=fn(current.current);current.current=next;if(mounted.current)setProduction(next);void saveProduction(scope,next).catch(()=>{if(mounted.current)setMessage('Could not save to browser storage. Free up space and export the production plan.');});
   }
   function edit(id:string,patch:Partial<Scene>){update(p=>({...p,scenes:p.scenes.map(s=>s.id===id?{...s,...patch}:s)}));}
   const scene=production.scenes[selected];
@@ -106,12 +109,13 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
     try{await poll(scene.id,id);}finally{if(mounted.current)setBusy(false);}
   }
   async function attach(file:File){
+    if(importing.current)return;
     if(!scene||!file.type.startsWith('video/')){setMessage('Choose a video file.');return;}
     const assetId=crypto.randomUUID();
     try{await putAsset(assetId,file);edit(scene.id,{assetId,remoteUrl:undefined,media:undefined,state:'review',error:undefined});setMessage('Clip saved locally. Review it before approval.');}catch{setMessage('Unable to store clip. Check browser storage space.');}
   }
   async function references(files:FileList|null){
-    if(!files)return;
+    if(!files||importing.current)return;
     for(const file of Array.from(files)){
       const kind=file.type.startsWith('image/')?'image':file.type.startsWith('audio/')?'audio':null;
       if(!kind){setMessage('Only image and audio references are accepted.');continue;}
@@ -121,8 +125,26 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
   }
   async function verify(){setBusy(true);setVerification('');try{const models=await checkRelayKey(effectiveKey);setVerification(models.includes(OMNI_MODEL)?'Connected • Gemini Omni 1.2 Flash is listed.':'Connected, but Gemini Omni 1.2 Flash was not returned by the model catalog.');}catch(e){setVerification(e instanceof Error?e.message:'Connection failed.');}finally{setBusy(false);}}
   function approve(){
-    if(!scene||!reviewConfirmed||!preview||scene.state!=='review'||!scene.media||!production.scenes.slice(0,selected).every(s=>s.state==='approved'))return;
+    if(importing.current||!scene||!reviewConfirmed||!preview||scene.state!=='review'||!scene.media||!production.scenes.slice(0,selected).every(s=>s.state==='approved'))return;
     edit(scene.id,{state:'approved'});if(selected+1<production.scenes.length)setSelected(selected+1);
+  }
+  async function importArchive(file:File){
+    if(busy||running.current||importing.current)return;
+    if(current.current.scenes.some(s=>['submitting','queued','running','unknown'].includes(s.state))){setMessage('Resolve active or uncertain generation jobs before importing.');return;}
+    if(current.current.scenes.some(s=>s.prompt||s.dialogue||s.notes||s.assetId||s.state!=='draft')||current.current.references.length){
+      if(!window.confirm('Replace this browser’s current production with the archive? Existing project data will be replaced.'))return;
+    }
+    importing.current=true;setBusy(true);setMessage('');
+    try{
+      const result=await parseProductionArchive(file);
+      if(timer.current)clearTimeout(timer.current);
+      await storeImportedProduction(scope,result.production,result.assets);
+      current.current=result.production;setProduction(result.production);
+      const next=result.production.scenes.findIndex(s=>s.state!=='approved');
+      setSelected(next<0?0:next);setConfirmTextOnly(false);setReviewConfirmed(false);
+      setMessage('Production restored: '+result.production.scenes.filter(s=>s.state==='approved').length+' previously completed scenes, '+result.production.references.length+' references. No generation request was made.');
+    }catch(e){setMessage('Import unsuccessful: '+(e instanceof Error?e.message:'Unable to store production.'));}
+    finally{importing.current=false;setBusy(false);}
   }
   function exportPlan(){
     const data={...production,scenes:production.scenes.map(({assetId,...s})=>s),references:production.references.map(({id,...r})=>r)};
@@ -131,7 +153,7 @@ function ProductionEditor({scope,title}:{scope:string;title:string}) {
   if(!loaded)return <div className="flex flex-1 items-center justify-center"><Loader2 className="animate-spin"/></div>;
   return <div className="flex-1 h-full overflow-y-auto bg-background">
     <div className="mx-auto max-w-[1400px] p-4 md:p-7 space-y-5">
-      <header className="flex flex-wrap items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-muted-foreground text-xs uppercase tracking-widest"><Clapperboard size={15}/> Production</div><input aria-label="Production title" value={production.title} onChange={e=>update(p=>({...p,title:e.target.value}))} className="mt-1 text-2xl font-semibold bg-transparent max-w-full outline-none border-b border-transparent focus:border-border"/><p className="text-sm text-muted-foreground">{count} of {production.scenes.length} scenes approved · Video review required</p></div><Button variant="outline" onClick={exportPlan}><Download size={16}/> Export plan</Button></header>
+      <header className="flex flex-wrap items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-muted-foreground text-xs uppercase tracking-widest"><Clapperboard size={15}/> Production</div><input aria-label="Production title" value={production.title} onChange={e=>update(p=>({...p,title:e.target.value}))} className="mt-1 text-2xl font-semibold bg-transparent max-w-full outline-none border-b border-transparent focus:border-border"/><p className="text-sm text-muted-foreground">{count} of {production.scenes.length} scenes approved · Video review required</p></div><div className="flex flex-wrap gap-2"><input ref={archiveInput} type="file" accept=".zip,application/zip" className="sr-only" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void importArchive(f);}}/><Button variant="outline" disabled={busy} onClick={()=>archiveInput.current?.click()}><Upload size={16}/> Import production</Button><Button variant="outline" onClick={exportPlan}><Download size={16}/> Export plan</Button></div></header>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden"><div className="bg-primary h-full transition-all" style={{width:(count/Math.max(1,production.scenes.length)*100)+'%'}}/></div>
       <section className={card+' space-y-3'}><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold">Relay.fast connection</h2><p className="text-xs text-muted-foreground">Gemini Omni 1.2 Flash · listed from $0.32 per video · 15s / 720p / 9:16 requested, not guaranteed.</p></div><a className="text-sm underline" href="https://relay.fast/pricing/gemini-omni-1.2-flash" target="_blank" rel="noreferrer">Model details</a></div><div className="flex flex-wrap items-center gap-2"><input className={inputStyle+' min-w-48 flex-1'} type="password" autoComplete="off" placeholder={providerKey?'Using your configured Relay.fast key (enter to override)':'Paste API key for this session'} value={key} onChange={e=>{setKey(e.target.value);setVerification('');}}/><Button variant="outline" disabled={!effectiveKey||busy} onClick={verify}>Verify connection</Button></div>{verification&&<p role="status" className="text-sm">{verification}</p>}<p className="text-xs text-muted-foreground">Session key is kept in memory. The connection check does not generate a video.</p></section>
       <div className="grid gap-4 xl:grid-cols-[230px_minmax(0,1fr)_320px] md:grid-cols-[190px_minmax(0,1fr)]">
